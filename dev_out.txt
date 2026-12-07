@@ -49,3 +49,11 @@ Failed to download `Rubik` from Google Fonts. Using fallback font instead.
  ○ Compiling middleware ...
  ✓ Compiled middleware in 616ms
  ✓ Ready in 4.7s
+   ▲ Next.js 15.3.8 (Turbopack)
+   - Local:        http://localhost:3000
+   - Network:      http://172.25.224.1:3000
+
+ ✓ Starting...
+ ○ Compiling middleware ...
+ ✓ Compiled middleware in 543ms
+ ✓ Ready in 4s
