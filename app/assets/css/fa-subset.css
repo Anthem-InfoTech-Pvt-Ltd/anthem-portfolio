@@ -1,0 +1,23 @@
+/*
+ * Subset Font Awesome solid font.
+ *
+ * The full fa-solid-900.woff2 is ~115 KB, but the site only uses ~41 solid
+ * icons. This @font-face is loaded after all.min.css, so the browser uses the
+ * ~4 KB subset instead of the full font. If a new solid icon is added in code,
+ * re-run the subset script (see scripts/subset-icons.py) or remove this file.
+ */
+@font-face {
+  font-family: "Font Awesome 7 Free";
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: url("/fonts/fa-solid-subset.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Font Awesome 5 Free";
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: url("/fonts/fa-solid-subset.woff2") format("woff2");
+}
