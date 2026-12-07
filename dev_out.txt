@@ -9,3 +9,26 @@
  ○ Compiling / ...
  ✓ Compiled / in 21.2s
  GET / 200 in 22249ms
+   ▲ Next.js 15.3.8 (Turbopack)
+   - Local:        http://localhost:3099
+   - Network:      http://172.25.224.1:3099
+
+ ✓ Starting...
+ ○ Compiling middleware ...
+ ✓ Compiled middleware in 791ms
+ ✓ Ready in 6.4s
+   ▲ Next.js 15.3.8 (Turbopack)
+   - Local:        http://localhost:3099
+   - Network:      http://172.25.224.1:3099
+
+ ✓ Starting...
+ ○ Compiling middleware ...
+ ✓ Compiled middleware in 637ms
+ ✓ Ready in 3.9s
+   ▲ Next.js 15.3.8 (Turbopack)
+   - Local:        http://localhost:3099
+   - Network:      http://172.25.224.1:3099
+
+ ✓ Starting...
+ ✓ Compiled middleware in 488ms
+ ✓ Ready in 4.1s
