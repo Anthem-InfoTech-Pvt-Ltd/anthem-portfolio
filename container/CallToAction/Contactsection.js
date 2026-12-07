@@ -30,7 +30,7 @@ const Contactsection = ({ classOption }) => {
               <SectionTitle
                 titleOption="text-center mb-0"
                 title="Contact Us – Let’s Build Your Next Digital Solution"
-subTitle="<p>Anthem Infotech is a trusted web development company in Chandigarh and a growing IT company in Zirakpur, providing AI development, chatbot solutions, and custom software services. Our team helps businesses build scalable and innovative digital products from idea to deployment.</p>"
+                subTitle="<span>Anthem Infotech is a trusted web development company in Chandigarh and a growing IT company in Zirakpur, providing AI development, chatbot solutions, and custom software services. Our team helps businesses build scalable and innovative digital products from idea to deployment.</span>"
               />
               <Link href="/request-a-quote" passHref className="btn btn-bottom mt-6"
                   data-aos="fade-up"

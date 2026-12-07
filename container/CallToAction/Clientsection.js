@@ -30,7 +30,7 @@ const Clientsection = ({ classOption }) => {
               <SectionTitle
                 titleOption="text-center mb-0"
                 title="Our Clients – Trusted Partnerships Across Industries"
-                subTitle="<p>Anthem Infotech has built strong partnerships with clients across various industries by delivering reliable web development, AI solutions, and custom software services. As a trusted IT company in Zirakpur and web development company in Chandigarh, we focus on long-term collaboration, helping businesses worldwide improve efficiency, adopt modern technology, and stay competitive with scalable and future-ready digital solutions.</p>"
+                subTitle="<span>Anthem Infotech has built strong partnerships with clients across various industries by delivering reliable web development, AI solutions, and custom software services. As a trusted IT company in Zirakpur and web development company in Chandigarh, we focus on long-term collaboration, helping businesses worldwide improve efficiency, adopt modern technology, and stay competitive with scalable and future-ready digital solutions.</span>"
               />
               <Link href="/request-a-quote" passHref className="btn btn-bottom mt-6"
                   data-aos="fade-up"

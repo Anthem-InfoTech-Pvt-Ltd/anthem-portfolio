@@ -30,7 +30,7 @@ const CallToAction = ({ classOption }) => {
               <SectionTitle
                 titleOption="color-light text-center mb-0"
                 title="Let’s find out how to work together"
-                subTitle="<p class='text-white'>Ready to start your project? The contact information collected through this form will only be used to send a response to your inquiry.</p>"
+                subTitle="<span class='text-white'>Ready to start your project? The contact information collected through this form will only be used to send a response to your inquiry.</span>"
               />
               <Link href="/request-a-quote" passHref className="btn btn-bottom mt-6"
                   data-aos="fade-up"

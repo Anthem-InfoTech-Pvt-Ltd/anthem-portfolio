@@ -7,10 +7,10 @@
     "node": ">=18.17.0"
   },
   "scripts": {
-    "dev": "node api.js && next dev --turbopack",
-    "build": "node api.js && next build",
-    "start": "node api.js && node app.js",
-    "start:next": "node api.js && next start"
+    "dev": "next dev --turbopack",
+    "build": "next build",
+    "start": "node app.js",
+    "start:next": "next start"
   },
   "dependencies": {
     "@fortawesome/fontawesome-free": "^7.1.0",
