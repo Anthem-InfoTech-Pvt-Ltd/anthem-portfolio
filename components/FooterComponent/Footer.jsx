@@ -87,7 +87,7 @@ const footerData = [
             <div className="content mb-2">
               <p className="mb-1">
                 <a href="tel:9815340123">
-                  <i className="fas fa-phone me-2" />
+                  <i className="fas fa-phone me-2" /> 
                  
                 </a> +91 9815-34-0123
               </p>
