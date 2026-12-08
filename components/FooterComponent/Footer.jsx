@@ -81,7 +81,7 @@ const footerData = [
               #11, Floor 11, Sushma Infinium, Chandigarh - Ambala Highway,
               Near Best Price Zirakpur, Punjab – 140603 India.
             </p>
-          </div>
+          </div> 
 
           <div className="footer-widget-content">
             <div className="content mb-2">
