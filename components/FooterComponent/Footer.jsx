@@ -75,19 +75,19 @@ const footerData = [
         <div className="footer-widget">
           <div className="footer-logo mb-2">
             <h5 className="text-white mb-2">
-              Anthem Infotech Pvt. Ltd.
+              Anthem Infotech Pvt.<span>(Staging)</span>
             </h5>
             <p className="text-color-p mb-2" style={{ fontSize: "14px" }}>
               #11, Floor 11, Sushma Infinium, Chandigarh - Ambala Highway,
               Near Best Price Zirakpur, Punjab – 140603 India.
             </p>
-          </div>
+          </div> 
 
           <div className="footer-widget-content">
             <div className="content mb-2">
               <p className="mb-1">
                 <a href="tel:9815340123">
-                  <i className="fas fa-phone me-2" />
+                  <i className="fas fa-phone me-2" /> 
                  
                 </a> +91 9815-34-0123
               </p>
