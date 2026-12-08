@@ -1,6 +1,6 @@
 "use client";
 
-import { Fragment, useState, useEffect } from "react";
+import { Fragment, useState, useEffect, useCallback, memo } from "react";
 
 import axios from "axios";
 import NewNavBar from "@/components/NavBar/newNavBar";
@@ -9,13 +9,21 @@ import MainSearch from "@/components/NavBar/MainSearch";
 import Logo from "@/components/logo/Logo";
 import UtilityNavbar from "./UtilityNavbar";
 
+// Re-render only when their props change
+const MemoNavBar = memo(NewNavBar);
+const MemoMobileMenu = memo(MobileMenu);
+const MemoMainSearch = memo(MainSearch);
+const MemoUtilityNavbar = memo(UtilityNavbar);
+
 const Header = () => {
   const [offcanvasShow, setOffcanvasShow] = useState(false);
   const [searchbarShow, setSearchbarShow] = useState(false);
-  const [scroll, setScroll] = useState(0);
-  const [headerTop, setHeaderTop] = useState(0);
+  const [isSticky, setIsSticky] = useState(false);
   const [bgColor, setBgColor] = useState("white");
   const [isDarkMode, setIsDarkMode] = useState(false);
+
+  const closeMenu = useCallback(() => setOffcanvasShow(false), []);
+  const closeSearch = useCallback(() => setSearchbarShow(false), []);
 
   // Handle dark mode based on system preferences
   useEffect(() => {
@@ -31,10 +39,10 @@ const Header = () => {
   // Sticky header
   useEffect(() => {
     const header = document.querySelector(".header-section");
-    if (header) setHeaderTop(header.offsetTop);
+    const headerTop = header ? header.offsetTop : 0;
 
-    const handleScroll = () => setScroll(window.scrollY);
-    window.addEventListener("scroll", handleScroll);
+    const handleScroll = () => setIsSticky(window.scrollY > headerTop);
+    window.addEventListener("scroll", handleScroll, { passive: true });
 
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
@@ -52,7 +60,7 @@ const Header = () => {
 
     return () => mediaQuery.removeEventListener("change", updateBackgroundColor);
   }, []);
-  
+
   // Fetch token
   useEffect(() => {
     const fetchToken = async () => {
@@ -73,11 +81,11 @@ const Header = () => {
     <Fragment>
       <div
         className={`header-section header-transparent sticky-header section ${
-          scroll > headerTop ? "is-sticky" : ""
+          isSticky ? "is-sticky" : ""
         }`}
       >
         <div className="menu-column-area d-none d-xl-block">
-          <UtilityNavbar />
+          <MemoUtilityNavbar />
         </div>
 
         <div className="header-inner" style={{ backgroundColor: bgColor }}>
@@ -92,12 +100,12 @@ const Header = () => {
                   alt="anthem infotech logo"
                 />
                  </div>
-               
+
               </div>
 
               <div className="col-auto col-xl-8 col-sm-4 d-flex align-items-center justify-content-xl-center justify-content-end order-2 order-xl-1">
                 <div className="menu-column-area d-none d-xl-block">
-                  <NewNavBar />
+                  <MemoNavBar />
                 </div>
 
                 {/* <div
@@ -107,10 +115,10 @@ const Header = () => {
                 > */}
 
                 <div
-  className={`header-mobile-menu-toggle d-xl-none ms-sm-2 ${
-    isDarkMode ? "header-dark" : "header-light"
-  }`}
->
+                  className={`header-mobile-menu-toggle d-xl-none ms-sm-2 ${
+                    isDarkMode ? "header-dark" : "header-light"
+                  }`}
+                >
                   <button
                     type="button"
                     aria-label="Toggle menu"
@@ -128,55 +136,51 @@ const Header = () => {
         </div>
       </div>
 
-      <MobileMenu show={offcanvasShow} onClose={() => setOffcanvasShow(false)} />
-      <MainSearch show={searchbarShow} onClose={() => setSearchbarShow(false)} />
+      <MemoMobileMenu show={offcanvasShow} onClose={closeMenu} />
+      <MemoMainSearch show={searchbarShow} onClose={closeSearch} />
 
+      <style jsx>{`
+        .logo-wrapper {
+          width: 190px;
+          min-width: 190px;
+          display: flex;
+          align-items: center;
+        }
 
-       <style jsx>{`
-  .logo-wrapper {
-    width: 190px;
-    min-width: 190px;
-    display: flex;
-    align-items: center;
-  }
+        .logo-wrapper :global(img) {
+          width: 100% !important;
+          height: auto !important;
+          max-width: none !important;
+          object-fit: contain;
+          display: block;
+        }
 
-  .logo-wrapper :global(img) {
-    width: 100% !important;
-    height: auto !important;
-    max-width: none !important;
-    object-fit: contain;
-    display: block;
-  }
+        /* 📱 Mobile: make logo BIGGER */
+        @media (max-width: 576px) {
+          .logo-wrapper {
+            width: 200px;      /* ⬅️ increased */
+            min-width: 200px;
+          }
+        }
 
-  /* 📱 Mobile: make logo BIGGER */
-  @media (max-width: 576px) {
-    .logo-wrapper {
-      width: 200px;      /* ⬅️ increased */
-      min-width: 200px;
-    }
-  }
+        /* 📱 Very small phones */
+        @media (max-width: 400px) {
+          .logo-wrapper {
+            width: 180px;      /* ⬅️ still big */
+            min-width: 180px;
+          }
+        }
 
-  /* 📱 Very small phones */
-  @media (max-width: 400px) {
-    .logo-wrapper {
-      width: 180px;      /* ⬅️ still big */
-      min-width: 180px;
-    }
-  }
+        .header-light .toggle i {
+          background-color: #000;
+        }
 
-  .header-light .toggle i {
-    background-color: #000;
-  }
-
-  .header-dark .toggle i {
-    background-color: #fff;
-  }
-`}</style>
-
-
+        .header-dark .toggle i {
+          background-color: #fff;
+        }
+      `}</style>
     </Fragment>
   );
 };
 
 export default Header;
-

@@ -14,7 +14,8 @@ import { Navigation, Autoplay, EffectFade } from "swiper";
 
 const IntroSlider = ({ classOption = "" }) => {
   const swiperOption = {
-    loop: true,
+    loop: false,
+    rewind: true, // last slide ke baad wapas first
     speed: 2000,
     spaceBetween: 0,
     slidesPerView: 1,

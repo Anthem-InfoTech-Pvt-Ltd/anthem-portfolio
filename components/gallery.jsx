@@ -1,325 +1,117 @@
-import React, { useEffect, useState } from "react";
-import AOS from "aos";
+import React, { memo, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import "aos/dist/aos.css";
-import { Image } from "./image";
-import Navigation from "./navigation";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faChevronDown, faChevronUp } from "@fortawesome/free-solid-svg-icons";
+import "./Gallery.css";
 
-// Add this CSS to your stylesheet or within a <style> tag in your component
-const galleryStyles = `
-.zoom-effect {
-  transition: transform 1s ease !important;
-}
+const API_BASE = "http://anthemwebsiteapi.antheminfotech.com/api/Portfolio";
+const ALL_PROJECTS_URL =
+  "http://localhost:5000/api/website/get-all-publish-projects";
 
-.zoom-effect:hover {
-  transform: scale(0.6) !important;
-}
+const CATEGORIES = [
+  { label: "All", url: ALL_PROJECTS_URL },
+  { label: "Responsive Website", url: `${API_BASE}/GetResponsive` },
+  { label: "ASP.Net & Core", url: `${API_BASE}/GetASPNetDevelopment` },
+  { label: "MVC.Net", url: `${API_BASE}/GetMVCProjects` },
+  { label: "WordPress & PHP", url: `${API_BASE}/GetWordPressProjects` },
+  { label: "HTML5", url: `${API_BASE}/GetHTML5Projects` },
+  { label: "Mobile Apps", url: `${API_BASE}/GetMobileProjects` },
+  { label: "HTML5/CSS3", url: `${API_BASE}/GetCSSProjects` },
+  { label: "JQuery", url: `${API_BASE}/GetJQueryProjects` },
+];
 
-`;
-const linkStyles = {
-  fontWeight: "500",
-  fontSize: "18px",
-  cursor: "pointer",
-  padding: "5px 10px",
-  margin: "0 2px",
-  borderRadius: "0px",
-  color: "black",
-  backgroundcolor: " #007bff",
-};
-export const Gallery = (props) => {
+const INITIAL_VISIBLE = 6;
+const IMAGE_BASE = "https://antheminfotech.com/PortfolioImages/";
+
+// Module-level cache: category dobara click ya page revisit karne par instant load
+const projectsCache = new Map();
+
+const ProjectCard = memo(function ProjectCard({ project }) {
+  return (
+    <Link
+      className="col-sm-4"
+      to={`/projectDetails/${project.projectName}/${project.projectSubCategory}`}
+    >
+      <div className="card gallery-card">
+        <div className="card-body">
+          <h3 className="card-title gallery-card-title">{project.projectName}</h3>
+          <p className="card-text gallery-card-text">{project.smallDesciption}</p>
+        </div>
+        <div className="card-footer">
+          <img
+            className="gallery-card-img"
+            src={`${IMAGE_BASE}${project.projectImage}`}
+            alt={project.projectName || "Project"}
+            loading="lazy"
+            decoding="async"
+            width="300"
+            height="150"
+          />
+        </div>
+      </div>
+    </Link>
+  );
+});
+
+const SkeletonCards = () =>
+  Array.from({ length: INITIAL_VISIBLE }).map((_, i) => (
+    <div key={i} className="col-sm-4">
+      <div className="card gallery-card gallery-skeleton" />
+    </div>
+  ));
+
+export const Gallery = () => {
   const [selectedOption, setSelectedOption] = useState("All");
-  const [projects, setProjects] = useState([]);
-
+  const [projects, setProjects] = useState(
+    () => projectsCache.get("All") || []
+  );
+  const [status, setStatus] = useState(
+    projectsCache.has("All") ? "success" : "loading"
+  );
   const [showAll, setShowAll] = useState(false);
 
-  const toggleShowAll = () => {
-    setShowAll(!showAll);
-  };
-  const toggleHide = () => {
-    setShowAll(false);
-  };
-
   useEffect(() => {
-    AOS.init(
-      {
-        duration: 5500,
-      },
-      []
-    );
-    // Fetch data from API
-    fetchData();
-    // Add a scroll event listener to add 'visible' class
-    window.addEventListener("scroll", revealOnScroll);
-    return () => window.removeEventListener("scroll", revealOnScroll);
-  }, []);
+    setShowAll(false);
 
-  const revealOnScroll = () => {
-    const elements = document.querySelectorAll(".zoom-effect");
-    for (let elem of elements) {
-      const windowHeight = window.innerHeight;
-      const elementTop = elem.getBoundingClientRect().top;
-      const elementVisible = 150; // Adjust this value based on when you want the effect to trigger
-
-      if (elementTop < windowHeight - elementVisible) {
-        elem.classList.add("visible");
-      } else {
-        elem.classList.remove("visible");
-      }
+    if (projectsCache.has(selectedOption)) {
+      setProjects(projectsCache.get(selectedOption));
+      setStatus("success");
+      return;
     }
-  };
 
-  const fetchData = async () => {
-    try {
-      // Fetch data from API
-      const response = await fetch(
-        "http://localhost:5000/api/website/get-all-publish-projects",
-        {
-          method: "GET",
-          headers: {
-            // Add JWT token from local storage
-            Authorization: `Bearer ${localStorage.getItem("Token")}`,
-          },
-        }
-      );
-      if (response.ok) {
-        const data = await response.json();
+    const controller = new AbortController();
+    const { url } = CATEGORIES.find((c) => c.label === selectedOption);
+    const token = localStorage.getItem("Token");
+
+    setStatus("loading");
+
+    fetch(url, {
+      signal: controller.signal,
+      // Agar endpoints public hain to ye header hata do -> CORS preflight bhi nahi lagega
+      headers: token ? { Authorization: `Bearer ${token}` } : undefined,
+    })
+      .then((res) => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json();
+      })
+      .then((data) => {
+        projectsCache.set(selectedOption, data);
         setProjects(data);
-        console.log(data);
-      } else {
-        console.error("Failed to fetch projects");
-      }
-    } catch (error) {
-      console.error("Error fetching projects:", error);
-    }
-  };
+        setStatus("success");
+      })
+      .catch((err) => {
+        if (err.name === "AbortError") return; // fast category switch -> stale response ignore
+        console.error("Error fetching projects:", err);
+        setStatus("error");
+      });
 
-  const GetResponsive = async () => {
-    try {
-      // Fetch data from API
-      const response = await fetch(
-        "http://anthemwebsiteapi.antheminfotech.com/api/Portfolio/GetResponsive",
-        {
-          method: "GET",
-          headers: {
-            // Add JWT token from local storage
-            Authorization: `Bearer ${localStorage.getItem("Token")}`,
-          },
-        }
-      );
-      if (response.ok) {
-        const data = await response.json();
-        setProjects(data);
-        console.log(data);
-      } else {
-        console.error("Failed to fetch projects");
-      }
-    } catch (error) {
-      console.error("Error fetching projects:", error);
-    }
-  };
+    return () => controller.abort();
+  }, [selectedOption]);
 
-  const GetASPNetDevelopment = async () => {
-    try {
-      // Fetch data from API
-      const response = await fetch(
-        "http://anthemwebsiteapi.antheminfotech.com/api/Portfolio/GetASPNetDevelopment",
-        {
-          method: "GET",
-          headers: {
-            // Add JWT token from local storage
-            Authorization: `Bearer ${localStorage.getItem("Token")}`,
-          },
-        }
-      );
-      if (response.ok) {
-        const data = await response.json();
-        setProjects(data);
-        console.log(data);
-      } else {
-        console.error("Failed to fetch projects");
-      }
-    } catch (error) {
-      console.error("Error fetching projects:", error);
-    }
-  };
+  const visibleProjects = showAll ? projects : projects.slice(0, INITIAL_VISIBLE);
 
-  const GetMVCProjects = async () => {
-    try {
-      // Fetch data from API
-      const response = await fetch(
-        "http://anthemwebsiteapi.antheminfotech.com/api/Portfolio/GetMVCProjects",
-        {
-          method: "GET",
-          headers: {
-            // Add JWT token from local storage
-            Authorization: `Bearer ${localStorage.getItem("Token")}`,
-          },
-        }
-      );
-      if (response.ok) {
-        const data = await response.json();
-        setProjects(data);
-        console.log(data);
-      } else {
-        console.error("Failed to fetch projects");
-      }
-    } catch (error) {
-      console.error("Error fetching projects:", error);
-    }
-  };
-  const GetWordPressProjects = async () => {
-    try {
-      // Fetch data from API
-      const response = await fetch(
-        "http://anthemwebsiteapi.antheminfotech.com/api/Portfolio/GetWordPressProjects",
-        {
-          method: "GET",
-          headers: {
-            // Add JWT token from local storage
-            Authorization: `Bearer ${localStorage.getItem("Token")}`,
-          },
-        }
-      );
-      if (response.ok) {
-        const data = await response.json();
-        setProjects(data);
-        console.log(data);
-      } else {
-        console.error("Failed to fetch projects");
-      }
-    } catch (error) {
-      console.error("Error fetching projects:", error);
-    }
-  };
-
-  const GetHTML5Projects = async () => {
-    try {
-      // Fetch data from API
-      const response = await fetch(
-        "http://anthemwebsiteapi.antheminfotech.com/api/Portfolio/GetHTML5Projects",
-        {
-          method: "GET",
-          headers: {
-            // Add JWT token from local storage
-            Authorization: `Bearer ${localStorage.getItem("Token")}`,
-          },
-        }
-      );
-      if (response.ok) {
-        const data = await response.json();
-        setProjects(data);
-        console.log(data);
-      } else {
-        console.error("Failed to fetch projects");
-      }
-    } catch (error) {
-      console.error("Error fetching projects:", error);
-    }
-  };
-
-  const GetMobileProjects = async () => {
-    try {
-      // Fetch data from API
-      const response = await fetch(
-        "http://anthemwebsiteapi.antheminfotech.com/api/Portfolio/GetMobileProjects",
-        {
-          method: "GET",
-          headers: {
-            // Add JWT token from local storage
-            Authorization: `Bearer ${localStorage.getItem("Token")}`,
-          },
-        }
-      );
-      if (response.ok) {
-        const data = await response.json();
-        setProjects(data);
-        console.log(data);
-      } else {
-        console.error("Failed to fetch projects");
-      }
-    } catch (error) {
-      console.error("Error fetching projects:", error);
-    }
-  };
-  const GetCSSProjects = async () => {
-    try {
-      // Fetch data from API
-      const response = await fetch(
-        "http://anthemwebsiteapi.antheminfotech.com/api/Portfolio/GetCSSProjects",
-        {
-          method: "GET",
-          headers: {
-            // Add JWT token from local storage
-            Authorization: `Bearer ${localStorage.getItem("Token")}`,
-          },
-        }
-      );
-      if (response.ok) {
-        const data = await response.json();
-        setProjects(data);
-        console.log(data);
-      } else {
-        console.error("Failed to fetch projects");
-      }
-    } catch (error) {
-      console.error("Error fetching projects:", error);
-    }
-  };
-
-  const GetJQueryProjects = async () => {
-    try {
-      // Fetch data from API
-      const response = await fetch(
-        "http://anthemwebsiteapi.antheminfotech.com/api/Portfolio/GetJQueryProjects",
-        {
-          method: "GET",
-          headers: {
-            // Add JWT token from local storage
-            Authorization: `Bearer ${localStorage.getItem("Token")}`,
-          },
-        }
-      );
-      if (response.ok) {
-        const data = await response.json();
-        setProjects(data);
-        console.log(data);
-      } else {
-        console.error("Failed to fetch projects");
-      }
-    } catch (error) {
-      console.error("Error fetching projects:", error);
-    }
-  };
-
-  const handleOptionSelect = (option) => {
-    setSelectedOption(option);
-    if (option == "Responsive Website") {
-      GetResponsive();
-    } else if (option == "ASP.Net & Core") {
-      GetASPNetDevelopment();
-    } else if (option == "MVC.Net") {
-      GetMVCProjects();
-    } else if (option == "WordPress & PHP") {
-      GetWordPressProjects();
-    } else if (option == "HTML5") {
-      GetHTML5Projects();
-    } else if (option == "Mobile Apps") {
-      GetMobileProjects();
-    } else if (option == "HTML5/CSS3") {
-      GetCSSProjects();
-    } else if (option == "JQuery") {
-      GetJQueryProjects();
-    } else if (option == "All") {
-      fetchData();
-    }
-  };
-
- 
   return (
     <div id="portfolio" className="text-center">
-      <style>{galleryStyles}</style>
       <div className="container">
         <div className="section-title">
           <div className="container">
@@ -328,257 +120,57 @@ export const Gallery = (props) => {
             </div>
           </div>
           <nav className="navbar navbar-expand-lg navbar-light gradient-bg">
-            <div className="container col-md-12 ">
+            <div className="container col-md-12">
               <ul className="nav navbar-nav">
-                <li>
-                  <a
-                    style={
-                      selectedOption === "All"
-                        ? { ...linkStyles, backgroundColor: "#007bff" }
-                        : linkStyles
-                    }
-                    onClick={() => handleOptionSelect("All")}
-                    className="page-scroll"
-                  >
-                    All
-                  </a>
-                </li>
-                <li>
-                  <a
-                    style={
-                      selectedOption === "Responsive Website"
-                        ? { ...linkStyles, backgroundColor: "#007bff" }
-                        : linkStyles
-                    }
-                    onClick={() => handleOptionSelect("Responsive Website")}
-                  >
-                    Responsive Website
-                  </a>
-                </li>
-                <li>
-                  <a
-                    style={
-                      selectedOption === "ASP.Net & Core"
-                        ? { ...linkStyles, backgroundColor: "#007bff" }
-                        : linkStyles
-                    }
-                    onClick={() => handleOptionSelect("ASP.Net & Core")}
-                  >
-                    ASP.Net & Core
-                  </a>
-                </li>{" "}
-                {/* <li>
-                <a
-                      style={
-                        selectedOption === "Website Development"
-                          ? { ...linkStyles, backgroundColor: "#007bff" }
-                          : linkStyles
-                      }
-                      onClick={() => handleOptionSelect("Website Development")}
+                {CATEGORIES.map(({ label }) => (
+                  <li key={label}>
+                    <a
+                      className={`gallery-link page-scroll ${
+                        selectedOption === label ? "active" : ""
+                      }`}
+                      onClick={() => setSelectedOption(label)}
                     >
-                      Website Development
+                      {label}
                     </a>
-                  
-                </li>{" "} */}
-                <li>
-                  <a
-                    style={
-                      selectedOption === "MVC.Net"
-                        ? { ...linkStyles, backgroundColor: "#007bff" }
-                        : linkStyles
-                    }
-                    onClick={() => handleOptionSelect("MVC.Net")}
-                  >
-                    MVC.Net
-                  </a>
-                  {/* <a style={linkStyles}>MVC.Net</a> */}
-                </li>{" "}
-                <li>
-                  <a
-                    style={
-                      selectedOption === "WordPress & PHP"
-                        ? { ...linkStyles, backgroundColor: "#007bff" }
-                        : linkStyles
-                    }
-                    onClick={() => handleOptionSelect("WordPress & PHP")}
-                  >
-                    WordPress & PHP
-                  </a>
-                  {/* <a style={linkStyles}>WordPress & PHP</a> */}
-                </li>
-                <li>
-                  <a
-                    style={
-                      selectedOption === "HTML5"
-                        ? { ...linkStyles, backgroundColor: "#007bff" }
-                        : linkStyles
-                    }
-                    onClick={() => handleOptionSelect("HTML5")}
-                  >
-                    HTML5
-                  </a>
-                  {/* <a style={linkStyles}>HTML5</a> */}
-                </li>{" "}
-                <li>
-                  <a
-                    style={
-                      selectedOption === "Mobile Apps"
-                        ? { ...linkStyles, backgroundColor: "#007bff" }
-                        : linkStyles
-                    }
-                    onClick={() => handleOptionSelect("Mobile Apps")}
-                  >
-                    Mobile Apps
-                  </a>
-                  {/* <a style={linkStyles}>Mobile Apps</a> */}
-                </li>{" "}
-                <li>
-                  <a
-                    style={
-                      selectedOption === "HTML5/CSS3"
-                        ? { ...linkStyles, backgroundColor: "#007bff" }
-                        : linkStyles
-                    }
-                    onClick={() => handleOptionSelect("HTML5/CSS3")}
-                  >
-                    HTML5/CSS3
-                  </a>
-                  {/* <a style={linkStyles}>HTML5/CSS3</a> */}
-                </li>{" "}
-                <li>
-                  <a
-                    style={
-                      selectedOption === "JQuery"
-                        ? { ...linkStyles, backgroundColor: "#007bff" }
-                        : linkStyles
-                    }
-                    onClick={() => handleOptionSelect("JQuery")}
-                  >
-                    JQuery
-                  </a>
-                  {/* <a style={linkStyles}>JQuery</a> */}
-                </li>
+                  </li>
+                ))}
               </ul>
             </div>
           </nav>
         </div>
+
         <div className="row">
-          {/* Display fetched projects */}
-          {/* Display fetched projects, limited to 6 if showAll is false */}
-          {projects
-            .slice(0, showAll ? projects.length : 6)
-            .map((project, index) => (
-              <Link
-                key={index}
-                className="col-sm-4"
-                to={`/projectDetails/${project.projectName}/${project.projectSubCategory}`}
-              >
-                <div
-                  className="card m-5"
-                  style={{
-                    height: "300px",
-                    marginTop: "10px",
-                    marginBottom: "10px",
-                    boxShadow:
-                      "0 4px 8px 0 rgba(0,0,0,0.2), 0 6px 20px 0 rgba(0,0,0,0.19)",
-                  }}
-                >
-                  <div className="card-body">
-                    <h3 style={{ color: "#007bff" }} className="card-title">
-                      {project.projectName}
-                    </h3>
-                    <p style={{ color: "black" }} className="card-text">
-                      {project.smallDesciption}
-                    </p>
-                  </div>
-                  <div className="card-footer">
-                    <img
-                      src={`https://antheminfotech.com/PortfolioImages/${project.projectImage}`}
-                      alt={`Project Image`}
-                      style={{
-                        width: "100%",
-                        marginBottom: "10px",
-                        justifyContent: "center",
-                        height: "150px",
-                      }}
-                    />
-                  </div>
-                </div>
-              </Link>
+          {status === "loading" && <SkeletonCards />}
+
+          {status === "error" && (
+            <p className="col-xs-12">
+              Projects load nahi ho paaye. Please try again.
+            </p>
+          )}
+
+          {status === "success" &&
+            visibleProjects.map((project) => (
+              <ProjectCard
+                key={project.id ?? `${project.projectName}-${project.projectSubCategory}`}
+                project={project}
+              />
             ))}
-          <div>
-            {/* "See More" button */}
-            {!showAll && projects.length > 6 && (
-              <div className="col text-center">
-                <div style={{ display: "inline-block" }}>
-                  <a
-                    style={{
-                      boxShadow:
-                        "0 4px 8px 0 rgba(0,0,0,0.2), 0 6px 20px 0 rgba(0,0,0,0.19)",
-                    }}
-                    onClick={toggleShowAll}
-                    className="btn btn-custom btn-lg page-scroll"
-                  >
-                    <FontAwesomeIcon icon={faChevronDown} />
-                    <span style={{ marginLeft: "5px" }}>See More</span>
-                  </a>
-                </div>
-              </div>
-            )}
-            {/* "Hide" button */}
-            {showAll && (
-              <div className="col text-center">
-                <div style={{ display: "inline-block" }}>
-                  <a
-                    style={{
-                      boxShadow:
-                        "0 4px 8px 0 rgba(0,0,0,0.2), 0 6px 20px 0 rgba(0,0,0,0.19)",
-                    }}
-                    onClick={toggleHide}
-                    className="btn btn-custom btn-lg page-scroll"
-                  >
-                    <FontAwesomeIcon icon={faChevronUp} />
-                    <span style={{ marginLeft: "5px" }}>Hide</span>
-                  </a>
-                </div>
-              </div>
-            )}
-          </div>
-          <br />
+
+          {status === "success" && projects.length > INITIAL_VISIBLE && (
+            <div className="col-xs-12 text-center">
+              <a
+                className="btn btn-custom btn-lg page-scroll gallery-toggle"
+                onClick={() => setShowAll((prev) => !prev)}
+              >
+                <FontAwesomeIcon icon={showAll ? faChevronUp : faChevronDown} />
+                <span style={{ marginLeft: "5px" }}>
+                  {showAll ? "Hide" : "See More"}
+                </span>
+              </a>
+            </div>
+          )}
         </div>
       </div>
     </div>
   );
 };
-const styles = `
-  .card {
-    border: 0.5px solid #ccc;
-    border-radius: 5px;
-    transition: transform 0.3s ease;
-  }
-
-  .card:hover {
-    transform: translateY(-5px);
-  }
-
-  .technology-box {
-    border: 1px solid #ccc;
-    border-radius: 5px;
-    padding: 5px 10px;
-    margin-right: 5px;
-    margin-bottom: 5px;
-    display: inline-block;
-  }
-
-  .page-scroll.active {
-    color: black;
-    background-color: #007bff;
-    
-  }
-  `;
-
-// Inject CSS into the document
-const styleSheet = document.createElement("style");
-styleSheet.type = "text/css";
-styleSheet.innerText = styles;
-document.head.appendChild(styleSheet);

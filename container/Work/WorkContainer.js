@@ -13,6 +13,11 @@ import { getProjects } from "../../services/projectsservices";
 import Loader from "../Loader/Loader";
 import { useParams } from "next/navigation";
 
+// Cache: dobara visit pe API call nahi hogi (5 min tak)
+let projectsCache = null;
+let cacheTime = 0;
+const CACHE_MS = 5 * 60 * 1000;
+const isCacheFresh = () => projectsCache && Date.now() - cacheTime < CACHE_MS;
 
 const WorkContainer = ({ classOption }) => {
   const [token, setToken] = useState(null);
@@ -34,7 +39,7 @@ const WorkContainer = ({ classOption }) => {
     const AOS = require("aos");   // ← require fixes SSR issue
 
     AOS.init({
-      duration: 1000,
+      duration: 500,
       easing: "ease-in-out",
       once: true,
     });
@@ -42,11 +47,17 @@ const WorkContainer = ({ classOption }) => {
 
   useEffect(() => {
     const fetchToken = async () => {
+      // Cache hai to token ka wait nahi
+      if (isCacheFresh()) {
+        setToken("cached");
+        return;
+      }
       try {
         const data = await getToken();
         setToken(data.token);
       } catch (err) {
         console.error(err.message);
+        setLoading(false);
       }
     };
     fetchToken();
@@ -57,13 +68,18 @@ const WorkContainer = ({ classOption }) => {
       const fetchProjects = async () => {
         try {
           setLoading(true);
-          const allProjects = await getProjects();
-          console.log("fetched projects before filtering:", allProjects)
+          const allProjects = isCacheFresh() ? projectsCache : await getProjects();
+          // console.log("fetched projects before filtering:", allProjects)
           
           // ✅ NEW: Published projects from API (/api/website/get-all-publish-projects)
           const rawList = Array.isArray(allProjects)
             ? allProjects
             : (allProjects?.data || allProjects?.projects || []);
+
+          if (!isCacheFresh() && rawList.length) {
+            projectsCache = rawList;
+            cacheTime = Date.now();
+          }
 
           const publishedProjects = rawList.filter(
             project => project.isPublished === undefined || project.isPublished === true || project.isPublished === 1
@@ -171,41 +187,41 @@ const WorkContainer = ({ classOption }) => {
     }
   }, [token, slug, itemsToShow]);
 
-  // DEBUG: Check which projects match the slug
-  useEffect(() => {
-    if (!projects.length || !slug) return;
-
-    console.log("🔍 SLUG FOUND:", slug);
-
-    const term = slug.toLowerCase();
-
-    projects.forEach((project) => {
-      const fullString = JSON.stringify(project).toLowerCase();
-
-      if (fullString.includes(term)) {
-        console.log("--------------------------------------------------");
-        console.log("✔ MATCHED PROJECT:", project.projectName);
-
-        if (project.projectName?.toLowerCase().includes(term))
-          console.log("  → Found in: projectName");
-
-        if (project.projectCategory?.toLowerCase().includes(term))
-          console.log("  → Found in: projectCategory");
-
-        if (project.technolgies?.toLowerCase().includes(term))
-          console.log("  → Found in: technologies");
-
-        if (project.description?.toLowerCase().includes(term))
-          console.log("  → Found in: description");
-
-        if (project.projectSubCategory?.toLowerCase().includes(term))
-          console.log("  → Found in: projectSubCategory");
-
-        if (project.smallDesciption?.toLowerCase().includes(term))
-          console.log("  → Found in: smallDescription");
-      }
-    });
-  }, [projects, slug]);
+  // DEBUG: Check which projects match the slug (speed ke liye commented)
+  // useEffect(() => {
+  //   if (!projects.length || !slug) return;
+  //
+  //   console.log("🔍 SLUG FOUND:", slug);
+  //
+  //   const term = slug.toLowerCase();
+  //
+  //   projects.forEach((project) => {
+  //     const fullString = JSON.stringify(project).toLowerCase();
+  //
+  //     if (fullString.includes(term)) {
+  //       console.log("--------------------------------------------------");
+  //       console.log("✔ MATCHED PROJECT:", project.projectName);
+  //
+  //       if (project.projectName?.toLowerCase().includes(term))
+  //         console.log("  → Found in: projectName");
+  //
+  //       if (project.projectCategory?.toLowerCase().includes(term))
+  //         console.log("  → Found in: projectCategory");
+  //
+  //       if (project.technolgies?.toLowerCase().includes(term))
+  //         console.log("  → Found in: technologies");
+  //
+  //       if (project.description?.toLowerCase().includes(term))
+  //         console.log("  → Found in: description");
+  //
+  //       if (project.projectSubCategory?.toLowerCase().includes(term))
+  //         console.log("  → Found in: projectSubCategory");
+  //
+  //       if (project.smallDesciption?.toLowerCase().includes(term))
+  //         console.log("  → Found in: smallDescription");
+  //     }
+  //   });
+  // }, [projects, slug]);
 
   const handleProjectWithCategory = useCallback(
     (category) => {
@@ -219,15 +235,9 @@ const WorkContainer = ({ classOption }) => {
   );
 
   const loadMoreData = () => {
-    if (visibleData.length >= filterProjects.length) {
-      setHasMore(false);
-      return;
-    }
-    setTimeout(() => {
-      setVisibleData((prev) =>
-        filterProjects.slice(0, prev.length + 3)
-      );
-    }, 500);
+    const nextCount = visibleData.length + 3;
+    setVisibleData(filterProjects.slice(0, nextCount));
+    setHasMore(nextCount < filterProjects.length);
   };
 
   const toTitleCase = (str) =>
