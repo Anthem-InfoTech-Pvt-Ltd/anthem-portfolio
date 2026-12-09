@@ -3,6 +3,7 @@ import Breadcrumb from "../../container/Breadcrumb/Breadcrumb";
 import BreadcrumbSchema from "@/components/BreadCrumbSchema";
 import WorkContainer from "../../container/Work/WorkContainer";
 import Script from "next/script";
+import ServiceHero from "../../components/ServiceHero";
 
 // Server-side SSG metadata
 export async function generateMetadata() {
@@ -82,12 +83,15 @@ export default function Portfolio() {
       },
     ]}
   /> 
-      <Breadcrumb
+  <ServiceHero>
+<Breadcrumb
         image="/images/bg/portfoliobg.webp"
         title={`A Glimpse Into Our Recent <span class='text-color-span'>Success Stories</span> and <span class='text-color-span'>Innovative Solutions</span>`}
         content="Home"
         contentTwo="Portfolio"
       />
+  </ServiceHero>
+      
       <h1 className="visually-hidden">
         Our Portfolio – Web & AI Development Projects by Anthem Infotech
       </h1>

@@ -131,7 +131,7 @@ export default function HomePage() {
         <IntroSlider />
         <HomeAbout classOption="bg-white" />
         {/* <Funfact classOption="bg-white" /> */}
-        <BrandContainer classOption=" custom-background-2" />
+        {/* <BrandContainer classOption=" custom-background-2" /> */}
         <ServiceIconBox classOption="background-1" />
         <CallToAction />
         <HomeSuccess classOption="bg-white" />

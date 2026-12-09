@@ -2,7 +2,7 @@
 import React from "react";
 import Breadcrumb from "../../container/Breadcrumb/Breadcrumb";
 import CareerFromContainer from "../../container/CareerFromContainer/CareerFromContainer";
-
+import ServiceHero from "@/components/ServiceHero";
 import BreadcrumbSchema from "@/components/BreadCrumbSchema";
 import Script from "next/script";
 
@@ -109,12 +109,14 @@ const Career = () => {
     ]}
   />
       {/* Breadcrumb */}
-      <Breadcrumb
-        image="/images/bg/breadcrumb-bg.webp"
-        title="Explore <span class='text-color-span'>Career Opportunities</span> with Anthem Infotech"
-        content="Home"
-        contentTwo="Career"
-      />
+      <ServiceHero>
+        <Breadcrumb
+          image="/images/bg/breadcrumb-bg.webp"
+          title="Explore <span class='text-color-span'>Career Opportunities</span> with Anthem Infotech"
+          content="Home"
+          contentTwo="Career"
+        />
+      </ServiceHero>
 <h1 className="visually-hidden">
   Careers at Anthem Infotech – Join Our Web & AI Development Team
 </h1>

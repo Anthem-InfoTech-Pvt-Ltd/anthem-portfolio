@@ -3,6 +3,7 @@ import Breadcrumb from "../../container/Breadcrumb/Breadcrumb";
 import BreadcrumbSchema from "@/components/BreadCrumbSchema";
 import Script from "next/script";
 import AlbumGallery from "@/container/ImageGallery/Albumgallery";
+import ServiceHero from "@/components/ServiceHero";
 
 // Server-side SSG metadata
 export async function generateMetadata() {
@@ -89,12 +90,18 @@ export default function Portfolio() {
         url: "https://antheminfotech.com/gallery",
       },
     ]}
-  />      <Breadcrumb
-        image="/images/bg/portfoliobg.webp"
-       title={`Explore Our <span class='text-color-span'>Project Gallery</span> – A Showcase of <span class='text-color-span'>Innovation & Success</span>`}
-        content="Home"
-        contentTwo="Gallery"
-      />
+
+  />     
+  
+  
+  <ServiceHero>
+    <Breadcrumb
+      image="/images/bg/portfoliobg.webp"
+      title={`Explore Our <span class='text-color-span'>Project Gallery</span> – A Showcase of <span class='text-color-span'>Innovation & Success</span>`}
+      content="Home"
+      contentTwo="Gallery"
+    />
+  </ServiceHero>
       <h1 className="visually-hidden">
         Our Gallery – Web Development & AI Projects Showcase in Chandigarh
       </h1>

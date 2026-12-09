@@ -5,7 +5,7 @@ import IntroThree from "@/container/IntroSlider/IntroThree";
 import ContactInformation from "../../container/ContactInformation/ContactInformation";
 import Contactsection from "../../container/CallToAction/Contactsection";
 import GoogleMap from "../../container/Map/GoogleMap";
-
+import ServiceHero from "@/components/ServiceHero";
 import ContactFromContainer from "../../container/ContactFromContainer/ContactFromContainer";
 
 export const metadata = {
@@ -94,12 +94,15 @@ const ContactUs = () => {
       />
 
       {/* Breadcrumb */}
-      <Breadcrumb
+      <ServiceHero>
+<Breadcrumb
         image="/images/bg/breadcrumb-bg.webp"
         title="Get in Touch with Anthem Infotech"
         content="Home"
         contentTwo="Contact Us"
       />
+      </ServiceHero>
+      
 
       <ContactInformation classOption="bg-white" />
       <ContactFromContainer classOption="background-1" />
