@@ -4,7 +4,7 @@ function useBrandAPI(token) {
   const getClients = async () => {
     try {
       const response = await axios.get(
-        `${process.env.REACT_APP_PUBLIC_API_URL}/api/Client/ViewAllClient`,
+        `${process.env.NEXT_PUBLIC_API_URL}/api/Client/ViewAllClient`,
         {
           headers: {
             Authorization: `Bearer ${token}`,

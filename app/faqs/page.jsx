@@ -3,7 +3,7 @@ import Breadcrumb from "@/container/Breadcrumb/Breadcrumb";
 import BreadcrumbSchema from "@/components/BreadCrumbSchema";
 import Faq from "@/container/Faq/Faq";
 import Script from "next/script";
-
+import ServiceHero from "@/components/ServiceHero";
 export const metadata = {
   title: "FAQs | Anthem Infotech",
   description: "Find answers to your questions about Anthem Infotech's services, solutions, and how we can help your business succeed with our expert technology offerings. Learn about Web Development, AI Solutions, Custom Software Development, and more.",
@@ -92,12 +92,14 @@ const FaqsPage = () => {
       },
     ]}
   />
-      <Breadcrumb
-        image="/images/bg/faq.webp"
-        title="Everything You Need to Know About Our <span class='text-color-span'>Services</span> and <span class='text-color-span'>Solutions</span>"
-        content="Home"
-        contentTwo="FAQs"
-      />
+      <ServiceHero>
+        <Breadcrumb
+          image="/images/bg/faq.webp"
+          title="Everything You Need to Know About Our <span class='text-color-span'>Services</span> and <span class='text-color-span'>Solutions</span>"
+          content="Home"
+          contentTwo="FAQs"
+        />
+      </ServiceHero>
       <h1 className="visually-hidden">Frequently Asked Questions About Our Software & AI Services</h1>
       <Faq classOption="bg-white" />
     </>

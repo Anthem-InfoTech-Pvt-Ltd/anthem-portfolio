@@ -5,7 +5,7 @@ import BrandContainer from "../../container/Brand/BrandContainer";
 import ClientGallery from "../../container/ImageGallery/Clientgallery";
 import Clientsection from "../../container/CallToAction/Clientsection";
 import Script from "next/script";
-
+import ServiceHero from "@/components/ServiceHero";
 export const metadata = {
   title: "Our Clients - Trusted by Leading Brands | Anthem Infotech",
   description: "Anthem Infotech is trusted by leading brands across various industries. Our clients benefit from innovative technology solutions that drive business growth and transformation. See who trusts us for Web Development, AI Solutions, and Custom Software Development.",
@@ -65,6 +65,7 @@ const OurClients = () => {
           }),
         }}
       />
+     
  <BreadcrumbSchema
     items={[
       {
@@ -76,15 +77,15 @@ const OurClients = () => {
         url: "https://antheminfotech.com/our-clients",
       },
     ]}
-  /> 
-      <Breadcrumb
+  />  <ServiceHero> <Breadcrumb
         image="images/bg/clients.webp"
         title="<span class='text-color-span'>Trusted</span> by <span class='text-color-span'>Leading Brands</span> Across Industries"
         content="Home"
         contentTwo="Our Clients"
-      />
+      /></ServiceHero>
+     
       <h1 className="visually-hidden">Our Clients – Trusted by Leading Brands Worldwide</h1>
-      <BrandContainer/>
+      {/* <BrandContainer/> */}
      
     
       <ClientGallery classOption="bg-white" />

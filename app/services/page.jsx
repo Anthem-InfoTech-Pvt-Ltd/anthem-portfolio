@@ -12,6 +12,7 @@ import ContactInformationThree from "../../container/ContactInformation/ContactI
 import ScrollToTop from "../../components/ScrollToTop";
 import servicesData from "../../data/services/services.json";
 import BreadcrumbSchema from "../../components/BreadCrumbSchema";
+import ServiceHero from "../../components/ServiceHero";
 
 
 const ServicePage = () => {
@@ -47,12 +48,14 @@ const ServicePage = () => {
      
 
       {/* Breadcrumb */}
+      <ServiceHero>
       <Breadcrumb
-        image="/assets/images/bg/breadcrumb-bg-four.webp"
+        image="/images/bg/breadcrumb-bg-four.webp"
         title="End-to-End Partner in <span class='text-color-span'>Developing, Scaling</span>, and <span class='text-color-span'>Transforming</span> Businesses with Technology"
         content="Home"
         contentTwo="Services"
       />
+      </ServiceHero>
 <h1 className="visually-hidden">
   Custom Software Development Services
 </h1>

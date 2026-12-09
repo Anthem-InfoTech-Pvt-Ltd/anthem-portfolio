@@ -2,6 +2,7 @@ import Head from "next/head";
 import Breadcrumb from "../../container/Breadcrumb/Breadcrumb";
 import BreadcrumbSchema from "@/components/BreadCrumbSchema";
 import RequestQuoteContainer from "../../container/RequestQuoteContainer/RequestQuoteContainer";
+import ServiceHero from "../../components/ServiceHero";
 export const metadata = {
   title:
     "Request a Free Quote | Web & AI Software Development Company – Anthem Infotech",
@@ -64,12 +65,14 @@ const RequestQuote = () => {
       },
     ]}
   /> 
-      <Breadcrumb
-        image="/images/bg/breadcrumb-bg-three.webp"
-        title="Request a<span class='text-color-span'> Free Quote</span>"
-        content="Home"
-        contentTwo="Request A Quote"
-      />
+      <ServiceHero>
+        <Breadcrumb
+          image="/images/bg/breadcrumb-bg-three.webp"
+          title="Request a<span class='text-color-span'> Free Quote</span>"
+          content="Home"
+          contentTwo="Request A Quote"
+        />
+      </ServiceHero>
       <h1 className="visually-hidden">
         Request a Free Quote for Your Software Development Project</h1>
       <RequestQuoteContainer classOption="bg-white" />

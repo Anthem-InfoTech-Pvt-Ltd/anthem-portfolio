@@ -11,6 +11,7 @@ import TestimonialContainer from "@/container/Testimonial/TestimonialContainer";
 import TestimonialQuote from "../../container/Testimonial/TestimonialQuote";
 import CallToActionTwo from "@/container/CallToAction/CallToActionTwo";
 import Script from "next/script";
+import ServiceHero from "@/components/ServiceHero";
 
 
 const AboutUs = ({classOption}) => {
@@ -46,13 +47,16 @@ const AboutUs = ({classOption}) => {
       },
     ]}
   />
-      {/* Breadcrumb */}
+  <ServiceHero>
+     {/* Breadcrumb */}
       <Breadcrumb
         image="/images/bg/breadcrumb-bg.webp"
         title="Powering  <span class='text-color-span'>Web</span> &  <span class='text-color-span'> AI Innovation</span>"
         content="Home"
         contentTwo="About Us"
       />
+  </ServiceHero>
+     
 <h1 className="visually-hidden">About Anthem Infotech – Web & AI Software Development Company</h1>
       <AboutFour classOption="bg-white" />
       <Video />
