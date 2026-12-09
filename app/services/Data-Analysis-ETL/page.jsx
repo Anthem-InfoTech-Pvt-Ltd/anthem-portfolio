@@ -6,6 +6,7 @@ import BreadcrumbSchema from "../../../components/BreadCrumbSchema.jsx";
 import ServiceDesign from "../../../container/service/serviceDesign.js";
 import servicesData from "../../../data/services/services.json";
 import ServiceGrid from "../../../components/Services/ServiceGrid.jsx";
+import ServiceHero from "../../../components/ServiceHero.jsx";
 
 const DataAnalysisETL = () => {
   let filterservices = "Data Analysis & ETL"; // The title you want to filter by
@@ -24,28 +25,29 @@ const DataAnalysisETL = () => {
 "
       />
 
-  <BreadcrumbSchema
-    items={[
-      {
-        name: "Home",
-        url: "https://antheminfotech.com/",
-      },
-      {
-        name: "Services/Data-Analysis-ETL",
-        url: "https://antheminfotech.com/services/Data-Analysis-ETL",
-      },
-    ]}
-  /> 
-      <Breadcrumb
-        image="images/bg/Data-Analysis-ETL.webp"
-        title="<span class='text-color-span'>Empower</span> Your Decision-Making with Comprehensive <span class='text-color-span'>Data Solutions</span> and <span class='text-color-span'>Custom Dashboards</span>"
-        content="Home"
-        contentTwo="services"
-        contentThree="Data Analysis & ETL"
+      <BreadcrumbSchema
+        items={[
+          {
+            name: "Home",
+            url: "https://antheminfotech.com/",
+          },
+          {
+            name: "Services/Data-Analysis-ETL",
+            url: "https://antheminfotech.com/services/Data-Analysis-ETL",
+          },
+        ]}
       />
+      <ServiceHero>
+        <Breadcrumb
+          image="images/bg/Data-Analysis-ETL.webp"
+          title="<span class='text-color-span'>Empower</span> Your Decision-Making with Comprehensive <span class='text-color-span'>Data Solutions</span> and <span class='text-color-span'>Custom Dashboards</span>"
+          content="Home"
+          contentTwo="services"
+          contentThree="Data Analysis & ETL"
+        />
+      </ServiceHero>
       <ServiceGrid service={filteredServices} classOption="bg-white" />
       <ServiceDesign service={filteredServices} classOption="bg-white" />
-   
     </React.Fragment>
   );
 };

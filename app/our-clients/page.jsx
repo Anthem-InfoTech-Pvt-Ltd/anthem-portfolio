@@ -84,7 +84,7 @@ const OurClients = () => {
         contentTwo="Our Clients"
       />
       <h1 className="visually-hidden">Our Clients – Trusted by Leading Brands Worldwide</h1>
-      {/* <BrandContainer classOption="section-padding bg-white" /> */}
+      <BrandContainer/>
      
     
       <ClientGallery classOption="bg-white" />

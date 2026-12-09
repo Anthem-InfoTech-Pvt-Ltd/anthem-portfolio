@@ -32,78 +32,100 @@ const getClosest = function (elem, selector) {
 	}
 	return null;
 };
- 
-function slideUp(element, duration = 500) {
-	return new Promise(function (resolve) {
-		element.style.height = element.offsetHeight + "px";
-		element.style.transitionProperty = `height, margin, padding`;
-		element.style.transitionDuration = duration + "ms";
-		element.offsetHeight;
-		element.style.overflow = "hidden";
-		element.style.height = 0;
-		element.style.paddingTop = 0;
-		element.style.paddingBottom = 0;
-		element.style.marginTop = 0;
-		element.style.marginBottom = 0;
-		window.setTimeout(function () {
-			element.style.display = "none";
-			element.style.removeProperty("height");
-			element.style.removeProperty("padding-top");
-			element.style.removeProperty("padding-bottom");
-			element.style.removeProperty("margin-top");
-			element.style.removeProperty("margin-bottom");
-			element.style.removeProperty("overflow");
-			element.style.removeProperty("transition-duration");
-			element.style.removeProperty("transition-property");
-			resolve(false);
-		}, duration);
-	});
+
+// Running animations, so a new tap can cancel the old one
+const running = new WeakMap();
+
+const ANIMATED_PROPS = [
+	"height", "padding-top", "padding-bottom", "margin-top", "margin-bottom",
+	"overflow", "transition-duration", "transition-property",
+];
+
+function cleanup(element) {
+	ANIMATED_PROPS.forEach((prop) => element.style.removeProperty(prop));
 }
 
-function slideDown(element, duration = 500) {
-	return new Promise(function () {
+function cancelRunning(element) {
+	const current = running.get(element);
+	if (!current) return;
+	window.clearTimeout(current.timer);
+	current.resolve(current.opening);
+	running.delete(element);
+}
+
+function animate(element, opening, duration) {
+	// Read height before cancelling, so closing starts from the current position
+	const currentHeight = element.offsetHeight;
+	cancelRunning(element);
+	cleanup(element);
+
+	if (opening) {
 		element.style.removeProperty("display");
-		let display = window.getComputedStyle(element).display;
+		if (window.getComputedStyle(element).display === "none") {
+			element.style.display = "block";
+		}
+	}
 
-		if (display === "none") display = "block";
+	const height = opening ? element.offsetHeight : currentHeight;
+	const collapse = () => {
+		element.style.height = "0px";
+		element.style.paddingTop = "0px";
+		element.style.paddingBottom = "0px";
+		element.style.marginTop = "0px";
+		element.style.marginBottom = "0px";
+	};
 
-		element.style.display = display;
-		let height = element.offsetHeight;
-		element.style.overflow = "hidden";
-		element.style.height = 0;
-		element.style.paddingTop = 0;
-		element.style.paddingBottom = 0;
-		element.style.marginTop = 0;
-		element.style.marginBottom = 0;
-		element.offsetHeight;
-		element.style.transitionProperty = `height, margin, padding`;
-		element.style.transitionDuration = duration + "ms";
+	element.style.overflow = "hidden";
+	if (opening) collapse();
+	else element.style.height = height + "px";
+
+	element.offsetHeight; // force reflow once
+	element.style.transitionProperty = "height, margin, padding";
+	element.style.transitionDuration = duration + "ms";
+
+	if (opening) {
+		cleanupSpacing(element);
 		element.style.height = height + "px";
-		element.style.removeProperty("padding-top");
-		element.style.removeProperty("padding-bottom");
-		element.style.removeProperty("margin-top");
-		element.style.removeProperty("margin-bottom");
-		window.setTimeout(function () {
-			element.style.removeProperty("height");
-			element.style.removeProperty("overflow");
-			element.style.removeProperty("transition-duration");
-			element.style.removeProperty("transition-property");
+	} else {
+		collapse();
+	}
+
+	return new Promise((resolve) => {
+		const timer = window.setTimeout(() => {
+			if (!opening) element.style.display = "none";
+			cleanup(element);
+			running.delete(element);
+			resolve(opening);
 		}, duration);
+		running.set(element, { timer, resolve, opening });
 	});
 }
 
-function slideToggle(element, duration = 500) {
-	if (window.getComputedStyle(element).display === "none") {
-		return slideDown(element, duration);
-	} else {
-		return slideUp(element, duration);
-	}
+function cleanupSpacing(element) {
+	["padding-top", "padding-bottom", "margin-top", "margin-bottom"].forEach((prop) =>
+		element.style.removeProperty(prop)
+	);
+}
+
+function slideUp(element, duration = 250) {
+	return animate(element, false, duration);
+}
+
+function slideDown(element, duration = 250) {
+	return animate(element, true, duration);
+}
+
+function slideToggle(element, duration = 250) {
+	const current = running.get(element);
+	const isClosed = current
+		? !current.opening
+		: window.getComputedStyle(element).display === "none";
+	return isClosed ? slideDown(element, duration) : slideUp(element, duration);
 }
 
 function containsObject(obj, list) {
     var i;
     for (i = 0; i < list.length; i++) {
-		console.log()
         if (list[i].slug === obj.slug) {
             return i;
         }
