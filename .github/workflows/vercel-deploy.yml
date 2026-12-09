@@ -63,3 +63,19 @@ jobs:
             vercel alias set "$DEPLOYMENT_URL" anthemstaging.anthemwork.com
 
           fi
+
+
+      - name: Build Proje            run: npm run bu      ild
+        env:
+    NEXT_PUBLIC_CHAT_API_URL: ${{ secrets.NEXT_PUBLIC_CHAT_API_U      RL }}
+    NEXT_PUBLIC_ADMIN_SECRET_TOKEN: ${{ secrets.NEXT_PUBLIC_ADMIN_SECRET_TO      KEN }}
+    NEXTAUTH_URL: ${{ secrets.NEXTAUTH      _URL }}
+    NEXTAUTH_SECRET: ${{ secrets.NEXTAUTH_SECRET }}
+
+
+
+
+
+
+
+          
