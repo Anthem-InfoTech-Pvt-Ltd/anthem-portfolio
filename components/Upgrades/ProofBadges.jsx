@@ -1,4 +1,5 @@
 import { teamProfiles, upworkStats } from "../../data/site";
+import CountUp from "./CountUp";
 import styles from "./upgrades.module.css";
 
 const ProofBadges = () => {
@@ -8,7 +9,7 @@ const ProofBadges = () => {
         <ul className={styles.badgeRow}>
           {upworkStats.map((stat) => (
             <li key={stat.label} className={styles.badge}>
-              <span className={styles.badgeValue}>{stat.value}</span>
+              <CountUp value={stat.value} className={styles.badgeValue} />
               <span className={styles.badgeLabel}>{stat.label}</span>
             </li>
           ))}

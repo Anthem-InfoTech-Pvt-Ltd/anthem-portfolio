@@ -66,6 +66,21 @@ const HomeAbout = ({ classOption }) => {
                 </Tilt>
               </div>
 
+              <div className="he-chip he-chip-a" aria-hidden="true">
+                <i className="fa-solid fa-award" />
+                <span>
+                  <strong>Since 2011</strong>
+                  Trust &amp; commitment
+                </span>
+              </div>
+              <div className="he-chip he-chip-b" aria-hidden="true">
+                <i className="fa-solid fa-robot" />
+                <span>
+                  <strong>AI-enabled</strong>
+                  Automation that delivers
+                </span>
+              </div>
+
               {/* <div className="shape shape-1" id="scene" ref={sceneEl}>
                 <span data-depth="1"><img src={aboutShape} alt="about-shape" loading="lazy" /></span>
               </div> */}
