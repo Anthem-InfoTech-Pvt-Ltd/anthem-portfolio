@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { useParams, useLocation } from "react-router-dom";
 import { baseApiUrl } from "./baseApiUrl";
+import { sanitizeRichHtml } from "@/lib/sanitizeHtml";
 import { css } from "@emotion/react";
 import { CircleLoader } from "react-spinners";
 import { Nav } from "./nav";
@@ -26,7 +27,9 @@ const ProjectDetails = (props) => {
   useEffect(() => {
     window.scrollTo(0, 0);
     // Define the API URL based on the project name and subcategory
-    const apiUrl = `${baseApiUrl}api/Home/ViewProjectByProjectName?projectname=${projectName},${projectSubCategory}`;
+    const apiUrl = `${baseApiUrl}api/Home/ViewProjectByProjectName?projectname=${encodeURIComponent(
+      `${projectName},${projectSubCategory}`
+    )}`;
     // Start loading animation
     setLoading(true);
 
@@ -62,8 +65,14 @@ const ProjectDetails = (props) => {
   `;
   // Function to handle clicking the Live Preview button
   const handleLivePreviewClick = () => {
-    // Open the live preview link in a new window
-    window.open(projectDetails.url, "_blank");
+    let target;
+    try {
+      target = new URL(projectDetails.url);
+    } catch {
+      return;
+    }
+    if (target.protocol !== "http:" && target.protocol !== "https:") return;
+    window.open(target.href, "_blank", "noopener,noreferrer");
   };
   const styles = `
   .singleslider {
@@ -344,7 +353,7 @@ const ProjectDetails = (props) => {
                 >
                   <div
                     dangerouslySetInnerHTML={{
-                      __html: projectDetails.description,
+                      __html: sanitizeRichHtml(projectDetails.description),
                     }}
                   />
                 </div>

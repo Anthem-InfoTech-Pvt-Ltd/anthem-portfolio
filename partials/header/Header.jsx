@@ -65,9 +65,7 @@ const Header = () => {
   useEffect(() => {
     const fetchToken = async () => {
       try {
-        const response = await axios.post(
-          `${process.env.NEXT_PUBLIC_API_URL}/api/Home/GetTokenForAllAPI?tokenn=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJOYW1lIjoiUmFtYW4gS3VtYXIiLCJuYmYiOjE3MTM0OT`
-        );
+        const response = await axios.post("/api/token");
         localStorage.setItem("token", response.data.token);
       } catch (error) {
         console.error(error);

@@ -367,12 +367,11 @@
 import { useEffect, useState, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import { useSession, signOut, signIn } from "next-auth/react";
-const BACKEND = process.env.NEXT_PUBLIC_CHAT_API_URL;
-const ADMIN_TOKEN = process.env.NEXT_PUBLIC_ADMIN_SECRET_TOKEN;
+// Calls go to the same-origin /api/admin proxy, which checks the session and attaches the secret server-side.
+const BACKEND = "";
 
 const adminHeaders = {
   "Content-Type": "application/json",
-  "x-admin-token": ADMIN_TOKEN,
 };
 
 const styles = {

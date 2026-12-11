@@ -117,6 +117,7 @@ const CareerForm = () => {
       formData.append("uploadresume", data.uploadresume);
       formData.append("SelectJoining", joiningDays);
       formData.append("PostApply", data.postapply.trim());
+      formData.append("RecaptchaToken", recaptchaToken);
 
       if (token && recaptchaToken) {
         const res = await axios.post(
