@@ -14,6 +14,7 @@ import "../app/assets/css/font-awesome/css/all.css";
 import "../app/assets/css/font-awesome/css/fontawesome.min.css";
 import LayoutWrapper from "@/components/LayoutWrapper";
 import RecaptchaProvider from '@/components/RecaptchaProvider';
+import AosInit from "@/components/AosInit";
 import Script from "next/script";
 
 export const metadata = {
@@ -143,6 +144,7 @@ export default function RootLayout({ children }) {
     `}
   </Script>
 
+<AosInit />
 <RecaptchaProvider>
   <LayoutWrapper>{children}</LayoutWrapper>
 </RecaptchaProvider>
