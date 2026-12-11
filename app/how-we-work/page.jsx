@@ -27,18 +27,18 @@ const process = [
     text: "Short iterations with regular demos, so you see working software and can change direction early.",
   },
   {
-    title: "4. Launch & support",
+    title: "4. Launch & Support",
     text: "We deploy, hand over documentation and stay available for fixes, monitoring and the next release.",
   },
 ];
 
 const models = [
   {
-    title: "Fixed price",
+    title: "Fixed Price",
     text: "Best for a well-defined scope such as an MVP or a single module. You agree the deliverables, timeline and price up front.",
   },
   {
-    title: "Dedicated team",
+    title: "Dedicated Team",
     text: "Best for a product that keeps evolving. Engineers work as an extension of your team for a monthly commitment.",
   },
   {
@@ -65,10 +65,10 @@ const HowWeWorkPage = () => (
     </ServiceHero>
     <div className={styles.pageSection}>
       <div className="container">
-        <h1 className="visually-hidden">How Anthem Infotech works with clients</h1>
+        <h1 className="visually-hidden">How Anthem Infotech Works with Clients</h1>
 
         <div className={styles.sectionHeading}>
-          <h2>Our process</h2>
+          <h2>Our Process</h2>
           <p>A simple, predictable path from first call to a product in production.</p>
         </div>
         <ol className={styles.stepList}>
@@ -81,7 +81,7 @@ const HowWeWorkPage = () => (
         </ol>
 
         <div className={styles.sectionHeading} style={{ marginTop: 60 }}>
-          <h2>Engagement models</h2>
+          <h2>Engagement Models</h2>
           <p>Pick the model that matches how well your scope is defined.</p>
         </div>
         <ul className={styles.cardGrid}>

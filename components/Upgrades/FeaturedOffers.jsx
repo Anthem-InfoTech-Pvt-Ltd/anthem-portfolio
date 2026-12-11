@@ -7,7 +7,7 @@ const FeaturedOffers = () => (
   <section className={styles.offersSection} aria-labelledby="featured-offers-heading">
     <div className="container">
       <div className={styles.sectionHeading}>
-        <h2 id="featured-offers-heading">What we do best</h2>
+        <h2 id="featured-offers-heading">What We Do Best</h2>
         <p>
           Three focused offers built on our most recent work, backed by more than a decade of
           delivery since 2011.

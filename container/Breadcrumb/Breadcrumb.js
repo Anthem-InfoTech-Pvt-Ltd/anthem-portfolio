@@ -3,6 +3,7 @@
 import PropTypes from "prop-types";
 import Link from "next/link";
 import React from "react";
+import { toTitleCase } from "@/lib/titleCase";
 
 const Breadcrumb = ({ title, content, contentTwo, contentThree, image }) => {
   const publicUrl = process.env.NEXT_PUBLIC_CLOUDINARY_IMAGE_BASE_URL;
@@ -48,9 +49,9 @@ const capitalize = (text) =>
         <div className="container ">
           <h1
             className="title"
-            dangerouslySetInnerHTML={{ __html: title }}
+            dangerouslySetInnerHTML={{ __html: toTitleCase(title) }}
           ></h1>
-        </div>
+           </div>
       </div> */}
 
       <div className="relative page-breadcrumb position-static " >

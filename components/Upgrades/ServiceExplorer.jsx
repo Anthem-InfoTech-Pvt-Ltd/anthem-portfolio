@@ -73,7 +73,7 @@ const ServiceExplorer = () => {
       <div className="container">
         <header className="se-header">
           <h2 id="se-heading" className="se-title">
-            More ways we can help your business grow
+            More Ways We Can Help Your Business Grow
           </h2>
           <p className="se-lead">
             Since 2011, we excel in AI-powered software development, ML-based automation,

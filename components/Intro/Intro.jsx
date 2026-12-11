@@ -1,4 +1,5 @@
 
+import { toTitleCase } from "@/lib/titleCase";
 import PropTypes from "prop-types";
 import Image from "next/image";
 import Link from "next/link";
@@ -107,7 +108,7 @@ const Intro = ({ data }) => {
             <div className="intro-content mt-xl-8 mt-lg-8 mt-md-8 mt-sm-8 mt-xs-8">
               <h1
                 className="title"
-                dangerouslySetInnerHTML={{ __html: splitWords(data.title) }}
+                dangerouslySetInnerHTML={{ __html: splitWords(toTitleCase(data.title)) }}
               />
               <div className="desc">
                 <p>{data.desc}</p>

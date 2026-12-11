@@ -4,6 +4,7 @@ import BreadcrumbSchema from "../../components/BreadCrumbSchema";
 import ServiceHero from "../../components/ServiceHero";
 import { caseStudies, isCaseStudyComplete } from "../../data/caseStudies";
 import styles from "../../components/Upgrades/upgrades.module.css";
+import { toTitleCase } from "@/lib/titleCase";
 
 const allComplete = caseStudies.every(isCaseStudyComplete);
 
@@ -18,7 +19,7 @@ export const metadata = {
 
 const Field = ({ label, value }) => (
   <div className={styles.field}>
-    <h3>{label}</h3>
+    <h3>{toTitleCase(label)}</h3>
     {value ? <p>{value}</p> : <p className={styles.tbc}>To be added</p>}
   </div>
 );
@@ -41,11 +42,11 @@ const CaseStudiesPage = () => (
     </ServiceHero>
     <div className={styles.pageSection}>
       <div className="container">
-        <h1 className="visually-hidden">Anthem Infotech case studies</h1>
+        <h1 className="visually-hidden">Anthem Infotech Case Studies</h1>
         {caseStudies.map((study) => (
           <article key={study.slug} className={styles.caseStudy} id={study.slug}>
             <div>
-              <h2>{study.title}</h2>
+              <h2>{toTitleCase(study.title)}</h2>
               <p className={styles.caseMeta}>
                 {study.client} &middot; {study.industry}
               </p>

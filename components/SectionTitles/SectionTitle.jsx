@@ -2,13 +2,14 @@
 
 import PropTypes from "prop-types";
 import { memo, useMemo } from "react";
+import { toTitleCase } from "@/lib/titleCase";
 
 const SectionTitleComponent = ({ title,
     subTitle,
     titleOption = "text-center",
     headingOption = "title" }) => {
     const titleContent = useMemo(() => ({
-        __html: title || ''
+        __html: toTitleCase(title || '')
     }), [title]);
 
     const subTitleContent = useMemo(() => ({
