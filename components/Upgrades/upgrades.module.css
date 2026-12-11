@@ -74,47 +74,53 @@
   text-transform: uppercase;
 }
 
-.marquee {
-  display: flex;
+.lane {
+  position: relative;
   overflow: hidden;
-  margin-bottom: 14px;
+  padding: 14px 0;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
   mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
 }
 
-.track {
+.lane:active {
+  cursor: grabbing;
+}
+
+.strip {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+.set {
   display: flex;
   flex: none;
   gap: 14px;
   margin: 0;
-  padding: 6px 14px 6px 0;
+  padding: 0 14px 0 0;
   list-style: none;
-  animation: marquee 36s linear infinite;
-}
-
-.reverse .track {
-  animation-direction: reverse;
-  animation-duration: 44s;
-}
-
-.marquee:hover .track {
-  animation-play-state: paused;
 }
 
 .tech {
+  --p: 0;
   display: inline-flex;
   align-items: center;
   gap: 10px;
   padding: 12px 24px;
-  border: 1px solid #e3e6f6;
+  border: 1px solid color-mix(in srgb, #1f2347 calc(var(--p) * 100%), #e3e6f6);
   border-radius: 999px;
-  background: #f7f8ff;
-  color: #1f2347;
+  background: color-mix(in srgb, #1f2347 calc(var(--p) * 100%), #f7f8ff);
+  color: color-mix(in srgb, #ffffff calc(var(--p) * 100%), #1f2347);
+  box-shadow: 0 calc(var(--p) * 14px) calc(var(--p) * 26px) calc(var(--p) * -10px)
+    rgba(31, 35, 71, 0.55);
   font-size: 16px;
   font-weight: 600;
   white-space: nowrap;
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease,
-    color 0.3s ease, box-shadow 0.3s ease;
+  transform: translateY(calc(var(--p) * -6px)) scale(calc(1 + var(--p) * 0.16));
 }
 
 .tech::before {
@@ -123,20 +129,16 @@
   height: 8px;
   border-radius: 50%;
   background: linear-gradient(135deg, #34cccf, #0e6497);
+  transform: scale(calc(1 + var(--p) * 0.5));
 }
 
-.tech:hover {
-  transform: translateY(-5px) scale(1.05);
-  background: #1f2347;
-  color: #ffffff;
-  box-shadow: 0 14px 28px -10px rgba(31, 35, 71, 0.5);
+.marqueeHint {
+  margin: 4px 0 0;
+  color: #8a8fb0;
+  font-size: 13px;
+  text-align: center;
 }
 
-@keyframes marquee {
-  to {
-    transform: translateX(-100%);
-  }
-}
 
 .cardItem {
   display: flex;
