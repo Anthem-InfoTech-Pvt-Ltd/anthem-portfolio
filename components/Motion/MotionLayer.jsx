@@ -61,8 +61,15 @@ export default function MotionLayer() {
   const dotRef = useRef(null);
 
   useEffect(() => {
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    // Automated browsers (AI agents, crawlers driven by WebDriver) get the static page:
+    // nothing hidden until scrolled and no buttons that move under their cursor.
+    // Append ?motion to a URL to preview the animated version in such a browser.
+    const automated =
+      navigator.webdriver === true && !new URLSearchParams(window.location.search).has("motion");
+    const reduce =
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches || automated;
+    const finePointer =
+      window.matchMedia("(hover: hover) and (pointer: fine)").matches && !automated;
     const root = document.documentElement;
     const ring = ringRef.current;
     const dot = dotRef.current;

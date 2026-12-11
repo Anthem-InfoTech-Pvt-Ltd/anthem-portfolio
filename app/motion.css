@@ -391,18 +391,91 @@ html[data-cursor-out] .cursor-dot {
   stroke: var(--brand-teal);
 }
 
-/* ---------- Buttons: magnetic pull and glow ---------- */
-.btn-bottom {
+/* ---------- Buttons: gradient wipe, sliding arrow, magnetic pull ---------- */
+.btn.btn-bottom {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65em;
+  min-height: 44px;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 10px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
   translate: var(--bx, 0px) calc(var(--by, 0px) - var(--lift, 0px));
-  transition: translate 0.4s var(--ease-out), box-shadow 0.35s ease;
+  transition: translate 0.4s var(--ease-out), box-shadow 0.35s ease, scale 0.2s ease;
 }
-.btn-bottom:hover {
+/* Replaces the old 3D flip: a brand gradient sweeps in from the left */
+.btn.btn-bottom::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: linear-gradient(110deg, var(--brand-blue) 0%, var(--brand-teal) 100%);
+  opacity: 1;
+  transform: translateX(-101%);
+  transition: transform 0.55s var(--ease-out);
+}
+.btn.btn-bottom:hover::before,
+.btn.btn-bottom:focus-visible::before {
+  transform: none;
+}
+/* Arrow glyph drawn with a mask so it inherits the text colour */
+.btn.btn-bottom::after {
+  content: "";
+  flex: none;
+  width: 1.05em;
+  height: 1.05em;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+  transition: transform 0.4s var(--ease-out);
+}
+.btn.btn-bottom:hover::after,
+.btn.btn-bottom:focus-visible::after {
+  transform: translateX(5px);
+}
+.btn.btn-bottom:hover,
+.btn.btn-bottom:focus-visible {
+  color: #fff;
+}
+.btn.btn-bottom:hover {
   --lift: 3px;
-  box-shadow: 0 18px 36px -10px rgba(52, 204, 207, 0.6);
+  box-shadow: 0 18px 36px -12px rgba(14, 100, 151, 0.55);
 }
-.btn-bottom:active {
+.btn.btn-bottom:active {
   --lift: 0px;
   scale: 0.97;
+}
+
+/* ---------- Text links: underline that thickens and turns teal ---------- */
+main p a:not(.btn),
+.link-fx {
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+  transition: text-decoration-color 0.3s ease, text-decoration-thickness 0.3s ease;
+}
+main p a:not(.btn):hover,
+main p a:not(.btn):focus-visible,
+.link-fx:hover,
+.link-fx:focus-visible {
+  text-decoration-color: var(--brand-teal);
+  text-decoration-thickness: 2px;
+}
+
+/* Printing or saving as PDF should never capture a half-revealed page */
+@media print {
+  [data-reveal][data-reveal-ready]:not([data-revealed]) {
+    opacity: 1;
+    filter: none;
+    transform: none;
+  }
 }
 
 /* ---------- Inner page banner ---------- */

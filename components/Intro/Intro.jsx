@@ -112,13 +112,14 @@ const Intro = ({ data }) => {
               <div className="desc">
                 <p>{data.desc}</p>
               </div>
-              <Link href="/request-a-quote" className="btn btn-bottom" data-hover="Get Started">
+              <Link href="/request-a-quote" className="btn btn-bottom">
                 Get Started
+                <span className="sr-only"> and request a free project quote</span>
               </Link>
 
-              <Link href="/services" className="btn btn-bottom" data-hover="Learn More">
+              <Link href="/services" className="btn btn-bottom">
                 Learn More
-                <span className="sr-only"> about our services</span>
+                <span className="sr-only"> about our software services</span>
               </Link>
 
             </div>
