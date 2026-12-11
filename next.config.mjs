@@ -22,7 +22,7 @@ const nextConfig = {
       "https://res.cloudinary.com/dzmfvr3dm/image/upload/images/gallery",
     NEXT_PUBLIC_URL: process.env.NEXT_PUBLIC_URL ?? "",
     NEXT_PUBLIC_URL_CONTENT:
-      process.env.NEXT_PUBLIC_URL_CONTENT ?? "https://antheminfotech.com",
+      process.env.NEXT_PUBLIC_URL_CONTENT ?? "https://management.workanthem.com",
     NEXT_PUBLIC_CANONICAL_URL:
       process.env.NEXT_PUBLIC_CANONICAL_URL ?? "https://antheminfotech.com",
     // Legacy CRA-style variables used by older components; without these the
