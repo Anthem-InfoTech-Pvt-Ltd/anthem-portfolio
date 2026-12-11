@@ -58,6 +58,8 @@ export const featuredOffers = [
       "Search, extract and answer questions across contracts, reports and records with retrieval-augmented AI your team can trust.",
     href: "/services/AI-Powered-Solutions",
     cta: "See AI solutions",
+    image: "/images/home/offer-ai-rag.webp",
+    imageAlt: "Documents flowing through an AI network into verified answers",
   },
   {
     title: "B2B SaaS MVPs in 6\u20138 Weeks",
@@ -65,6 +67,8 @@ export const featuredOffers = [
       "From idea to a working, billable product. A fixed scope, weekly demos and a codebase you own from day one.",
     href: "/services/MVP-Development",
     cta: "See MVP development",
+    image: "/images/home/offer-saas-mvp.webp",
+    imageAlt: "App interface panels launching from a laptop",
   },
   {
     title: ".NET & Azure Modernization",
@@ -72,5 +76,7 @@ export const featuredOffers = [
       "Move legacy ASP.NET and on-premise systems to current .NET and Azure without stopping the business that depends on them.",
     href: "/services/Enterprise-Software",
     cta: "See enterprise software",
+    image: "/images/home/offer-azure-modernization.webp",
+    imageAlt: "Legacy servers transforming into a connected cloud platform",
   },
 ];

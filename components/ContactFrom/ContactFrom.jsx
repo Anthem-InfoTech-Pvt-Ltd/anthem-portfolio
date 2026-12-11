@@ -10,7 +10,11 @@ import Swal from 'sweetalert2';
 const EMAIL_REGEX = /^(?!.*\.\.)[A-Za-z0-9][A-Za-z0-9._%+-]*@[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?)*\.[A-Za-z]{2,10}$/;
 
 const ContactForm = () => {
-    const [token] = useState(typeof window !== "undefined" ? localStorage.getItem("token") : null);
+    const [token, setToken] = useState(null);
+
+    useEffect(() => {
+        setToken(localStorage.getItem("token"));
+    }, []);
     const { executeRecaptcha } = useGoogleReCaptcha(); // ✅ v3 hook
 
     // color body 

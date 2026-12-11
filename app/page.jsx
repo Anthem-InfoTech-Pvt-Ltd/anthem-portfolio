@@ -57,6 +57,7 @@ import ProofBadges from "../components/Upgrades/ProofBadges";
 import FeaturedOffers from "../components/Upgrades/FeaturedOffers";
 import TechMarquee from "../components/Upgrades/TechMarquee";
 import Script from "next/script";
+import "./home-enhance.css";
 
 
 export default function HomePage() {

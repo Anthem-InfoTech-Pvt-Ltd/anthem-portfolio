@@ -5,21 +5,13 @@ import Link from "next/link";
 import Image from "next/image";
 
 const Logo = ({ image }) => {
-  const [isDarkMode, setIsDarkMode] = useState(false);
+  // Start with the server's value and read localStorage after mount, so the first client
+  // render matches the server HTML.
+  const [appDarkMode, setAppDarkMode] = useState(false);
 
   useEffect(() => {
-    const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
-    setIsDarkMode(mediaQuery.matches); // initial mode
-
-    const handleChange = (e) => setIsDarkMode(e.matches);
-    mediaQuery.addEventListener("change", handleChange);
-
-    return () => mediaQuery.removeEventListener("change", handleChange);
+    setAppDarkMode(Boolean(localStorage.getItem("appDarkMode")));
   }, []);
-
-  const appDarkMode = typeof window !== "undefined" 
-    ? localStorage.getItem("appDarkMode") 
-    : null;
 
   return (
     <div className="header-logo">

@@ -36,6 +36,8 @@ const REVEALS = [
   [".card.zoom-effect", "up"],
   [".single-portfolio", "up"],
   [".equal-card", "up"],
+  [".pf-filter-bar", "up"],
+  [".pf-intro", "up"],
   [".technology-box", "left"],
   [".about-funfact", "up"],
 ];

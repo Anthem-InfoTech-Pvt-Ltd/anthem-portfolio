@@ -3,6 +3,18 @@ import { NextResponse } from "next/server";
 const API_BASE =
   process.env.NEXT_PUBLIC_API_URL || "https://anthemwebsiteapi.workanthem.com";
 
+function unexpiredAccessToken(value) {
+  try {
+    const payload = JSON.parse(
+      Buffer.from(value.split(".")[1], "base64url").toString("utf8")
+    );
+    const now = Math.floor(Date.now() / 1000);
+    return payload.exp && payload.exp - 60 > now ? value : null;
+  } catch {
+    return null;
+  }
+}
+
 // Exchanges the server-held secret for the public API bearer token, so the secret never ships to browsers.
 export async function POST(req) {
   const fetchSite = req.headers.get("sec-fetch-site");
@@ -15,6 +27,15 @@ export async function POST(req) {
     return NextResponse.json(
       { error: "Token exchange is not configured" },
       { status: 503 }
+    );
+  }
+
+  // Temporary exception: a short-lived access token stored in the env var is returned as-is until it expires.
+  const passthrough = unexpiredAccessToken(secret);
+  if (passthrough) {
+    return NextResponse.json(
+      { token: passthrough },
+      { headers: { "Cache-Control": "no-store" } }
     );
   }
 
