@@ -24,8 +24,33 @@ const REVEALS = [
   ['[class*="badgeRow"]', "zoom"],
   [".row-cols-lg-4 > .col", "up"],
   [".brand-item", "zoom"],
+  // Inner pages
+  [".contact-info", "up"],
+  [".contact-form-area", "right"],
+  [".team-container .team", "up"],
+  [".gallery-card", "up"],
+  [".masonry-item", "zoom"],
+  [".service-card", "up"],
+  [".industry-item", "zoom"],
+  [".portfolio-item", "zoom"],
+  [".card.zoom-effect", "up"],
+  [".single-portfolio", "up"],
+  [".equal-card", "up"],
+  [".technology-box", "left"],
+  [".about-funfact", "up"],
 ];
-const SPOTLIGHT = [".icon-box", '[class*="upgrades-module"][class$="__card"]'];
+const SPOTLIGHT = [
+  ".icon-box",
+  '[class*="upgrades-module"][class$="__card"]',
+  ".service-card",
+  ".gallery-card",
+  ".equal-card",
+  ".contact-info",
+  ".about-funfact",
+  ".technology-box",
+  ".static-testimonial",
+  ".card.zoom-effect",
+];
 const HERO_PARALLAX = ".intro-section .hero-bg-img";
 const INTERACTIVE =
   "a,button,[role='button'],input,textarea,select,label,summary,[data-spotlight]";
@@ -132,34 +157,6 @@ export default function MotionLayer() {
 
     if (reduce) return () => cleanups.forEach((fn) => fn());
 
-    // Tag existing markup so no component has to be rewritten
-    REVEALS.forEach(([selector, kind]) =>
-      document.querySelectorAll(selector).forEach((el) => {
-        if (!el.hasAttribute("data-reveal")) el.setAttribute("data-reveal", kind);
-      })
-    );
-    SPOTLIGHT.forEach((selector) =>
-      document.querySelectorAll(selector).forEach((el) => el.setAttribute("data-spotlight", ""))
-    );
-    document.querySelectorAll(HERO_PARALLAX).forEach((el) => {
-      el.setAttribute("data-parallax", "0.3");
-      el.setAttribute("data-ps", "1.3");
-      el.style.setProperty("--ps", "1.3");
-    });
-    document.querySelectorAll(".about-image-area").forEach((area) =>
-      area.querySelectorAll(".about-image").forEach((img, i) =>
-        img.setAttribute("data-float", i % 2 ? "0.09" : "-0.07")
-      )
-    );
-
-    // Stagger siblings that reveal together (wraps every four so later rows stay snappy)
-    const siblingCount = new Map();
-    document.querySelectorAll("[data-reveal]").forEach((el) => {
-      const n = siblingCount.get(el.parentElement) || 0;
-      siblingCount.set(el.parentElement, n + 1);
-      if (n > 0) el.style.setProperty("--d", `${(n % 4) * 120}ms`);
-    });
-
     const revealObserver = new IntersectionObserver(
       (entries) =>
         entries.forEach((entry) => {
@@ -172,10 +169,6 @@ export default function MotionLayer() {
         }),
       { rootMargin: "0px 0px -8% 0px", threshold: 0.1 }
     );
-    document.querySelectorAll("[data-reveal]:not([data-revealed])").forEach((el) => {
-      el.setAttribute("data-reveal-ready", "");
-      revealObserver.observe(el);
-    });
     cleanups.push(() => revealObserver.disconnect());
 
     // Only animate parallax nodes that are on screen
@@ -183,12 +176,63 @@ export default function MotionLayer() {
       entries.forEach((e) => (e.isIntersecting ? visible.add(e.target) : visible.delete(e.target)));
       request();
     });
-    document
-      .querySelectorAll("[data-parallax],[data-float]")
-      .forEach((el) => motionObserver.observe(el));
     cleanups.push(() => {
       motionObserver.disconnect();
       visible.clear();
+    });
+
+    // Tag markup so no component has to be rewritten. Pages that fetch their content
+    // render cards after the first pass, so this runs again whenever the DOM grows.
+    const seen = new WeakSet();
+    const fresh = (el) => {
+      if (seen.has(el)) return false;
+      seen.add(el);
+      return true;
+    };
+    const staggerCount = new Map();
+    const scan = () => {
+      REVEALS.forEach(([selector, kind]) =>
+        document.querySelectorAll(selector).forEach((el) => {
+          if (!fresh(el) || el.hasAttribute("data-reveal")) return;
+          el.setAttribute("data-reveal", kind);
+          // Grid columns wrap each card, so count within the row instead of the column
+          const group = el.closest(".row") || el.parentElement;
+          const n = staggerCount.get(group) || 0;
+          staggerCount.set(group, n + 1);
+          if (n > 0) el.style.setProperty("--d", `${(n % 4) * 120}ms`);
+          el.setAttribute("data-reveal-ready", "");
+          revealObserver.observe(el);
+        })
+      );
+      SPOTLIGHT.forEach((selector) =>
+        document.querySelectorAll(selector).forEach((el) => el.setAttribute("data-spotlight", ""))
+      );
+      document.querySelectorAll(HERO_PARALLAX).forEach((el) => {
+        if (!fresh(el)) return;
+        el.setAttribute("data-parallax", "0.3");
+        el.setAttribute("data-ps", "1.3");
+        el.style.setProperty("--ps", "1.3");
+      });
+      document.querySelectorAll(".about-image-area").forEach((area) =>
+        area.querySelectorAll(".about-image").forEach((img, i) => {
+          if (fresh(img)) img.setAttribute("data-float", i % 2 ? "0.09" : "-0.07");
+        })
+      );
+      document
+        .querySelectorAll("[data-parallax],[data-float]")
+        .forEach((el) => motionObserver.observe(el));
+    };
+
+    scan();
+    let scanTimer = 0;
+    const mutations = new MutationObserver(() => {
+      window.clearTimeout(scanTimer);
+      scanTimer = window.setTimeout(scan, 150);
+    });
+    mutations.observe(document.body, { childList: true, subtree: true });
+    cleanups.push(() => {
+      mutations.disconnect();
+      window.clearTimeout(scanTimer);
     });
 
     if (finePointer) {
@@ -226,7 +270,7 @@ export default function MotionLayer() {
         if (magnetEl && magnetEl !== nextMagnet) resetMagnet(magnetEl);
         magnetEl = nextMagnet;
 
-        heroEl = t?.closest(".intro-section") || null;
+        heroEl = t?.closest(".intro-section, .page-title-section") || null;
         request();
       };
       const onLeave = () => {

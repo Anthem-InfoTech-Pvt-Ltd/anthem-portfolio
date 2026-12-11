@@ -405,6 +405,71 @@ html[data-cursor-out] .cursor-dot {
   scale: 0.97;
 }
 
+/* ---------- Inner page banner ---------- */
+.page-title-section {
+  overflow: hidden;
+}
+.page-hero-bg {
+  position: absolute;
+  inset: 0;
+  background-position: center;
+  background-size: cover;
+  animation: kenburns 14s ease-out both;
+}
+.page-title-section .hero-fx {
+  z-index: 0;
+}
+.page-title-section .page-title,
+.page-title-section .breadcrumb {
+  position: relative;
+  z-index: 2;
+}
+.page-title-section .page-title .title {
+  background: linear-gradient(100deg, #fff 30%, #9ff3f4 50%, #fff 70%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: hero-rise 1s var(--ease-out) both, shimmer 5s linear 1s infinite;
+}
+.page-title-section .page-title::after {
+  content: "";
+  display: block;
+  width: 0;
+  height: 4px;
+  margin: 14px auto 0;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--brand-blue), var(--brand-teal));
+  animation: rule-draw 0.9s var(--ease-out) 0.6s forwards;
+}
+@keyframes rule-draw {
+  to {
+    width: 84px;
+  }
+}
+.page-title-section .breadcrumb li {
+  animation: hero-rise 0.9s var(--ease-out) 0.45s both;
+}
+.page-title-section .breadcrumb li + li {
+  animation-delay: 0.6s;
+}
+.page-title-section .breadcrumb li + li + li {
+  animation-delay: 0.75s;
+}
+
+/* Inner page cards */
+.gallery-card .gallery-card-img,
+.portfolio-item img {
+  transition: transform 0.7s var(--ease-out);
+}
+.gallery-card:hover .gallery-card-img,
+.portfolio-item:hover img {
+  transform: scale(1.08);
+}
+.contact-item {
+  border-radius: 12px;
+}
+
 /* Header turns to frosted glass once the page scrolls */
 .header-section,
 .sticky-header {
