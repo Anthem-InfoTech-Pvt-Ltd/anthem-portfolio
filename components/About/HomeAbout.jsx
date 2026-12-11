@@ -2,7 +2,7 @@
 
 import { useState, useRef, useEffect } from "react";
 import { useInView } from "react-intersection-observer";
-import CountUp from "react-countup";
+import AnimatedNumber from "../CounterUp/AnimatedNumber";
 import SectionTitle from '../SectionTitles/SectionTitle';
 import SectionTitleTwo from '../SectionTitles/SectionTitleTwo';
 import Tilt from 'react-parallax-tilt';
@@ -83,7 +83,7 @@ const HomeAbout = ({ classOption }) => {
                 <div className="col-md-5 col-sm-6 col-12 mb-6">
                   <div className="about-funfact">
                     <div className="number" ref={clientsRef}>
-                      <CountUp end={didViewCountUp ? 50 : 0} />+
+                      <AnimatedNumber end={50} suffix="+" />
                     </div>
                     <h6 className="text">Happy Clients</h6>
                   </div>
@@ -92,7 +92,7 @@ const HomeAbout = ({ classOption }) => {
                 <div className="col-md-5 col-sm-6 col-12 mb-6">
                   <div className="about-funfact">
                     <div className="number" ref={projectsRef}>
-                      <CountUp end={didViewCountUp ? 120 : 0} />+
+                      <AnimatedNumber end={120} suffix="+" />
                     </div>
                     <h6 className="text">Completed Projects</h6>
                   </div>

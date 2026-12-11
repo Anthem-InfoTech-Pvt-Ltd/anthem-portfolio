@@ -1,0 +1,585 @@
+:root {
+  --brand-navy: #030f27;
+  --brand-teal: #34cccf;
+  --brand-blue: #0e6497;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@property --ang {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Scroll progress */
+.scroll-progress {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 4px;
+  z-index: 10001;
+  pointer-events: none;
+  transform-origin: 0 50%;
+  transform: scaleX(var(--scroll, 0));
+  background: linear-gradient(90deg, var(--brand-blue), var(--brand-teal));
+  box-shadow: 0 0 12px rgba(52, 204, 207, 0.7);
+}
+
+/* Skip link */
+.skip-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 10002;
+  padding: 10px 16px;
+  border-radius: 6px;
+  background: var(--brand-navy);
+  color: #fff;
+  transform: translateY(-200%);
+  transition: transform 0.2s var(--ease-out);
+}
+.skip-link:focus {
+  transform: none;
+  color: #fff;
+}
+
+/* ---------- Cursor follower (fine pointers only) ---------- */
+.cursor-ring,
+.cursor-dot {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 10000;
+  pointer-events: none;
+  opacity: 0;
+}
+.cursor-ring {
+  width: 40px;
+  height: 40px;
+  margin: -20px 0 0 -20px;
+  border: 1.5px solid var(--brand-teal);
+  border-radius: 50%;
+  transition: opacity 0.3s ease, width 0.35s var(--ease-out), height 0.35s var(--ease-out),
+    margin 0.35s var(--ease-out), background-color 0.3s ease;
+}
+.cursor-dot {
+  width: 7px;
+  height: 7px;
+  margin: -3.5px 0 0 -3.5px;
+  border-radius: 50%;
+  background: var(--brand-teal);
+  transition: opacity 0.3s ease;
+}
+html[data-cursor] .cursor-ring,
+html[data-cursor] .cursor-dot {
+  opacity: 1;
+}
+html[data-cursor-out] .cursor-ring,
+html[data-cursor-out] .cursor-dot {
+  opacity: 0;
+}
+.cursor-ring.is-active {
+  width: 72px;
+  height: 72px;
+  margin: -36px 0 0 -36px;
+  background: rgba(52, 204, 207, 0.16);
+}
+.cursor-ring.is-down {
+  width: 28px;
+  height: 28px;
+  margin: -14px 0 0 -14px;
+  background: rgba(52, 204, 207, 0.3);
+}
+@media (hover: none), (pointer: coarse) {
+  .cursor-ring,
+  .cursor-dot {
+    display: none;
+  }
+}
+
+/* ---------- Parallax ---------- */
+[data-parallax] {
+  will-change: transform;
+  transform: translate3d(0, var(--py, 0px), 0) scale(var(--ps, 1.18));
+}
+[data-float] {
+  will-change: translate;
+  translate: 0 var(--fy, 0px);
+}
+
+/* ---------- Hero ---------- */
+.intro-section {
+  overflow: hidden;
+}
+.intro-section > .container {
+  transform: translate3d(0, calc(var(--hero-p, 0) * -90px), 0);
+  opacity: calc(1 - var(--hero-p, 0) * 1.15);
+}
+
+/* Grid that lights up around the pointer, plus a soft teal glow */
+.hero-fx {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.hero-fx::before {
+  content: "";
+  position: absolute;
+  inset: -64px 0 0 -64px;
+  background-image: linear-gradient(rgba(255, 255, 255, 0.16) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.16) 1px, transparent 1px);
+  background-size: 64px 64px;
+  -webkit-mask-image: radial-gradient(
+    460px circle at calc(var(--hx, 30%) + 64px) calc(var(--hy, 45%) + 64px),
+    #000 0,
+    transparent 70%
+  );
+  mask-image: radial-gradient(
+    460px circle at calc(var(--hx, 30%) + 64px) calc(var(--hy, 45%) + 64px),
+    #000 0,
+    transparent 70%
+  );
+}
+.hero-fx::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    560px circle at var(--hx, 30%) var(--hy, 45%),
+    rgba(52, 204, 207, 0.24),
+    transparent 65%
+  );
+}
+
+.hero-scroll {
+  position: absolute;
+  left: 50%;
+  bottom: 104px;
+  z-index: 9;
+  width: 26px;
+  height: 42px;
+  translate: -50% 0;
+  border: 2px solid rgba(255, 255, 255, 0.75);
+  border-radius: 14px;
+  pointer-events: none;
+}
+.hero-scroll::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 8px;
+  width: 4px;
+  height: 8px;
+  margin-left: -2px;
+  border-radius: 2px;
+  background: #fff;
+  animation: scroll-dot 1.8s var(--ease-out) infinite;
+}
+@keyframes scroll-dot {
+  0% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+@media (max-width: 991px), (max-height: 600px) {
+  .hero-scroll {
+    display: none;
+  }
+}
+
+/* Slow zoom-out on the hero photo */
+@keyframes kenburns {
+  from {
+    scale: 1.14;
+  }
+  to {
+    scale: 1;
+  }
+}
+.intro-section .hero-bg-img {
+  animation: kenburns 14s var(--ease-out) both;
+}
+
+/* Headline: each word rises out of a mask */
+.hw {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+.hw > span {
+  display: inline-block;
+  transform: translate3d(0, 115%, 0) rotate(5deg);
+  transform-origin: 0 100%;
+  animation: word-up 1s var(--ease-out) forwards;
+  animation-delay: calc(var(--i, 0) * 90ms + 150ms);
+}
+@keyframes word-up {
+  to {
+    transform: none;
+  }
+}
+.text-color-span .hw > span {
+  background: linear-gradient(100deg, var(--brand-teal), #9af0f2 50%, var(--brand-teal));
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  animation-name: word-up, shimmer;
+  animation-duration: 1s, 5s;
+  animation-timing-function: var(--ease-out), linear;
+  animation-iteration-count: 1, infinite;
+  animation-fill-mode: forwards, none;
+  animation-delay: calc(var(--i, 0) * 90ms + 150ms), 1.2s;
+}
+@keyframes shimmer {
+  to {
+    background-position: 200% center;
+  }
+}
+
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 36px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.intro-content .desc,
+.intro-content .btn-bottom {
+  animation: hero-rise 1s var(--ease-out) both;
+  animation-delay: 0.55s;
+}
+.intro-content .btn-bottom + .btn-bottom {
+  animation-delay: 0.7s;
+}
+
+/* Replay the entrance whenever the slider moves to a new slide */
+.swiper-initialized .swiper-slide:not(.swiper-slide-active) .hw > span,
+.swiper-initialized .swiper-slide:not(.swiper-slide-active) .intro-content .desc,
+.swiper-initialized .swiper-slide:not(.swiper-slide-active) .intro-content .btn-bottom,
+.swiper-initialized .swiper-slide:not(.swiper-slide-active) .hero-bg-img {
+  animation: none;
+}
+
+/* ---------- Reveal on scroll ---------- */
+[data-reveal][data-reveal-ready] {
+  transition: opacity 1s var(--ease-out), transform 1s var(--ease-out), filter 1s var(--ease-out);
+  transition-delay: var(--d, 0ms);
+}
+[data-reveal][data-reveal-ready]:not([data-revealed]) {
+  opacity: 0;
+  filter: blur(8px);
+  transform: translate3d(var(--x0, 0px), var(--y0, 64px), 0) scale(var(--s0, 1));
+}
+[data-reveal="left"] {
+  --x0: -90px;
+  --y0: 0px;
+}
+[data-reveal="right"] {
+  --x0: 90px;
+  --y0: 0px;
+}
+[data-reveal="zoom"] {
+  --s0: 0.9;
+  --y0: 32px;
+}
+
+/* Gradient rule that draws itself under section headings */
+.section-title[data-reveal]::after {
+  content: "";
+  display: block;
+  width: 0;
+  height: 4px;
+  margin: 18px auto 0;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--brand-blue), var(--brand-teal));
+  transition: width 0.9s var(--ease-out) 0.45s;
+}
+.section-title[data-revealed]::after {
+  width: 84px;
+}
+
+/* ---------- Cards: 3D tilt, glare and an animated border ---------- */
+[data-spotlight] {
+  position: relative;
+}
+[data-spotlight][data-spotlight] {
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg))
+    scale(var(--sc, 1));
+  transition: transform 0.3s var(--ease-out), box-shadow 0.35s ease;
+  will-change: transform;
+}
+[data-spotlight][data-hover] {
+  --sc: 1.035;
+  box-shadow: 0 34px 60px -14px rgba(3, 15, 39, 0.32);
+}
+[data-spotlight]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  background: radial-gradient(
+    360px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(52, 204, 207, 0.28),
+    transparent 60%
+  );
+}
+[data-spotlight]::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: 1;
+  border-radius: inherit;
+  padding: 2px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  background: conic-gradient(
+    from var(--ang),
+    transparent 0 55%,
+    var(--brand-teal),
+    var(--brand-blue) 82%,
+    transparent
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: ang-spin 2.6s linear infinite;
+}
+[data-spotlight][data-hover]::after,
+[data-spotlight][data-hover]::before {
+  opacity: 1;
+}
+@keyframes ang-spin {
+  to {
+    --ang: 360deg;
+  }
+}
+
+.icon-box .icon svg {
+  transition: transform 0.55s var(--ease-spring);
+}
+.icon-box .icon svg path {
+  transition: stroke 0.3s ease;
+}
+.icon-box:hover .icon svg {
+  transform: translateY(-6px) scale(1.2) rotate(-8deg);
+}
+.icon-box:hover .icon svg path {
+  stroke: var(--brand-teal);
+}
+
+/* ---------- Buttons: gradient wipe, sliding arrow, magnetic pull ---------- */
+.btn.btn-bottom {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65em;
+  min-height: 44px;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 10px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  translate: var(--bx, 0px) calc(var(--by, 0px) - var(--lift, 0px));
+  transition: translate 0.4s var(--ease-out), box-shadow 0.35s ease, scale 0.2s ease;
+}
+/* Replaces the old 3D flip: a brand gradient sweeps in from the left */
+.btn.btn-bottom::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: linear-gradient(110deg, var(--brand-blue) 0%, var(--brand-teal) 100%);
+  opacity: 1;
+  transform: translateX(-101%);
+  transition: transform 0.55s var(--ease-out);
+}
+.btn.btn-bottom:hover::before,
+.btn.btn-bottom:focus-visible::before {
+  transform: none;
+}
+/* Arrow glyph drawn with a mask so it inherits the text colour */
+.btn.btn-bottom::after {
+  content: "";
+  flex: none;
+  width: 1.05em;
+  height: 1.05em;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+  transition: transform 0.4s var(--ease-out);
+}
+.btn.btn-bottom:hover::after,
+.btn.btn-bottom:focus-visible::after {
+  transform: translateX(5px);
+}
+.btn.btn-bottom:hover,
+.btn.btn-bottom:focus-visible {
+  color: #fff;
+}
+.btn.btn-bottom:hover {
+  --lift: 3px;
+  box-shadow: 0 18px 36px -12px rgba(14, 100, 151, 0.55);
+}
+.btn.btn-bottom:active {
+  --lift: 0px;
+  scale: 0.97;
+}
+
+/* ---------- Text links: underline that thickens and turns teal ---------- */
+main p a:not(.btn),
+.link-fx {
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+  transition: text-decoration-color 0.3s ease, text-decoration-thickness 0.3s ease;
+}
+main p a:not(.btn):hover,
+main p a:not(.btn):focus-visible,
+.link-fx:hover,
+.link-fx:focus-visible {
+  text-decoration-color: var(--brand-teal);
+  text-decoration-thickness: 2px;
+}
+
+/* Printing or saving as PDF should never capture a half-revealed page */
+@media print {
+  [data-reveal][data-reveal-ready]:not([data-revealed]) {
+    opacity: 1;
+    filter: none;
+    transform: none;
+  }
+}
+
+/* ---------- Inner page banner ---------- */
+.page-title-section {
+  overflow: hidden;
+}
+.page-hero-bg {
+  position: absolute;
+  inset: 0;
+  background-position: center;
+  background-size: cover;
+  animation: kenburns 14s ease-out both;
+}
+.page-title-section .hero-fx {
+  z-index: 0;
+}
+.page-title-section .page-title,
+.page-title-section .breadcrumb {
+  position: relative;
+  z-index: 2;
+}
+.page-title-section .page-title .title {
+  background: linear-gradient(100deg, #fff 30%, #9ff3f4 50%, #fff 70%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: hero-rise 1s var(--ease-out) both, shimmer 5s linear 1s infinite;
+}
+.page-title-section .page-title::after {
+  content: "";
+  display: block;
+  width: 0;
+  height: 4px;
+  margin: 14px auto 0;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--brand-blue), var(--brand-teal));
+  animation: rule-draw 0.9s var(--ease-out) 0.6s forwards;
+}
+@keyframes rule-draw {
+  to {
+    width: 84px;
+  }
+}
+.page-title-section .breadcrumb li {
+  animation: hero-rise 0.9s var(--ease-out) 0.45s both;
+}
+.page-title-section .breadcrumb li + li {
+  animation-delay: 0.6s;
+}
+.page-title-section .breadcrumb li + li + li {
+  animation-delay: 0.75s;
+}
+
+/* Inner page cards */
+.gallery-card .gallery-card-img,
+.portfolio-item img {
+  transition: transform 0.7s var(--ease-out);
+}
+.gallery-card:hover .gallery-card-img,
+.portfolio-item:hover img {
+  transform: scale(1.08);
+}
+.contact-item {
+  border-radius: 12px;
+}
+
+/* Header turns to frosted glass once the page scrolls */
+.header-section,
+.sticky-header {
+  transition: background-color 0.3s ease, box-shadow 0.3s ease, backdrop-filter 0.3s ease;
+}
+
+/* Keep browsers from painting off-screen sections up front */
+main > section,
+main > div > section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 700px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--brand-teal);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .hw > span {
+    transform: none;
+  }
+  [data-parallax] {
+    transform: none;
+  }
+  .intro-section > .container {
+    transform: none;
+    opacity: 1;
+  }
+}

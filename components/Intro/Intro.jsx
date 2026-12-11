@@ -3,6 +3,26 @@ import PropTypes from "prop-types";
 import Image from "next/image";
 import Link from "next/link";
 
+// Wraps each word of the title markup so CSS can stagger a rise-in per word.
+// Done at render time so the server HTML already carries the animation hooks.
+const splitWords = (html = "") => {
+  let index = 0;
+  return html
+    .split(/(<[^>]+>)/g)
+    .map((part) => {
+      if (part.startsWith("<")) return part;
+      return part
+        .split(/(\s+)/)
+        .map((token) =>
+          /^\s*$/.test(token)
+            ? token
+            : `<span class="hw"><span style="--i:${index++}">${token}</span></span>`
+        )
+        .join("");
+    })
+    .join("");
+};
+
 const Intro = ({ data }) => {
   // Extract the image name from the path
   const imageName = data.backgroundImage;
@@ -78,24 +98,28 @@ const Intro = ({ data }) => {
         priority
       />
 
+      <div className="hero-fx" aria-hidden="true" />
+      <span className="hero-scroll" aria-hidden="true" />
+
       <div className="container">
         <div className="row row-cols-lg-1 row-cols-1">
           <div className="col align-self-center">
             <div className="intro-content mt-xl-8 mt-lg-8 mt-md-8 mt-sm-8 mt-xs-8">
               <h1
                 className="title"
-                dangerouslySetInnerHTML={{ __html: data.title }}
+                dangerouslySetInnerHTML={{ __html: splitWords(data.title) }}
               />
               <div className="desc">
                 <p>{data.desc}</p>
               </div>
-              <Link href="/request-a-quote" className="btn btn-bottom" data-hover="Get Started">
+              <Link href="/request-a-quote" className="btn btn-bottom">
                 Get Started
+                <span className="sr-only"> and request a free project quote</span>
               </Link>
 
-              <Link href="/services" className="btn btn-bottom" data-hover="Learn More">
+              <Link href="/services" className="btn btn-bottom">
                 Learn More
-                <span className="sr-only"> about our services</span>
+                <span className="sr-only"> about our software services</span>
               </Link>
 
             </div>

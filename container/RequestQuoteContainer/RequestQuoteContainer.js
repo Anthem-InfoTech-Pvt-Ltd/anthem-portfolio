@@ -5,6 +5,7 @@ import React, { useEffect } from "react";
 import SectionTitle from "../../components/SectionTitles/SectionTitle";
 import RequestQuote from "../../components/RequestQuote/RequestQuote";
 import TestimonialQuote from "../../container/Testimonial/TestimonialQuote";
+import { siteConfig } from "../../data/site";
 import { style } from "d3-selection";
 
 const RequestQuoteContainer = ({ classOption }) => {
@@ -33,6 +34,19 @@ Request a custom quote for web development, AI solutions, and software developme
 </span>`}
 />
             <RequestQuote />
+            {siteConfig.bookingUrl ? (
+              <p className="mt-4 text-black">
+                Prefer to talk first?{" "}
+                <a
+                  href={siteConfig.bookingUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{ fontWeight: 600, textDecoration: "underline" }}
+                >
+                  Book a call with our team
+                </a>
+              </p>
+            ) : null}
           </div>
        
          

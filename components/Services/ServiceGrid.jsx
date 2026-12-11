@@ -4,6 +4,7 @@
 
 import { useState, useEffect, useRef } from "react";
 import SectionTitleTwo from "../SectionTitles/SectionTitleTwo";
+import LazyVideo from "../Media/LazyVideo";
 import Link from "next/link";
 import Tilt from "react-parallax-tilt";
 import Parallax from "parallax-js";
@@ -38,13 +39,10 @@ useEffect(() => {
                   <div className="row justify-content-center">
                     <div className="col-md-12">
                       <div className="ratio ratio-16x9">
-                        <video
+                        <LazyVideo
                           className="rounded shadow"
-                          loop
-                          autoPlay
-                          muted
                           src={`${process.env.NEXT_PUBLIC_CLOUDINARY_VIDEO_BASE_URL}/${service.at(0).video}`}
-                          alt={service.at(0).title}
+                          label={service.at(0).title}
                         />
                       </div>
                     </div>

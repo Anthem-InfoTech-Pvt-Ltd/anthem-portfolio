@@ -16,13 +16,16 @@ const capitalize = (text) =>
     <div
       className="relative page-title-section section section-padding-top overlay-two"
       style={{
-        backgroundImage: `url(${publicUrl}/${image})`,
-        backgroundPosition: "center",
-        backgroundSize: "cover",
        height: "220px",
-     
       }}
     >
+      <div
+        className="page-hero-bg"
+        data-parallax="0.3"
+        data-ps="1.35"
+        aria-hidden="true"
+        style={{ backgroundImage: `url(${publicUrl}/${image})`, "--ps": 1.35 }}
+      />
        {/* ✅ Mobile styles */}
       <style>
        {`
@@ -38,6 +41,8 @@ const capitalize = (text) =>
     `}
       </style>
       <div className="absolute inset-0 bg-black/50 z-0 " />
+      <div className="hero-fx" aria-hidden="true" />
+
 
       {/* <div className="relative page-title">
         <div className="container ">

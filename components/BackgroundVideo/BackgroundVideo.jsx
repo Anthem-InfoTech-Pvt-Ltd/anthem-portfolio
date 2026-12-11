@@ -42,8 +42,8 @@
 
 
 "use client";
-import { style } from "d3-selection";
-import React, { useEffect, useState } from "react";
+import React from "react";
+import LazyVideo from "../Media/LazyVideo";
 
 function BackgroundVideo({ videoSrc, overlayColor, children, className }) {
   // const [height, setHeight] = useState("100svh");
@@ -68,14 +68,11 @@ function BackgroundVideo({ videoSrc, overlayColor, children, className }) {
       className={`position-relative overflow-hidden  w-100 ${className}` }
 
     >
-      <video
+      <LazyVideo
         className="position-absolute top-0 start-0 w-100 h-100 object-fit-cover"
         src={process.env.NEXT_PUBLIC_CLOUDINARY_VIDEO_BASE_URL + videoSrc}
-        autoPlay
-        loop
-        muted
-        playsInline
         style={{ zIndex: -1 }}
+        aria-hidden="true"
       />
 
       {overlayColor && (

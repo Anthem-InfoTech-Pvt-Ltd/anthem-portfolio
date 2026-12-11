@@ -93,7 +93,7 @@ const Footer = () => {
             <div className="row copyright d-flex justify-content-between">
               <div className="col-sm-6 text-sm-start text-center">
               <p>
-  &copy; {new Date().getFullYear()}–{new Date().getFullYear() + 1}{" "}
+  &copy; 2011–{new Date().getFullYear()}{" "}
   <strong>
     Anthem Infotech Private Limited. All rights reserved.
   </strong>

@@ -171,8 +171,7 @@ const footerData = [
         <div className="row copyright align-items-center py-2">
           <div className="col-sm-6 text-sm-start text-center">
             <p className="mb-0" style={{ fontSize: "13px" }}>
-              &copy; {new Date().getFullYear()}–
-              {new Date().getFullYear() + 1}{" "}
+&copy; 2011–{new Date().getFullYear()}{" "}
               <strong>Anthem Infotech Private Limited.</strong>
             </p>
           </div>

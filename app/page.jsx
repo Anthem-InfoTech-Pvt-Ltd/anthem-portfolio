@@ -53,6 +53,9 @@ import CallToAction from "../container/CallToAction/CallToAction";
 import ContactInformation from "../container/ContactInformation/ContactInformation";
 import BrandContainer from "../container/Brand/BrandContainer";
 import ScrollToTop from "../components/ScrollToTop";
+import ProofBadges from "../components/Upgrades/ProofBadges";
+import FeaturedOffers from "../components/Upgrades/FeaturedOffers";
+import TechMarquee from "../components/Upgrades/TechMarquee";
 import Script from "next/script";
 
 
@@ -127,8 +130,11 @@ export default function HomePage() {
         }}
       />
 
-      <main>
+      <div>
         <IntroSlider />
+        <ProofBadges />
+        <TechMarquee />
+        <FeaturedOffers />
         <HomeAbout classOption="bg-white" />
         {/* <Funfact classOption="bg-white" /> */}
         {/* <BrandContainer classOption=" custom-background-2" /> */}
@@ -140,7 +146,7 @@ export default function HomePage() {
         </div>
 
         {/* <ContactInformation classOption="bg-white" />      */}
-      </main>
+      </div>
       <ScrollToTop />
     </>
   );

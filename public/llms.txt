@@ -1,0 +1,42 @@
+# Anthem Infotech Pvt. Ltd.
+
+> Software product development and maintenance company based in Zirakpur (Chandigarh region), Punjab, India. Building custom software, AI solutions, MVPs and enterprise applications for global clients since 2011.
+
+Anthem Infotech works with startups and enterprises on AI document intelligence and RAG systems, B2B SaaS MVPs delivered in 6 to 8 weeks, and .NET and Azure modernization. Engagement models are fixed price, dedicated team and hourly.
+
+## Services
+- [AI-Powered Solutions](https://antheminfotech.com/services/AI-Powered-Solutions): AI, machine learning and RAG systems
+- [MVP Development](https://antheminfotech.com/services/MVP-Development): B2B SaaS and product MVPs in 6 to 8 weeks
+- [Enterprise Software](https://antheminfotech.com/services/Enterprise-Software): .NET and Azure applications and modernization
+- [Custom Software](https://antheminfotech.com/services/Custom-Software): bespoke software around your workflows
+- [Web and Mobile Apps](https://antheminfotech.com/services/Web-Mobile-Apps)
+- [UI/UX Design](https://antheminfotech.com/services/UI-UX-Design)
+- [Data Analysis and ETL](https://antheminfotech.com/services/Data-Analysis-ETL)
+- [Marketing Automation](https://antheminfotech.com/services/Marketing-Automation)
+- [On-Demand Dedicated Talent](https://antheminfotech.com/services/On-Demand-Dedicated-Talent)
+
+## Company
+- [About us](https://antheminfotech.com/about-us)
+- [How we work and engagement models](https://antheminfotech.com/how-we-work)
+- [Case studies](https://antheminfotech.com/case-studies)
+- [Portfolio](https://antheminfotech.com/OurWork)
+- [Technologies](https://antheminfotech.com/technologies)
+- [Testimonials](https://antheminfotech.com/testimonials)
+- [FAQs](https://antheminfotech.com/faqs)
+- [Careers](https://antheminfotech.com/careers)
+
+## Contact
+- [Request a quote](https://antheminfotech.com/request-a-quote)
+- [Contact us](https://antheminfotech.com/contact-us)
+- Email: info@antheminfotech.com
+- Phone: +91 9815-34-0123
+- Address: #11, Floor 11, Sushma Infinium, Chandigarh - Ambala Highway, Near Best Price, Zirakpur, Punjab 140603, India
+
+## Verified track record
+- [Anthem Infotech on Upwork (agency)](https://www.upwork.com/agencies/antheminfotech/)
+- [Hemant on Upwork (Top Rated Plus, 100% Job Success)](https://www.upwork.com/freelancers/hemantg)
+- [Senior developer on Upwork](https://www.upwork.com/freelancers/~01407d753989a0e8d3)
+- [Anthem Infotech on GitHub](https://github.com/Anthem-InfoTech-Pvt-Ltd)
+
+## Optional
+- [Sitemap](https://antheminfotech.com/sitemap.xml)
