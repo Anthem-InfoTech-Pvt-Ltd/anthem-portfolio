@@ -202,11 +202,131 @@
   }
 }
 
+/* ---------- Mobile menu ---------- */
+.site-main-mobile-menu {
+  background: rgba(3, 15, 39, 0.6);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+.site-main-mobile-menu-inner {
+  width: min(360px, 86vw);
+  background: linear-gradient(170deg, var(--brand-blue-deep) 0%, var(--brand-navy) 100%);
+  background-image: linear-gradient(170deg, var(--brand-blue-deep) 0%, var(--brand-navy) 100%);
+  box-shadow: -24px 0 48px -24px rgba(0, 0, 0, 0.5);
+  transition: transform 0.45s var(--ease-spring, cubic-bezier(0.22, 1, 0.36, 1));
+}
+.site-main-mobile-menu-inner::before {
+  background: none;
+}
+.mobile-menu-header {
+  flex-wrap: nowrap;
+  gap: 12px;
+  padding: 0 12px 0 20px;
+  background: #fff;
+  border-bottom: 3px solid transparent;
+  border-image: var(--brand-gradient) 1;
+}
+.mobile-menu-logo {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.mobile-menu-logo a {
+  display: block;
+  width: auto;
+}
+.mobile-menu-logo img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: 44px;
+  object-fit: contain;
+  object-position: left center;
+}
+.mobile-menu-close {
+  flex: 0 0 auto;
+}
+.mobile-menu-close .toggle {
+  border-radius: 50%;
+  transition: background-color 0.2s ease, transform 0.3s var(--ease-spring, ease);
+}
+.mobile-menu-close .toggle:hover {
+  background: var(--brand-mist);
+  transform: rotate(90deg);
+}
+.mobile-menu-close .toggle i {
+  background-color: var(--brand-ink);
+}
+.mobile-menu-content {
+  padding: 12px 20px 100px;
+}
+
+.site-mobile-menu > ul > li > a {
+  padding: 16px 44px 16px 4px;
+  font-size: 1.0625rem;
+  color: #fff;
+  border-radius: 8px;
+  transition: color 0.2s ease, padding-left 0.25s ease;
+}
+.site-mobile-menu > ul > li > a:hover,
+.site-mobile-menu > ul > li > a:focus-visible {
+  color: var(--brand-teal);
+  padding-left: 10px;
+}
+.site-mobile-menu > ul > li.open > a {
+  color: var(--brand-teal);
+}
+.site-mobile-menu > ul > li .menu-toggle {
+  top: 8px;
+  width: 44px;
+  height: 44px;
+  transition: background-color 0.2s ease;
+}
+.site-mobile-menu > ul > li .menu-toggle i {
+  transition: transform 0.35s var(--ease-spring, ease);
+}
+.site-mobile-menu .sub-menu {
+  margin: 2px 0 10px 4px;
+  padding-left: 14px;
+  border-left: 2px solid rgba(52, 204, 207, 0.45);
+}
+.site-mobile-menu .sub-menu li > a {
+  display: block;
+  padding: 10px 0;
+  font-size: 0.9375rem;
+  color: rgba(255, 255, 255, 0.78);
+  transition: color 0.2s ease, transform 0.25s ease;
+}
+.site-mobile-menu .sub-menu li > a:hover,
+.site-mobile-menu .sub-menu li > a:focus-visible {
+  color: var(--brand-teal);
+  transform: translateX(4px);
+}
+
+.site-main-mobile-menu .site-mobile-menu > ul > li {
+  opacity: 0;
+  transform: translateX(24px);
+  transition: opacity 0.3s ease, transform 0.45s var(--ease-spring, ease);
+}
+.site-main-mobile-menu.active .site-mobile-menu > ul > li {
+  opacity: 1;
+  transform: none;
+}
+.site-main-mobile-menu.active .site-mobile-menu > ul > li:nth-child(1) { transition-delay: 0.08s; }
+.site-main-mobile-menu.active .site-mobile-menu > ul > li:nth-child(2) { transition-delay: 0.12s; }
+.site-main-mobile-menu.active .site-mobile-menu > ul > li:nth-child(3) { transition-delay: 0.16s; }
+.site-main-mobile-menu.active .site-mobile-menu > ul > li:nth-child(4) { transition-delay: 0.2s; }
+.site-main-mobile-menu.active .site-mobile-menu > ul > li:nth-child(5) { transition-delay: 0.24s; }
+.site-main-mobile-menu.active .site-mobile-menu > ul > li:nth-child(6) { transition-delay: 0.28s; }
+.site-main-mobile-menu.active .site-mobile-menu > ul > li:nth-child(7) { transition-delay: 0.32s; }
+.site-main-mobile-menu.active .site-mobile-menu > ul > li:nth-child(8) { transition-delay: 0.36s; }
+
 @media (prefers-reduced-motion: reduce) {
   .nav-indicator,
   ul.ruby-menu > li > div,
   ul.ruby-menu > li > ul,
-  ul.ruby-menu .ruby-col-3 {
+  ul.ruby-menu .ruby-col-3,
+  .site-main-mobile-menu-inner,
+  .site-main-mobile-menu .site-mobile-menu > ul > li {
     transition-duration: 0.01ms !important;
     transition-delay: 0s !important;
   }
