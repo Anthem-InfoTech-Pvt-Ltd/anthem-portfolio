@@ -41,10 +41,12 @@ export async function middleware(req) {
 
   // ✅ Protect all /admin/* routes at server level before page loads
   if (pathname.startsWith("/admin")) {
-    const token = await getToken({
-      req,
-      secret: process.env.NEXTAUTH_SECRET ?? "", // ✅ fix: undefined → ""
-    });
+    const secret = process.env.NEXTAUTH_SECRET;
+    if (!secret) {
+      return new NextResponse("Server misconfigured", { status: 500 });
+    }
+
+    const token = await getToken({ req, secret });
 
     // Not logged in → redirect to Google sign in
     if (!token) {
@@ -54,9 +56,12 @@ export async function middleware(req) {
     }
 
     // Logged in but email not in admin list → redirect to homepage
-    const allowed = process.env.ADMIN_EMAILS?.split(",").map((e) => e.trim()) || [];
-    const email = token.email ?? ""; // ✅ fix: undefined → ""
-    if (!allowed.includes(email)) {
+    const allowed = (process.env.ADMIN_EMAILS ?? "")
+      .split(",")
+      .map((e) => e.trim().toLowerCase())
+      .filter(Boolean);
+    const email = (token.email ?? "").toLowerCase();
+    if (!email || !allowed.includes(email)) {
       return NextResponse.redirect(new URL("/", req.url));
     }
   }

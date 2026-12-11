@@ -1,6 +1,7 @@
 import PropTypes from "prop-types";
 import React from 'react';
 import MailchimpSubscribe from "react-mailchimp-subscribe";
+import { toPlainText } from "@/lib/sanitizeHtml";
 
 const CustomForm = ({ status, message, onValidated }) =>{
     let email;
@@ -28,16 +29,14 @@ const CustomForm = ({ status, message, onValidated }) =>{
                 <div style={{ color: "#3498db", fontSize: "12px" }}>sending...</div>
             )}
             {status === "error" && (
-                <div
-                    style={{ color: "#e74c3c", fontSize: "12px" }}
-                    dangerouslySetInnerHTML={{ __html: message }}
-                />
+                <div style={{ color: "#e74c3c", fontSize: "12px" }}>
+                    {toPlainText(message)}
+                </div>
             )}
             {status === "success" && (
-                <div
-                    style={{ color: "#2ecc71", fontSize: "12px" }}
-                    dangerouslySetInnerHTML={{ __html: message }}
-                />
+                <div style={{ color: "#2ecc71", fontSize: "12px" }}>
+                    {toPlainText(message)}
+                </div>
             )}
         </div>
     )

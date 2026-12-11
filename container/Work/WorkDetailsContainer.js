@@ -5,6 +5,7 @@ import React, { useEffect} from "react";
 import Link from "next/link";
 import ImageCarousel from "../../components/swiper/ImageCarousel";
 import Loader from "../Loader/Loader";
+import { sanitizeRichHtml } from "@/lib/sanitizeHtml";
 
 const WorkDetailsContainer = ({ projects, loading, classOption }) => {
   useEffect(() => {
@@ -130,7 +131,7 @@ const WorkDetailsContainer = ({ projects, loading, classOption }) => {
                       
                       <div
                         dangerouslySetInnerHTML={{
-                          __html: projects.data?.description,
+                          __html: sanitizeRichHtml(projects.data?.description),
                         }}
                       />
                      

@@ -2,6 +2,7 @@ import Breadcrumb from "@/container/Breadcrumb/Breadcrumb";
 import BreadcrumbSchema from "@/components/BreadCrumbSchema";
 import ReactTabs from "@/components/Tabs/Tab";
 import ServiceHero from "@/components/ServiceHero";
+import { escapeHtml } from "@/lib/escapeHtml";
 
 // Dynamic page props for SEO
 export async function generateMetadata({ searchParams }) {
@@ -42,7 +43,11 @@ export async function generateMetadata({ searchParams }) {
 const IndustriesPage = async ({ searchParams }) => {
   // ✅ Next.js 15: searchParams is a Promise, must be awaited
   const params = await searchParams;
-  const industryType = params?.Industrytype || null;
+  const rawIndustryType = params?.Industrytype;
+  const industryType =
+    typeof rawIndustryType === "string" && rawIndustryType
+      ? escapeHtml(rawIndustryType.slice(0, 60))
+      : null;
 
   return (
     <>
