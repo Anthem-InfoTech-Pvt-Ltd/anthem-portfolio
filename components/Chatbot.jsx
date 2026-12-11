@@ -194,6 +194,7 @@ export default function Chatbot() {
       try {
         const allMessages = [...messages, userMessage].slice(-MAX_HISTORY_MESSAGES);
         const API_URL = process.env.NEXT_PUBLIC_CHAT_API_URL;
+        if (!API_URL) throw new Error("Chat service is not configured");
         const response = await fetch(`${API_URL}/api/chat`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -201,8 +202,10 @@ export default function Chatbot() {
             messages: allMessages.map((m) => ({ role: m.role, content: m.content })),
           }),
         });
-        const data = await response.json();
-        if (!response.ok) throw new Error(data.error || "Request failed");
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok || typeof data.reply !== "string") {
+          throw new Error(data.error || `Chat request failed (${response.status})`);
+        }
         setMessages((prev) => [
           ...prev,
           { id: generateId(), role: "assistant", content: data.reply },
