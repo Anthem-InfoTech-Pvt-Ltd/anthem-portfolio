@@ -1,0 +1,498 @@
+/* Interactive services explorer on the home page.
+   All animation is turned off under prefers-reduced-motion at the end of the file. */
+
+.se-section {
+  position: relative;
+  overflow: hidden;
+  padding: 90px 0 100px;
+  color: #fff;
+  background:
+    radial-gradient(circle at 1px 1px, rgba(52, 204, 207, 0.14) 1px, transparent 0) 0 0 / 28px 28px,
+    linear-gradient(160deg, #030f27 0%, #07264a 55%, #0a4a73 100%);
+}
+
+.se-header {
+  max-width: 880px;
+  margin: 0 auto 48px;
+  text-align: center;
+}
+
+.se-title {
+  margin: 0 0 16px;
+  color: #fff;
+  font-size: clamp(1.9rem, 3.4vw, 2.75rem);
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.se-lead {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 1.05rem;
+  line-height: 1.7;
+  text-wrap: pretty;
+}
+
+.se-shell {
+  display: flex;
+  align-items: stretch;
+  gap: 28px;
+}
+
+/* ---------- Tabs ---------- */
+.se-tabs {
+  display: flex;
+  flex: 0 0 330px;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.se-tab {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px;
+  overflow: hidden;
+  color: rgba(255, 255, 255, 0.72);
+  font: inherit;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease,
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.se-tab:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.07);
+  transform: translateX(4px);
+}
+
+.se-tab:focus-visible {
+  outline: 2px solid #34cccf;
+  outline-offset: 2px;
+}
+
+.se-tab.is-active {
+  color: #fff;
+  background: rgba(52, 204, 207, 0.12);
+  border-color: rgba(52, 204, 207, 0.55);
+  transform: translateX(8px);
+}
+
+.se-tab-icon {
+  display: inline-flex;
+  flex: 0 0 34px;
+  width: 34px;
+  height: 34px;
+  color: #34cccf;
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.se-tab-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.se-tab:hover .se-tab-icon,
+.se-tab.is-active .se-tab-icon {
+  transform: scale(1.12) rotate(-4deg);
+}
+
+.se-tab-label {
+  font-size: 1rem;
+  line-height: 1.3;
+}
+
+.se-progress {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 3px;
+  background: linear-gradient(90deg, #0e6497, #34cccf);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.se-progress.is-running {
+  animation-name: se-fill;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+
+@keyframes se-fill {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* ---------- Panel ---------- */
+.se-panel {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  padding: 44px 48px;
+  overflow: hidden;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 22px;
+  box-shadow: 0 40px 70px -40px rgba(0, 0, 0, 0.7);
+}
+
+.se-watermark {
+  position: absolute;
+  right: -30px;
+  bottom: -40px;
+  width: 340px;
+  height: 340px;
+  color: #34cccf;
+  opacity: 0.07;
+  pointer-events: none;
+  animation: se-drift 14s ease-in-out infinite;
+}
+
+.se-watermark svg {
+  width: 100%;
+  height: 100%;
+  stroke-width: 1;
+}
+
+@keyframes se-drift {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate(-18px, -14px) rotate(4deg);
+  }
+}
+
+.se-panel-body {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.se-panel-body > *,
+.se-outcomes li {
+  animation: se-rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--i, 0) * 90ms);
+}
+
+@keyframes se-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* the list wrapper itself shouldn't fade, only its items */
+.se-panel-body > .se-outcomes {
+  animation: none;
+}
+
+.se-hero-row {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.se-ring {
+  position: relative;
+  display: inline-flex;
+  flex: 0 0 96px;
+  align-items: center;
+  justify-content: center;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  background: rgba(52, 204, 207, 0.1);
+}
+
+.se-ring::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 2px dashed rgba(52, 204, 207, 0.7);
+  border-radius: 50%;
+  animation: se-spin 18s linear infinite;
+}
+
+.se-ring-icon {
+  width: 48px;
+  height: 48px;
+  color: #34cccf;
+  animation: se-pop 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.se-ring-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+@keyframes se-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes se-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.4) rotate(-30deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.se-panel-title {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
+  line-height: 1.2;
+}
+
+.se-desc {
+  max-width: 640px;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+.se-outcomes {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.se-outcomes li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  color: #fff;
+  line-height: 1.5;
+}
+
+.se-check {
+  position: relative;
+  flex: 0 0 22px;
+  width: 22px;
+  height: 22px;
+  margin-top: 1px;
+  background: rgba(52, 204, 207, 0.18);
+  border-radius: 50%;
+}
+
+.se-check::after {
+  content: "";
+  position: absolute;
+  top: 5px;
+  left: 8px;
+  width: 5px;
+  height: 9px;
+  border: solid #34cccf;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.se-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding-top: 8px;
+}
+
+.se-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.se-tags li {
+  padding: 6px 14px;
+  color: #bfeff0;
+  font-size: 0.85rem;
+  font-weight: 600;
+  background: rgba(52, 204, 207, 0.1);
+  border: 1px solid rgba(52, 204, 207, 0.3);
+  border-radius: 999px;
+}
+
+.se-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 22px;
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+  background: #0e6497;
+  border-radius: 10px;
+  transition: background 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.se-link:hover,
+.se-link:focus-visible {
+  color: #fff;
+  background: #1180bd;
+  transform: translateY(-2px);
+  box-shadow: 0 14px 26px -12px rgba(52, 204, 207, 0.7);
+}
+
+.se-link-arrow {
+  display: inline-block;
+  transition: transform 0.3s ease;
+}
+
+.se-link:hover .se-link-arrow {
+  transform: translateX(6px);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 991px) {
+  .se-section {
+    padding: 64px 0 72px;
+  }
+
+  .se-shell {
+    flex-direction: column;
+  }
+
+  .se-tabs {
+    flex: none;
+    flex-direction: row;
+    padding-bottom: 6px;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+  }
+
+  .se-tab,
+  .se-tab:hover,
+  .se-tab.is-active {
+    flex: 0 0 auto;
+    transform: none;
+    scroll-snap-align: start;
+    white-space: nowrap;
+  }
+
+  .se-panel {
+    padding: 30px 24px;
+  }
+
+  .se-ring {
+    flex-basis: 72px;
+    width: 72px;
+    height: 72px;
+  }
+
+  .se-ring-icon {
+    width: 36px;
+    height: 36px;
+  }
+
+  .se-watermark {
+    width: 220px;
+    height: 220px;
+  }
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .se-panel-body > *,
+  .se-outcomes li,
+  .se-ring::before,
+  .se-ring-icon,
+  .se-watermark {
+    animation: none;
+  }
+
+  .se-tab,
+  .se-tab-icon,
+  .se-link,
+  .se-link-arrow {
+    transition: none;
+  }
+}
+
+/* ---------- CTA: drifting service keywords and a pulsing button ---------- */
+.newsletter-section {
+  position: relative;
+  overflow: hidden;
+}
+
+.cta-drift {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  pointer-events: none;
+}
+
+.cta-drift-row {
+  display: flex;
+  gap: 48px;
+  width: max-content;
+  color: rgba(255, 255, 255, 0.1);
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 800;
+  white-space: nowrap;
+  animation: cta-drift 60s linear infinite;
+}
+
+.cta-drift-row-1 {
+  color: rgba(52, 204, 207, 0.12);
+  animation-direction: reverse;
+  animation-duration: 75s;
+}
+
+@keyframes cta-drift {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.cta-pulse {
+  animation: cta-ring 2.4s ease-out infinite;
+}
+
+@keyframes cta-ring {
+  0% {
+    box-shadow: 0 0 0 0 rgba(52, 204, 207, 0.65);
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 18px rgba(52, 204, 207, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cta-drift-row,
+  .cta-pulse {
+    animation: none;
+  }
+}
+
+/* The page wrapper resolves `width: auto` to 0 for this <section>, so size it explicitly */
+.se-section {
+  width: 100%;
+}
