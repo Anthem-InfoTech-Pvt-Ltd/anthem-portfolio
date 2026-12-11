@@ -65,7 +65,7 @@ export const About = (props) => {
           `${baseApiUrl}api/Client/ViewAllClient`,
           {
             headers: {
-              Authorization: `Bearer ${localStorage.getItem("Token")}`,
+              Authorization: `Bearer ${localStorage.getItem("token")}`,
             },
           }
         );

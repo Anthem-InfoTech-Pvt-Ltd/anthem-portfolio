@@ -171,7 +171,7 @@ export const Portfolio = (props) => {
         {
           method: "GET",
           headers: {
-            Authorization: `Bearer ${localStorage.getItem("Token")}`,
+            Authorization: `Bearer ${localStorage.getItem("token")}`,
           },
         }
       );
@@ -194,7 +194,7 @@ export const Portfolio = (props) => {
         {
           method: "GET",
           headers: {
-            Authorization: `Bearer ${localStorage.getItem("Token")}`,
+            Authorization: `Bearer ${localStorage.getItem("token")}`,
           },
         }
       );
@@ -217,7 +217,7 @@ export const Portfolio = (props) => {
         {
           method: "GET",
           headers: {
-            Authorization: `Bearer ${localStorage.getItem("Token")}`,
+            Authorization: `Bearer ${localStorage.getItem("token")}`,
           },
         }
       );
@@ -242,7 +242,7 @@ export const Portfolio = (props) => {
           method: "GET",
           headers: {
             // Add JWT token from local storage
-            Authorization: `Bearer ${localStorage.getItem("Token")}`,
+            Authorization: `Bearer ${localStorage.getItem("token")}`,
           },
         }
       );
@@ -266,7 +266,7 @@ export const Portfolio = (props) => {
           method: "GET",
           headers: {
             // Add JWT token from local storage
-            Authorization: `Bearer ${localStorage.getItem("Token")}`,
+            Authorization: `Bearer ${localStorage.getItem("token")}`,
           },
         }
       );
@@ -291,7 +291,7 @@ export const Portfolio = (props) => {
           method: "GET",
           headers: {
             // Add JWT token from local storage
-            Authorization: `Bearer ${localStorage.getItem("Token")}`,
+            Authorization: `Bearer ${localStorage.getItem("token")}`,
           },
         }
       );
@@ -316,7 +316,7 @@ export const Portfolio = (props) => {
           method: "GET",
           headers: {
             // Add JWT token from local storage
-            Authorization: `Bearer ${localStorage.getItem("Token")}`,
+            Authorization: `Bearer ${localStorage.getItem("token")}`,
           },
         }
       );
@@ -338,7 +338,7 @@ export const Portfolio = (props) => {
         {
           method: "GET",
           headers: {
-            Authorization: `Bearer ${localStorage.getItem("Token")}`,
+            Authorization: `Bearer ${localStorage.getItem("token")}`,
           },
         }
       );
@@ -362,7 +362,7 @@ export const Portfolio = (props) => {
           method: "GET",
           headers: {
             // Add JWT token from local storage
-            Authorization: `Bearer ${localStorage.getItem("Token")}`,
+            Authorization: `Bearer ${localStorage.getItem("token")}`,
           },
         }
       );

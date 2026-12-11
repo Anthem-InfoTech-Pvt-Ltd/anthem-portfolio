@@ -36,7 +36,7 @@ const ProjectDetails = (props) => {
     // Fetch project details from the API with JWT token
     fetch(apiUrl, {
       headers: {
-        Authorization: `Bearer ${localStorage.getItem("Token")}`,
+        Authorization: `Bearer ${localStorage.getItem("token")}`,
       },
     })
       .then((response) => response.json())

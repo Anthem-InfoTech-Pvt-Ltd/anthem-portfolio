@@ -9,6 +9,7 @@ import "./assets/css/custom.css";
 import "./assets/css/plugins/animate.css";
 import "./globals.css";
 import "./motion.css";
+import "./theme.css";
 import { Mulish, Rubik } from "next/font/google";
 import Script from "next/script";
 import LayoutWrapper from "@/components/LayoutWrapper";

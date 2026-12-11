@@ -49,7 +49,7 @@
 }
 
 .utility-link:hover {
-  color: #ffd700;
+  color: #34cccf;
 }
 
 .utility-icon {
@@ -58,7 +58,7 @@
 }
 
 .utility-icon:hover {
-  color: #ffd700;
+  color: #34cccf;
 }
 
 .hide-on-small-screen {
@@ -396,7 +396,7 @@ ul.ruby-menu > li.ruby-active-menu-item:hover > a,
 ul.ruby-menu > li.ruby-active-menu-item > a:hover,
 ul.ruby-menu > li:hover > a,
 ul.ruby-menu > li > a:hover {
-  background: #1490e9;
+  background: #0e6497;
 }
 ul.ruby-menu > li:hover > a:only-child:after,
 ul.ruby-menu > li > a:only-child:after {
@@ -516,7 +516,7 @@ ul.ruby-menu
   > ul.ruby-menu-mega-blog-nav
   > li:hover
   > a {
-  background: #1490e9;
+  background: #0e6497;
   color: #fff;
 }
 div.ruby-grid,
@@ -698,7 +698,7 @@ span.ruby-c-date a {
 }
 span.ruby-c-category a:hover,
 span.ruby-c-date a:hover {
-  color: #19ad86;
+  color: #0e6497;
 }
 div.ruby-c-inline {
   display: block;
@@ -871,7 +871,7 @@ span.ruby-c-content {
   }
   ul.ruby-menu > li > a {
     padding: 0 65px;
-    background: #19ad86;
+    background: #0e6497;
   }
   ul.ruby-menu > li > a:only-child {
     padding: 0 65px;
@@ -1166,7 +1166,7 @@ span.ruby-c-content {
     bottom: -10px;
   }
   .c-hamburger--htx {
-    background-color: #19ad86;
+    background-color: #0e6497;
   }
   .c-hamburger--htx span {
     -webkit-transition: background 0 0.3s;
@@ -1273,7 +1273,7 @@ span.ruby-c-content {
   width: 100%;
 }
 .tab-col {
-  background: #90caf9;
+  background: #a8d4ea;
   margin: 0px 2px;
 }
 
@@ -1295,7 +1295,7 @@ span.ruby-c-content {
 .tab-nav .nav-link.active {
   background-color: white !important;
   height: 100%;
-  color: #007bff !important;
+  color: #0e6497 !important;
   border-radius: 0;
   /* transform: translateY(10px); */
   /* scale: 1.1; */
@@ -1325,7 +1325,7 @@ span.ruby-c-content {
   align-items: center;
   margin-right: 1px;
   cursor: pointer;
-  /* background: #90caf9; */
+  /* background: #a8d4ea; */
   font-weight: bold;
   transition: background ease 0.2s;
   height: 100%;
@@ -1344,7 +1344,7 @@ span.ruby-c-content {
   background-size: 4px 4px;
 }
 .custom-tabs label:hover {
-  background: #0056b3;
+  background: #0a4a73;
   color: #fff;
 }
 
@@ -1370,7 +1370,7 @@ span.ruby-c-content {
 
 .custom-tabs input[type="radio"]:checked + label {
   background: #fafafa;
-  color: #007bff;
+  color: #0e6497;
 }
 
 .custom-tabs input[type="radio"]:checked + label + .custom-tab-content {
@@ -1408,7 +1408,7 @@ span.ruby-c-content {
 }
 
 .highlight-btn {
-  background-color: #007bff;
+  background-color: #0e6497;
   color: white;
   border: none;
   border-radius: 5px;
@@ -1419,7 +1419,7 @@ span.ruby-c-content {
 }
 
 .highlight-btn:hover {
-  background-color: #0056b3;
+  background-color: #0a4a73;
 }
 
 /* services component */
@@ -1446,7 +1446,7 @@ span.ruby-c-content {
 .service-title {
   font-size: 1.5rem;
   font-weight: 600;
-  color: #007bff; /* Brand color */
+  color: #0e6497; /* Brand color */
 }
 
 .service-intro {
@@ -1713,7 +1713,7 @@ span.ruby-c-content {
     left: 0;
     right: 0;
     bottom: 0;
-    background: #007bff;
+    background: #0e6497;
     /* color: hsl(270, 65%, 47%); */
     color: #fff;
     border-radius: 5px;
@@ -1771,9 +1771,9 @@ span.ruby-c-content {
   display: inline-block;
   background: linear-gradient(
     90deg,
-    #40c9ff,
-    #e81cff,
-    #40c9ff
+    #34cccf,
+    #0e6497,
+    #34cccf
   ); /* Extended gradient for smooth looping */
   background-size: 300% 100%; /* Larger size for smoother animation */
   color: white !important;
