@@ -52,7 +52,10 @@ const RequestQuote = () => {
           email: data.email.trim(),
           number: data.contactnumber,
           website: data.website?.trim() || "",
-          message: data.message.trim(),
+          // The API has no budget field, so it travels with the message.
+          message: data.budget
+            ? `${data.message.trim()}\n\nBudget: ${data.budget}`
+            : data.message.trim(),
           goal: goals.join(","),
         };
 
@@ -246,6 +249,25 @@ const RequestQuote = () => {
               {errors?.message && (
                 <p className="text-danger">{errors.message.message}</p>
               )}
+            </div>
+
+            <div className="col-md-6 col-12 mb-6">
+              <label htmlFor="budget">
+                Budget <span>(Optional)</span>
+              </label>
+              <select
+                id="budget"
+                className="textbox-border"
+                defaultValue=""
+                {...register("budget")}
+              >
+                <option value="">Select a range</option>
+                <option value="Under $5,000">Under $5,000</option>
+                <option value="$5,000 - $15,000">$5,000 - $15,000</option>
+                <option value="$15,000 - $50,000">$15,000 - $50,000</option>
+                <option value="$50,000+">$50,000+</option>
+                <option value="Not sure yet">Not sure yet</option>
+              </select>
             </div>
 
             {/* Checkbox Section for Goals */}

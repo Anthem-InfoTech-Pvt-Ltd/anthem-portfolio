@@ -39,6 +39,12 @@ export default function sitemap() {
       priority: 0.7,
     },
     {
+      url: `${baseUrl}/how-we-work`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly',
+      priority: 0.7,
+    },
+    {
       url: `${baseUrl}/our-clients`,
       lastModified: new Date(),
       changeFrequency: 'monthly',

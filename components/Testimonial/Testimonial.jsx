@@ -27,6 +27,31 @@ const Testimonial = ({ data }) => {
         <div className="cite">
           <h6 className="name">{data.name}</h6>
           <span className="position">{data.position}</span>
+          {(data.companyUrl || data.reviewUrl) && (
+            <span className="position" style={{ display: "block", marginTop: 6 }}>
+              {data.companyUrl && (
+                <a
+                  href={data.companyUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{ textDecoration: "underline" }}
+                >
+                  {data.company || "Company"}
+                </a>
+              )}
+              {data.companyUrl && data.reviewUrl && " · "}
+              {data.reviewUrl && (
+                <a
+                  href={data.reviewUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{ textDecoration: "underline" }}
+                >
+                  Read the original review
+                </a>
+              )}
+            </span>
+          )}
         </div>
       </div>
     </div>

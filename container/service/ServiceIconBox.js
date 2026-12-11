@@ -11,7 +11,7 @@ const ServiceIconBox = ({ classOption}) => {
     <section className={`section section-padding-t90-b100  ${classOption}`} style={{ paddingTop: "20px", paddingBottom: "30px" }}>
       <div className="container">
         <SectionTitle
-          title="Crafting seamless partnerships that deliver intelligent, future-ready solutions"
+          title="More ways we can help your business grow"
           subTitle="<span class='text-white'>Since 2011, we excel in AI-powered software development, ML-based automation, and modern mobile app engineering — building scalable web applications and advanced digital solutions tailored for measurable growth, operational efficiency, and long-term digital success.</span>"
         />
 <div className="row row-cols-lg-4 row-cols-md-2 row-cols-sm-2 row-cols-1 mb-n6">

@@ -53,6 +53,8 @@ import CallToAction from "../container/CallToAction/CallToAction";
 import ContactInformation from "../container/ContactInformation/ContactInformation";
 import BrandContainer from "../container/Brand/BrandContainer";
 import ScrollToTop from "../components/ScrollToTop";
+import ProofBadges from "../components/Upgrades/ProofBadges";
+import FeaturedOffers from "../components/Upgrades/FeaturedOffers";
 import Script from "next/script";
 
 
@@ -129,6 +131,8 @@ export default function HomePage() {
 
       <main>
         <IntroSlider />
+        <ProofBadges />
+        <FeaturedOffers />
         <HomeAbout classOption="bg-white" />
         {/* <Funfact classOption="bg-white" /> */}
         {/* <BrandContainer classOption=" custom-background-2" /> */}
