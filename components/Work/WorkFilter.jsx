@@ -75,8 +75,9 @@ import React, { useState } from "react";
 import PropTypes from "prop-types";
 import { slugify } from "../../utils";
 import Link from "next/link";
+import CountUp from "../Upgrades/CountUp";
 
-const WorkFilter = ({ categories, classOption, handleProjectWithCategory }) => {
+const WorkFilter = ({ categories, counts = {}, total = 0, classOption, handleProjectWithCategory }) => {
   const [activeCategory, setActiveCategory] = useState("All");
 
   const handleCategoryClick = (category) => {
@@ -91,22 +92,30 @@ const WorkFilter = ({ categories, classOption, handleProjectWithCategory }) => {
     
      <div className={`d-flex align-items-center ${classOption}`}>
   {/* Left side: Category buttons */}
-  <div className="messonry-button d-flex flex-wrap gap-2 flex-grow-1 justify-content-start">
+  <div className="messonry-button pf-filter d-flex flex-wrap gap-2 flex-grow-1 justify-content-start">
     <button
       data-filter="*"
+      style={{ "--i": 0 }}
       className={activeCategory === "All" ? "is-checked" : ""}
       onClick={() => handleCategoryClick("All")}
     >
-      <span className="filter-text">All</span>
+      <span className="filter-text">
+        All
+        {total > 0 && <span className="pf-count">{total}</span>}
+      </span>
     </button>
     {categories.map((cat, idx) => (
       <button
         key={idx}
         data-filter={`.${slugify(cat)}`}
+        style={{ "--i": idx + 1 }}
         className={activeCategory === cat ? "is-checked" : ""}
         onClick={() => handleCategoryClick(cat)}
       >
-        <span className="filter-text">{cat}</span>
+        <span className="filter-text">
+          {cat}
+          {counts[cat] > 0 && <span className="pf-count">{counts[cat]}</span>}
+        </span>
       </button>
     ))}
   </div>
@@ -123,7 +132,14 @@ const WorkFilter = ({ categories, classOption, handleProjectWithCategory }) => {
   </button>
 </Link>
 </div>
-     <div className=" mt-4">
+     <div className="pf-intro mt-4">
+      {total > 0 && (
+        <p className="pf-total">
+          <span className="pf-total-dot" aria-hidden="true" />
+          <CountUp value={String(total)} className="pf-total-n" />
+          <span>published projects</span>
+        </p>
+      )}
     
       <strong>
         Explore our portfolio of web development, AI solutions, and custom software

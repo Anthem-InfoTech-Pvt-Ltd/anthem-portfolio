@@ -61,7 +61,7 @@ const WorkItemTwo = ({ data }) => {
 
   return (
     <>
-      <Tilt scale={scale} transitionSpeed={4000} className="w-100 d-flex">
+      <Tilt tiltEnable={false} scale={1} className="w-100 d-flex">
         <div className="card mb-4 custom-background-2 equal-card h-100 w-100 ">
           {/* Project Image & Title */}
           <Link
@@ -151,7 +151,9 @@ const WorkItemTwo = ({ data }) => {
               prefetch={false}
               style={{ textDecoration: "none" }}
             >
-              <button className="text-primary btn-View-More">View More</button>
+              <button className="text-primary btn-View-More">
+                View More<span className="pf-arrow" aria-hidden="true">&rarr;</span>
+              </button>
             </Link>
           </div>
         </div>

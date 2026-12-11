@@ -12,6 +12,8 @@ import { getToken } from "../../services/tokenservice";
 import { getProjects } from "../../services/projectsservices";
 import Loader from "../Loader/Loader";
 import { useParams } from "next/navigation";
+import PortfolioSkeleton from "../../components/Work/PortfolioSkeleton";
+import "../../app/portfolio-motion.css";
 
 // Cache: dobara visit pe API call nahi hogi (5 min tak)
 let projectsCache = null;
@@ -29,6 +31,7 @@ const WorkContainer = ({ classOption }) => {
   const [visibleData, setVisibleData] = useState([]);
   const [itemsToShow, setItemsToShow] = useState(6);
   const [hasMore, setHasMore] = useState(true);
+  const [activeCategory, setActiveCategory] = useState("All");
 
   const params = useParams();
   const slug = params?.slug;
@@ -225,6 +228,7 @@ const WorkContainer = ({ classOption }) => {
 
   const handleProjectWithCategory = useCallback(
     (category) => {
+      setActiveCategory(category);
       const filteredProjects =
         category === "All" ? projects : categoryMap[category] || [];
       setFilterProjects(filteredProjects);
@@ -250,6 +254,11 @@ const WorkContainer = ({ classOption }) => {
       
   const cleanSlug = slug?.replace(/-/g, " ");
 
+  const counts = Object.fromEntries(
+    Object.entries(categoryMap).map(([name, list]) => [name, list.length])
+  );
+  const total = Object.values(counts).reduce((sum, n) => sum + n, 0);
+
   return (
     <div className={`section section-padding-t90 ${classOption}`} style={{paddingTop:"20px",paddingBottom:"20px"}}>
       <div className="container">
@@ -262,18 +271,20 @@ const WorkContainer = ({ classOption }) => {
               title="Our Work"
             /> */}
           </div>
-          <div className="col-lg-12" data-aos="fade-up">
+          <div className="col-lg-12 pf-filter-bar">
             <WorkFilter
               categories={categories}
+              counts={counts}
+              total={total}
               handleProjectWithCategory={handleProjectWithCategory}
             />
           </div>
         </div>
 
         {loading ? (
-          <Loader />
+          <PortfolioSkeleton />
         ) : filterProjects.length === 0 ? (
-          <div className="text-center py-5">
+          <div className="text-center py-5 pf-empty">
             <h3 className="text-danger fw-bold">No projects found for this technology.</h3>
             <p className="text mt-2">
               Please explore our other case studies and services.
@@ -305,9 +316,12 @@ const WorkContainer = ({ classOption }) => {
               </div>
             }
           >
-            <div className="row row-cols-lg-3 row-cols-md-2 row-cols-1 mb-n6 mt-6">
+            <div
+              key={activeCategory}
+              className="pf-grid row row-cols-lg-3 row-cols-md-2 row-cols-1 mb-n6 mt-6"
+            >
               {visibleData.map((single, index) => (
-                <div key={index} className="col mb-6" data-aos="fade-up">
+                <div key={single.projectID ?? index} className="col mb-6">
                   <WorkItemTwo classOption="box-border" data={single} />
                 </div>
               ))}
