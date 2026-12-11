@@ -392,7 +392,7 @@ html[data-cursor-out] .cursor-dot {
 }
 
 /* ---------- Buttons: gradient wipe, sliding arrow, magnetic pull ---------- */
-.btn.btn-bottom {
+:is(.btn.btn-bottom, .btn.btn-custom, .btn.btn-primary, .btn-View-More, .work-btn, .visit-btn) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -407,7 +407,7 @@ html[data-cursor-out] .cursor-dot {
   transition: translate 0.4s var(--ease-out), box-shadow 0.35s ease, scale 0.2s ease;
 }
 /* Replaces the old 3D flip: a brand gradient sweeps in from the left */
-.btn.btn-bottom::before {
+:is(.btn.btn-bottom, .btn.btn-custom, .btn.btn-primary, .btn-View-More, .work-btn, .visit-btn)::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -418,12 +418,12 @@ html[data-cursor-out] .cursor-dot {
   transform: translateX(-101%);
   transition: transform 0.55s var(--ease-out);
 }
-.btn.btn-bottom:hover::before,
-.btn.btn-bottom:focus-visible::before {
+:is(.btn.btn-bottom, .btn.btn-custom, .btn.btn-primary, .btn-View-More, .work-btn, .visit-btn):hover::before,
+:is(.btn.btn-bottom, .btn.btn-custom, .btn.btn-primary, .btn-View-More, .work-btn, .visit-btn):focus-visible::before {
   transform: none;
 }
 /* Arrow glyph drawn with a mask so it inherits the text colour */
-.btn.btn-bottom::after {
+:is(.btn.btn-bottom, .btn.btn-custom, .btn.btn-primary, .btn-View-More, .work-btn, .visit-btn)::after {
   content: "";
   flex: none;
   width: 1.05em;
@@ -435,19 +435,19 @@ html[data-cursor-out] .cursor-dot {
     center / contain no-repeat;
   transition: transform 0.4s var(--ease-out);
 }
-.btn.btn-bottom:hover::after,
-.btn.btn-bottom:focus-visible::after {
+:is(.btn.btn-bottom, .btn.btn-custom, .btn.btn-primary, .btn-View-More, .work-btn, .visit-btn):hover::after,
+:is(.btn.btn-bottom, .btn.btn-custom, .btn.btn-primary, .btn-View-More, .work-btn, .visit-btn):focus-visible::after {
   transform: translateX(5px);
 }
-.btn.btn-bottom:hover,
-.btn.btn-bottom:focus-visible {
+:is(.btn.btn-bottom, .btn.btn-custom, .btn.btn-primary, .btn-View-More, .work-btn, .visit-btn):hover,
+:is(.btn.btn-bottom, .btn.btn-custom, .btn.btn-primary, .btn-View-More, .work-btn, .visit-btn):focus-visible {
   color: #fff;
 }
-.btn.btn-bottom:hover {
+:is(.btn.btn-bottom, .btn.btn-custom, .btn.btn-primary, .btn-View-More, .work-btn, .visit-btn):hover {
   --lift: 3px;
   box-shadow: 0 18px 36px -12px rgba(14, 100, 151, 0.55);
 }
-.btn.btn-bottom:active {
+:is(.btn.btn-bottom, .btn.btn-custom, .btn.btn-primary, .btn-View-More, .work-btn, .visit-btn):active {
   --lift: 0px;
   scale: 0.97;
 }

@@ -12,7 +12,7 @@ export const Team = (props) => {
     axios
       .get(`${baseApiUrl}api/Client/ViewAllClient`, {
         headers: {
-          Authorization: `Bearer ${localStorage.getItem("Token")}`,
+          Authorization: `Bearer ${localStorage.getItem("token")}`,
         },
       })
       .then((response) => {

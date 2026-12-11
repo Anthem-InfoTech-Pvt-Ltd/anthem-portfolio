@@ -81,7 +81,7 @@ export const Gallery = () => {
 
     const controller = new AbortController();
     const { url } = CATEGORIES.find((c) => c.label === selectedOption);
-    const token = localStorage.getItem("Token");
+    const token = localStorage.getItem("token");
 
     setStatus("loading");
 

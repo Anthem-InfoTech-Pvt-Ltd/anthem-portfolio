@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useState,useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
+import { usePathname } from "next/navigation";
 import Link from "next/link";
 import Tilt from "react-parallax-tilt";
 
@@ -10,82 +11,77 @@ function NewNavBar() {
     // Helper to build full image URL from env variable
     const imgUrl = (path) =>
         `${process.env.NEXT_PUBLIC_CLOUDINARY_IMAGE_BASE_URL}${path}`;
-useEffect(() => {
-  const menuItems = document.querySelectorAll(
-    ".site-main-menu > ul > li.has-children"
-  );
+    const wrapRef = useRef(null);
+    const indicatorRef = useRef(null);
+    const pathname = usePathname();
 
-  const closeAll = () => {
-    menuItems.forEach((item) => {
-      item.classList.remove("open");
-      const submenu = item.querySelector(".sub-menu, .mega-menu");
-      if (submenu) {
-        submenu.style.visibility = "hidden";
-        submenu.style.opacity = "0";
-        submenu.style.pointerEvents = "none";
-        submenu.style.marginTop = "20px";
-      }
-    });
-  };
+    // Slides one underline between top-level items and rests on the current page.
+    // Panels open with CSS hover/focus-within, so every link stays a normal anchor.
+    useEffect(() => {
+        const wrap = wrapRef.current;
+        const indicator = indicatorRef.current;
+        if (!wrap || !indicator) return;
 
-  const handlers = [];
+        const links = Array.from(wrap.querySelectorAll(":scope > ul.ruby-menu > li > a"));
+        const path = (pathname || "/").toLowerCase();
 
-  menuItems.forEach((item) => {
-    const link = item.querySelector("a");
-    const submenu = item.querySelector(".sub-menu, .mega-menu");
-    if (!link || !submenu) return;
+        let current = null;
+        links.forEach((link) => {
+            const href = (link.getAttribute("href") || "").toLowerCase();
+            const isCurrent = href === "/" ? path === "/" : path === href || path.startsWith(href + "/");
+            if (isCurrent) {
+                link.setAttribute("aria-current", "page");
+                current = link;
+            } else {
+                link.removeAttribute("aria-current");
+            }
+        });
 
-    /* 🚫 HARD BLOCK HOVER (CAPTURE PHASE) */
-    const killHover = (e) => {
-      if (!item.classList.contains("open")) {
-        e.stopImmediatePropagation();
-        submenu.style.visibility = "hidden";
-        submenu.style.opacity = "0";
-        submenu.style.pointerEvents = "none";
-      }
-    };
+        const moveTo = (link) => {
+            if (!link) {
+                indicator.style.opacity = "0";
+                return;
+            }
+            const label = link.querySelector(".menu-text") || link;
+            const wrapBox = wrap.getBoundingClientRect();
+            const box = label.getBoundingClientRect();
+            indicator.style.setProperty("--ind-x", `${box.left - wrapBox.left}px`);
+            indicator.style.setProperty("--ind-w", `${box.width}px`);
+            indicator.style.opacity = "1";
+        };
 
-    /* ✅ CLICK TO TOGGLE */
-    const onClick = (e) => {
-      e.preventDefault();
-      e.stopPropagation();
+        const rest = () => moveTo(current);
+        const onOver = (event) => {
+            const link = event.target.closest?.("ul.ruby-menu > li > a, ul.ruby-menu > li");
+            const topLink = link?.tagName === "LI" ? link.querySelector(":scope > a") : link;
+            if (topLink && links.includes(topLink)) moveTo(topLink);
+        };
 
-      const isOpen = item.classList.contains("open");
-      closeAll();
+        const list = wrap.querySelector("ul.ruby-menu");
+        list.addEventListener("mouseover", onOver);
+        list.addEventListener("focusin", onOver);
+        list.addEventListener("mouseleave", rest);
+        list.addEventListener("focusout", rest);
 
-      if (!isOpen) {
-        item.classList.add("open");
-        submenu.style.visibility = "visible";
-        submenu.style.opacity = "1";
-        submenu.style.pointerEvents = "auto";
-        submenu.style.marginTop = "10px";
-      }
-    };
+        const observer = new ResizeObserver(rest);
+        observer.observe(wrap);
+        window.addEventListener("load", rest);
+        rest();
 
-    /* 🔥 capture=true is the magic */
-    item.addEventListener("mouseenter", killHover, true);
-    item.addEventListener("mouseover", killHover, true);
-    link.addEventListener("click", onClick);
-
-    handlers.push({ item, link, killHover, onClick });
-  });
-
-  document.addEventListener("click", closeAll);
-
-  return () => {
-    document.removeEventListener("click", closeAll);
-    handlers.forEach(({ item, link, killHover, onClick }) => {
-      item.removeEventListener("mouseenter", killHover, true);
-      item.removeEventListener("mouseover", killHover, true);
-      link.removeEventListener("click", onClick);
-    });
-  };
-}, []);
+        return () => {
+            list.removeEventListener("mouseover", onOver);
+            list.removeEventListener("focusin", onOver);
+            list.removeEventListener("mouseleave", rest);
+            list.removeEventListener("focusout", rest);
+            observer.disconnect();
+            window.removeEventListener("load", rest);
+        };
+    }, [pathname]);
 
     return (
         <nav className="site-main-menu">
             <div className="ruby-menu-demo-header">
-                <div className="ruby-wrapper">
+                <div className="ruby-wrapper" ref={wrapRef}>
                     <ul className="ruby-menu">
                         <li className="ruby-active-menu-item">
                             <Link href="/">
@@ -2898,6 +2894,7 @@ useEffect(() => {
                             </Link>
                         </li>
                     </ul>
+                    <span className="nav-indicator" ref={indicatorRef} aria-hidden="true" />
                 </div>
             </div>
         </nav>

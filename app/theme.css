@@ -1,0 +1,213 @@
+/*
+ * Brand theme, derived from the Anthem InfoTech logo:
+ *   steel blue wordmark  -> --brand-blue
+ *   deeper shade         -> --brand-blue-deep
+ *   bright cyan tint     -> --brand-teal (accent used in gradients only)
+ *   slate tagline        -> --brand-slate / --brand-ink
+ *   silver ring          -> --brand-silver
+ */
+:root {
+  --brand-blue: #0e6497;
+  --brand-blue-deep: #0a4a73;
+  --brand-teal: #34cccf;
+  --brand-navy: #030f27;
+  --brand-ink: #14293a;
+  --brand-slate: #4a5d6e;
+  --brand-silver: #9aa8b6;
+  --brand-mist: #eef5fa;
+  --brand-gradient: linear-gradient(110deg, var(--brand-blue) 0%, var(--brand-teal) 100%);
+
+  --clr-primary: var(--brand-blue);
+  --clr-heading: var(--brand-ink);
+  --clr-secondary-three: var(--brand-teal);
+
+  --bs-primary: var(--brand-blue);
+  --bs-primary-rgb: 14, 100, 151;
+  --bs-link-color: var(--brand-blue);
+  --bs-link-color-rgb: 14, 100, 151;
+  --bs-link-hover-color: var(--brand-blue-deep);
+  --bs-link-hover-color-rgb: 10, 74, 115;
+}
+
+::selection {
+  background: var(--brand-blue);
+  color: #fff;
+}
+
+.text-primary {
+  color: var(--brand-blue) !important;
+}
+.bg-primary {
+  background-color: var(--brand-blue) !important;
+}
+
+/* ---------- One button: the base every CTA shares (effects live in motion.css) ---------- */
+:is(.btn.btn-bottom, .btn.btn-custom, .btn.btn-primary, .btn-View-More, .work-btn, .visit-btn) {
+  position: relative;
+  background: var(--brand-blue);
+  background-image: none;
+  background-size: auto;
+  animation: none;
+  color: #fff !important;
+  border: 0 !important;
+  border-radius: 10px;
+  padding: 0.7em 1.5em;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.3;
+  text-decoration: none;
+  box-shadow: 0 6px 16px -8px rgba(14, 100, 151, 0.6);
+  cursor: pointer;
+}
+:is(.btn.btn-bottom, .btn.btn-custom, .btn.btn-primary, .btn-View-More, .work-btn, .visit-btn):hover {
+  background: var(--brand-blue);
+  transform: none;
+}
+/* Small variant keeps the same look, just tighter */
+.btn-View-More {
+  font-size: 0.8125rem;
+  padding: 0.5em 1.1em;
+}
+:is(.btn.btn-bottom, .btn.btn-custom, .btn.btn-primary, .btn-View-More, .work-btn, .visit-btn):focus-visible {
+  outline: 2px solid var(--brand-teal);
+  outline-offset: 3px;
+}
+
+/* ---------- Header bar ---------- */
+.header-section.is-sticky,
+.sticky-header.is-sticky {
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  backdrop-filter: blur(14px) saturate(1.4);
+}
+
+/* ---------- Desktop menu ---------- */
+@media (min-width: 1200px) {
+  .ruby-wrapper {
+    position: relative;
+  }
+
+  /* Top-level items: no more solid blue block, a sliding underline instead */
+  ul.ruby-menu > li > a,
+  ul.ruby-menu > li.ruby-active-menu-item > a {
+    color: var(--brand-ink);
+    background: transparent;
+    transition: color 0.25s ease;
+  }
+  ul.ruby-menu > li:hover > a,
+  ul.ruby-menu > li:focus-within > a,
+  ul.ruby-menu > li > a:hover,
+  ul.ruby-menu > li.ruby-active-menu-item:hover > a,
+  ul.ruby-menu > li.ruby-active-menu-item > a:hover,
+  ul.ruby-menu > li > a[aria-current="page"] {
+    background: transparent;
+    color: var(--brand-blue);
+  }
+
+  .nav-indicator {
+    position: absolute;
+    left: 0;
+    bottom: 10px;
+    width: var(--ind-w, 0px);
+    height: 3px;
+    border-radius: 3px;
+    background: var(--brand-gradient);
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(var(--ind-x, 0px));
+    transition: transform 0.45s var(--ease-out), width 0.45s var(--ease-out), opacity 0.25s ease;
+  }
+
+  /* Panels: fade, rise and un-blur; short close delay so diagonal mouse moves don't drop them */
+  ul.ruby-menu > li > div,
+  ul.ruby-menu > li > ul {
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(14px);
+    transition: opacity 0.22s ease 0.1s, transform 0.3s var(--ease-out) 0.1s, visibility 0s linear 0.35s;
+  }
+  ul.ruby-menu > li:hover > div,
+  ul.ruby-menu > li:hover > ul,
+  ul.ruby-menu > li:focus-within > div,
+  ul.ruby-menu > li:focus-within > ul {
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+    transform: none;
+    transition-delay: 0s;
+  }
+
+  ul.ruby-menu > li.ruby-menu-mega-blog > div,
+  ul.ruby-menu > li.ruby-menu-mega > div,
+  ul.ruby-menu > li > ul {
+    border-top: 0;
+    border-radius: 0 0 16px 16px;
+    box-shadow: 0 28px 48px -20px rgba(3, 15, 39, 0.28), 0 2px 0 0 var(--brand-blue) inset;
+  }
+  ul.ruby-menu > li.ruby-menu-mega-blog > div > ul.ruby-menu-mega-blog-nav {
+    border-right: 1px solid #e3ebf1;
+    box-shadow: none;
+  }
+
+  /* Left rail links */
+  ul.ruby-menu > li.ruby-menu-mega-blog > div > ul.ruby-menu-mega-blog-nav > li > a,
+  ul.ruby-menu > li > ul > li > a {
+    color: var(--brand-slate);
+    background: transparent;
+    transition: background-color 0.25s ease, color 0.25s ease, padding-left 0.3s var(--ease-out);
+  }
+  ul.ruby-menu > li.ruby-menu-mega-blog > div > ul.ruby-menu-mega-blog-nav > li:hover > a,
+  ul.ruby-menu > li.ruby-menu-mega-blog > div > ul.ruby-menu-mega-blog-nav > li > a:focus-visible,
+  ul.ruby-menu > li > ul > li:hover > a,
+  ul.ruby-menu > li > ul > li > a:focus-visible {
+    background: linear-gradient(90deg, rgba(14, 100, 151, 0.12), rgba(52, 204, 207, 0.05));
+    color: var(--brand-blue);
+    padding-left: 24px;
+  }
+
+  /* Service tiles inside the mega panel: staggered reveal + lift */
+  ul.ruby-menu .ruby-col-3 {
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+  ul.ruby-menu > li:hover .ruby-col-3,
+  ul.ruby-menu > li:focus-within .ruby-col-3 {
+    opacity: 1;
+    transform: none;
+    transition: opacity 0.45s ease, transform 0.55s var(--ease-out);
+  }
+  ul.ruby-menu .ruby-col-3:nth-child(1) { transition-delay: 0.06s; }
+  ul.ruby-menu .ruby-col-3:nth-child(2) { transition-delay: 0.1s; }
+  ul.ruby-menu .ruby-col-3:nth-child(3) { transition-delay: 0.14s; }
+  ul.ruby-menu .ruby-col-3:nth-child(4) { transition-delay: 0.18s; }
+  ul.ruby-menu .ruby-col-3:nth-child(5) { transition-delay: 0.22s; }
+  ul.ruby-menu .ruby-col-3:nth-child(6) { transition-delay: 0.26s; }
+  ul.ruby-menu .ruby-col-3:nth-child(7) { transition-delay: 0.3s; }
+  ul.ruby-menu .ruby-col-3:nth-child(n + 8) { transition-delay: 0.34s; }
+
+  ul.ruby-menu .ruby-col-3 .menu-text a {
+    color: var(--brand-slate);
+    transition: color 0.25s ease;
+  }
+  ul.ruby-menu .ruby-col-3:hover .menu-text a,
+  ul.ruby-menu .ruby-col-3 .menu-text a:focus-visible {
+    color: var(--brand-blue);
+  }
+  ul.ruby-menu .ruby-col-3 .custom-svg {
+    transition: transform 0.4s var(--ease-spring);
+  }
+  ul.ruby-menu .ruby-col-3:hover .custom-svg {
+    transform: translateY(-3px) scale(1.12);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-indicator,
+  ul.ruby-menu > li > div,
+  ul.ruby-menu > li > ul,
+  ul.ruby-menu .ruby-col-3 {
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+}
