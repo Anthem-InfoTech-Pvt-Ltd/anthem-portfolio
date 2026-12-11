@@ -39,7 +39,7 @@ const CaseStudiesPage = () => (
         contentTwo="Case Studies"
       />
     </ServiceHero>
-    <main className={styles.pageSection}>
+    <div className={styles.pageSection}>
       <div className="container">
         <h1 className="visually-hidden">Anthem Infotech case studies</h1>
         {caseStudies.map((study) => (
@@ -83,7 +83,7 @@ const CaseStudiesPage = () => (
           Start your project
         </Link>
       </div>
-    </main>
+    </div>
   </>
 );
 

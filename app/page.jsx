@@ -129,7 +129,7 @@ export default function HomePage() {
         }}
       />
 
-      <main>
+      <div>
         <IntroSlider />
         <ProofBadges />
         <FeaturedOffers />
@@ -144,7 +144,7 @@ export default function HomePage() {
         </div>
 
         {/* <ContactInformation classOption="bg-white" />      */}
-      </main>
+      </div>
       <ScrollToTop />
     </>
   );

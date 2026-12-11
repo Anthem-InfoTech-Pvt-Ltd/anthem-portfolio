@@ -1,0 +1,161 @@
+:root {
+  --brand-navy: #030f27;
+  --brand-teal: #34cccf;
+  --brand-blue: #0e6497;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Scroll progress */
+.scroll-progress {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 3px;
+  z-index: 10001;
+  pointer-events: none;
+  transform-origin: 0 50%;
+  transform: scaleX(var(--scroll, 0));
+  background: linear-gradient(90deg, var(--brand-blue), var(--brand-teal));
+}
+
+/* Skip link */
+.skip-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 10002;
+  padding: 10px 16px;
+  border-radius: 6px;
+  background: var(--brand-navy);
+  color: #fff;
+  transform: translateY(-200%);
+  transition: transform 0.2s var(--ease-out);
+}
+.skip-link:focus {
+  transform: none;
+  color: #fff;
+}
+
+/* Parallax */
+[data-parallax] {
+  will-change: transform;
+  transform: translate3d(0, var(--py, 0px), 0) scale(1.18);
+}
+
+/* Reveal on scroll (only hidden once JS has armed it, so no-JS stays visible) */
+[data-reveal][data-reveal-ready]:not([data-revealed]) {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+}
+[data-reveal][data-reveal-ready] {
+  transition: opacity 0.8s var(--ease-out), transform 0.8s var(--ease-out);
+}
+
+/* Spotlight + tilt cards */
+[data-spotlight] {
+  position: relative;
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.25s var(--ease-out), box-shadow 0.3s ease;
+}
+[data-spotlight]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  background: radial-gradient(
+    320px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(52, 204, 207, 0.18),
+    transparent 60%
+  );
+}
+[data-spotlight][data-hover]::after {
+  opacity: 1;
+}
+[data-spotlight][data-hover] {
+  box-shadow: 0 18px 40px rgba(3, 15, 39, 0.16);
+}
+
+/* Header turns to frosted glass once the page scrolls */
+.header-section,
+.sticky-header {
+  transition: background-color 0.3s ease, box-shadow 0.3s ease, backdrop-filter 0.3s ease;
+}
+
+/* Hero entrance */
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 32px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.intro-content .title,
+.intro-content .desc,
+.intro-content .btn-bottom {
+  animation: hero-rise 0.9s var(--ease-out) both;
+}
+.intro-content .desc {
+  animation-delay: 0.12s;
+}
+.intro-content .btn-bottom {
+  animation-delay: 0.24s;
+}
+.intro-content .text-color-span {
+  background: linear-gradient(100deg, var(--brand-teal), #7be6e8 55%, var(--brand-teal));
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 6s linear infinite;
+}
+@keyframes shimmer {
+  to {
+    background-position: 200% center;
+  }
+}
+
+/* Buttons */
+.btn-bottom,
+.btn {
+  transition: transform 0.25s var(--ease-out), box-shadow 0.25s ease;
+}
+.btn-bottom:hover {
+  transform: translateY(-2px);
+}
+
+/* Keep browsers from painting off-screen sections up front */
+main > section,
+main > div > section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 700px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--brand-teal);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  [data-parallax] {
+    transform: none;
+  }
+}

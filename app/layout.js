@@ -1,4 +1,3 @@
-
 import "bootstrap/dist/css/bootstrap.min.css";
 import "@fortawesome/fontawesome-free/css/all.min.css";
 import "swiper/css";
@@ -6,16 +5,37 @@ import "swiper/css/pagination";
 import "aos/dist/aos.css";
 import "react-modal-video/scss/modal-video.scss";
 import "./assets/scss/style.scss";
+import "./assets/css/custom.css";
+import "./assets/css/plugins/animate.css";
 import "./globals.css";
-import "../app/assets/scss/style.scss";
-import "../app/assets/css/custom.css";
-import "../app/assets/css/plugins/animate.css";
-import "../app/assets/css/font-awesome/css/all.css";
-import "../app/assets/css/font-awesome/css/fontawesome.min.css";
-import LayoutWrapper from "@/components/LayoutWrapper";
-import RecaptchaProvider from '@/components/RecaptchaProvider';
-import AosInit from "@/components/AosInit";
+import "./motion.css";
+import { Mulish, Rubik } from "next/font/google";
 import Script from "next/script";
+import LayoutWrapper from "@/components/LayoutWrapper";
+import RecaptchaProvider from "@/components/RecaptchaProvider";
+import AosInit from "@/components/AosInit";
+import MotionLayer from "@/components/Motion/MotionLayer";
+import { organizationGraph } from "@/lib/schema";
+
+const mulish = Mulish({
+  subsets: ["latin"],
+  display: "swap",
+  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-mulish",
+});
+
+const rubik = Rubik({
+  subsets: ["latin"],
+  display: "swap",
+  weight: ["400", "500", "600"],
+  variable: "--font-rubik",
+});
+
+export const viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#030f27",
+};
 
 export const metadata = {
   metadataBase: new URL("https://antheminfotech.com"),
@@ -59,12 +79,6 @@ export const metadata = {
     site: "@AnthemInfotech",
   },
   other: {
-    "link:preconnect:fonts-google": "https://fonts.googleapis.com",
-    "link:preconnect:fonts-gstatic": "https://fonts.gstatic.com",
-    "link:rubik":
-      "https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap",
-    "link:muli":
-      "https://fonts.googleapis.com/css2?family=Muli:wght@400;500;600;700&display=swap",
     "geo.region": "IN-PB",
     "geo.placename": "Chandigarh",
     "geo.position": "30.7333;76.7794",
@@ -75,81 +89,47 @@ export const metadata = {
   },
 };
 
-// ✅ async to read headers
 export default function RootLayout({ children }) {
-
-
   return (
-    <html lang="en" data-bs-theme="dark">
+    <html
+      lang="en"
+      data-bs-theme="dark"
+      className={`${mulish.variable} ${rubik.variable}`}
+    >
       <head>
-        <meta
-          name="google-site-verification"
-          content="r4ta9ktAXRU_E8ih-j4M2QuAbdsU1Y3ku3rkJoY62rs"
+        <link rel="preconnect" href="https://res.cloudinary.com" crossOrigin="" />
+        <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
+        <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM-readable site summary" />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationGraph) }}
         />
       </head>
       <body className="antialiased">
-  <noscript>You need to enable JavaScript to run this app.</noscript>
+        <a href="#main-content" className="skip-link">
+          Skip to main content
+        </a>
+        <noscript>You need to enable JavaScript to run this app.</noscript>
 
-  <Script
-    id="organization-schema"
-    type="application/ld+json"
-    strategy="afterInteractive"
-    dangerouslySetInnerHTML={{
-      __html: JSON.stringify({
-        "@context": "https://schema.org",
-        "@type": "Organization",
-        name: "Anthem Infotech Pvt. Ltd.",
-        url: "https://antheminfotech.com",
-        logo: "https://res.cloudinary.com/dzmfvr3dm/image/upload/images/logo/logo.webp",
-        sameAs: [
-          "https://www.linkedin.com/company/antheminfotech",
-          "https://www.facebook.com/antheminfotech",
-          "https://twitter.com/AnthemInfotech",
-        ],
-      }),
-    }}
-  />
+        <Script
+          src="https://www.googletagmanager.com/gtag/js?id=G-YGDQN3RN6W"
+          strategy="lazyOnload"
+        />
+        <Script id="google-analytics" strategy="lazyOnload">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'G-YGDQN3RN6W');
+          `}
+        </Script>
 
-  <Script
-    id="website-schema"
-    type="application/ld+json"
-    strategy="afterInteractive"
-    dangerouslySetInnerHTML={{
-      __html: JSON.stringify({
-        "@context": "https://schema.org",
-        "@type": "WebSite",
-        name: "Anthem Infotech Pvt. Ltd.",
-        url: "https://antheminfotech.com",
-        potentialAction: {
-          "@type": "SearchAction",
-          target:
-            "https://antheminfotech.com/search?q={search_term_string}",
-          "query-input": "required name=search_term_string",
-        },
-      }),
-    }}
-  />
-
-  <Script
-    src="https://www.googletagmanager.com/gtag/js?id=G-YGDQN3RN6W"
-    strategy="afterInteractive"
-  />
-
-  <Script id="google-analytics" strategy="afterInteractive">
-    {`
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-YGDQN3RN6W');
-    `}
-  </Script>
-
-<AosInit />
-<RecaptchaProvider>
-  <LayoutWrapper>{children}</LayoutWrapper>
-</RecaptchaProvider>
-
-</body>
+        <AosInit />
+        <MotionLayer />
+        <RecaptchaProvider>
+          <LayoutWrapper>{children}</LayoutWrapper>
+        </RecaptchaProvider>
+      </body>
     </html>
   );
 }

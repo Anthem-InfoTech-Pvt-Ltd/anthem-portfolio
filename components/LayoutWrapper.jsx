@@ -1,11 +1,13 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { usePathname } from "next/navigation";
 import Header from "@/partials/header/Header";
 import Footer from "@/components/FooterComponent/Footer";
-import Chatbot from "@/components/Chatbot";
 import ScrollToTop from "@/components/ScrollToTop";
 
+// The chatbot is not needed for first paint, so it ships in its own chunk.
+const Chatbot = dynamic(() => import("@/components/Chatbot"), { ssr: false });
 
 export default function LayoutWrapper({ children }) {
   const pathname = usePathname();
@@ -15,7 +17,9 @@ export default function LayoutWrapper({ children }) {
     <>
       {!isAdmin && <Header />}
 
-      <main>{children}</main>
+      <main id="main-content" tabIndex={-1}>
+        {children}
+      </main>
 
       {!isAdmin && <ScrollToTop />}
       {!isAdmin && <Chatbot />}

@@ -63,7 +63,7 @@ const HowWeWorkPage = () => (
         contentTwo="How We Work"
       />
     </ServiceHero>
-    <main className={styles.pageSection}>
+    <div className={styles.pageSection}>
       <div className="container">
         <h1 className="visually-hidden">How Anthem Infotech works with clients</h1>
 
@@ -109,7 +109,7 @@ const HowWeWorkPage = () => (
           ) : null}
         </div>
       </div>
-    </main>
+    </div>
   </>
 );
 
