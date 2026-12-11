@@ -200,7 +200,7 @@ const TechMarquee = () => {
       aria-labelledby="tech-marquee-heading"
     >
       <p id="tech-marquee-heading" className={styles.marqueeLabel}>
-        Technologies we build with
+        Technologies We Build With
       </p>
       {rows.map((row, rowIndex) => (
         <div

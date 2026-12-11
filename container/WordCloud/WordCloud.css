@@ -1,0 +1,202 @@
+/* Interactive technology cloud. Motion is switched off under prefers-reduced-motion at the end. */
+
+.wc-wrap {
+  width: 100%;
+  padding: 40px 0 80px;
+}
+
+.wc-panel {
+  position: relative;
+  overflow: hidden;
+  padding: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 24px;
+  color: #fff;
+  background:
+    radial-gradient(circle at 1px 1px, rgba(52, 204, 207, 0.14) 1px, transparent 0) 0 0 / 28px 28px,
+    linear-gradient(160deg, #030f27 0%, #07264a 55%, #0a4a73 100%);
+  box-shadow: 0 30px 60px -30px rgba(3, 15, 39, 0.55);
+}
+
+.wc-toolbar {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 8px;
+}
+
+.wc-readout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+  min-height: 28px;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 1rem;
+}
+
+.wc-readout strong {
+  color: #fff;
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+.wc-readout em {
+  color: #34cccf;
+  font-size: 0.9rem;
+  font-style: normal;
+}
+
+.wc-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+.wc-search input {
+  width: 260px;
+  max-width: 100%;
+  padding: 10px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  color: #fff;
+  font-size: 0.95rem;
+  background: rgba(255, 255, 255, 0.08);
+  outline: none;
+  transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+}
+
+.wc-search input::placeholder {
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.wc-search input:focus {
+  border-color: #34cccf;
+  background: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 0 0 3px rgba(52, 204, 207, 0.25);
+}
+
+.wc-stage {
+  position: relative;
+  width: 100%;
+}
+
+/* A soft light that follows the pointer across the stage */
+.wc-stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    380px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(52, 204, 207, 0.16),
+    transparent 65%
+  );
+  pointer-events: none;
+}
+
+.wc-svg {
+  position: relative;
+  display: block;
+  overflow: visible;
+}
+
+.wc-float {
+  animation: wc-float var(--fd, 7s) ease-in-out var(--fdl, 0s) infinite alternate;
+}
+
+@keyframes wc-float {
+  from {
+    transform: translate(-2px, -3px);
+  }
+  to {
+    transform: translate(2px, 3px);
+  }
+}
+
+.wc-word {
+  cursor: pointer;
+  font-weight: 700;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: wc-in 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--i, 0) * 14ms + 150ms) backwards;
+  transition: opacity 0.3s, fill 0.3s, transform 0.3s, filter 0.3s;
+}
+
+@keyframes wc-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.85);
+  }
+}
+
+.wc-word[data-tier="1"] {
+  fill: #fff;
+  font-weight: 800;
+}
+
+.wc-word[data-tier="2"] {
+  fill: #34cccf;
+}
+
+.wc-word[data-tier="3"] {
+  fill: #a9cfe9;
+}
+
+.wc-word[data-tier="4"] {
+  fill: rgba(169, 207, 233, 0.62);
+  font-weight: 600;
+}
+
+.wc-svg.has-focus .wc-word:not(.is-hit) {
+  opacity: 0.16;
+}
+
+.wc-word.is-hit {
+  fill: #fff;
+  transform: scale(1.16);
+  filter: drop-shadow(0 0 10px rgba(52, 204, 207, 0.9));
+}
+
+.wc-svg a:focus-visible {
+  outline: none;
+}
+
+.wc-svg a:focus-visible .wc-word {
+  filter: drop-shadow(0 0 10px rgba(52, 204, 207, 0.9));
+}
+
+.wc-hint {
+  position: relative;
+  z-index: 1;
+  margin: 8px 0 0;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+@media (max-width: 575px) {
+  .wc-panel {
+    padding: 16px;
+    border-radius: 18px;
+  }
+
+  .wc-search,
+  .wc-search input {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wc-float,
+  .wc-word {
+    animation: none;
+  }
+}
