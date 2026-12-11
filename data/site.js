@@ -7,7 +7,7 @@ export const siteConfig = {
   upworkAgencyUrl: "https://www.upwork.com/agencies/antheminfotech/",
   githubOrgUrl: "https://github.com/Anthem-InfoTech-Pvt-Ltd",
   // Booking page / scheduling widget URL, e.g. a Calendly or Cal.com link
-  bookingUrl: "",
+  bookingUrl: "https://calendar.app.google/DMxZmXeheNf6pDPM8",
 };
 
 export const teamProfiles = [
