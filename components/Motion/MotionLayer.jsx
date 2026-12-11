@@ -1,73 +1,176 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 
 /**
  * One dependency-free interaction layer for the whole site:
- *  - scroll progress bar
- *  - parallax for [data-parallax="speed"] (only visible nodes are updated)
- *  - pointer spotlight + tilt for [data-spotlight]
- *  - reveal-on-scroll for [data-reveal]
- * Everything is skipped under prefers-reduced-motion.
+ *  - scroll progress bar and hero scroll-out
+ *  - parallax ([data-parallax]) and counter-drifting images ([data-float])
+ *  - directional, staggered reveal-on-scroll ([data-reveal="up|left|right|zoom"])
+ *  - 3D tilt + glare + animated border on cards ([data-spotlight])
+ *  - magnetic buttons, pointer-lit hero grid and a cursor follower
+ * Work is driven by a single requestAnimationFrame that only runs when
+ * something changed. Everything except the progress bar is skipped under
+ * prefers-reduced-motion.
  */
-const AUTO_PARALLAX = [".intro-section .hero-bg-img"];
-const AUTO_SPOTLIGHT = [
-  ".icon-box",
-  '[class*="upgrades-module"][class*="card"]',
+const REVEALS = [
+  [".section-title", "up"],
+  [".cta-content", "zoom"],
+  [".about-image-area", "left"],
+  [".about-content-area", "right"],
+  [".success-content", "right"],
+  ['[class*="cardGrid"] > li', "up"],
+  ['[class*="badgeRow"]', "zoom"],
+  [".row-cols-lg-4 > .col", "up"],
+  [".brand-item", "zoom"],
 ];
-const AUTO_REVEAL = [".section-title", ".cta-wrap", ".brand-item"];
+const SPOTLIGHT = [".icon-box", '[class*="upgrades-module"][class$="__card"]'];
+const HERO_PARALLAX = ".intro-section .hero-bg-img";
+const INTERACTIVE =
+  "a,button,[role='button'],input,textarea,select,label,summary,[data-spotlight]";
 
 export default function MotionLayer() {
   const pathname = usePathname();
+  const ringRef = useRef(null);
+  const dotRef = useRef(null);
 
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
     const root = document.documentElement;
+    const ring = ringRef.current;
+    const dot = dotRef.current;
     const cleanups = [];
 
-    // 1. Scroll progress
-    let ticking = false;
-    const updateScroll = () => {
-      const max = root.scrollHeight - window.innerHeight;
-      root.style.setProperty("--scroll", max > 0 ? String(window.scrollY / max) : "0");
-      root.toggleAttribute("data-scrolled", window.scrollY > 24);
-      ticking = false;
-    };
-    const onScroll = () => {
-      if (!ticking) {
-        ticking = true;
-        requestAnimationFrame(updateScroll);
+    const visible = new Set();
+    const pointer = { x: 0, y: 0, rx: 0, ry: 0, shown: false };
+    let tiltEl = null;
+    let magnetEl = null;
+    let heroEl = null;
+    let raf = 0;
+
+    const clamp = (v, min, max) => Math.min(max, Math.max(min, v));
+
+    const frame = () => {
+      raf = 0;
+      const vh = window.innerHeight;
+      const y = window.scrollY;
+      const max = root.scrollHeight - vh;
+      root.style.setProperty("--scroll", max > 0 ? (y / max).toFixed(4) : "0");
+      root.toggleAttribute("data-scrolled", y > 24);
+      if (reduce) return;
+
+      root.style.setProperty("--hero-p", clamp(y / (vh * 0.75), 0, 1).toFixed(3));
+
+      visible.forEach((el) => {
+        const parent = el.parentElement || el;
+        const rect = parent.getBoundingClientRect();
+        const centre = rect.top + rect.height / 2 - vh / 2;
+        if (el.hasAttribute("data-parallax")) {
+          const scale = Number(el.dataset.ps || 1.18);
+          const limit = ((scale - 1) * rect.height) / 2;
+          const offset = clamp(centre * -Number(el.dataset.parallax || 0.15), -limit, limit);
+          el.style.setProperty("--py", `${offset.toFixed(1)}px`);
+        }
+        if (el.hasAttribute("data-float")) {
+          el.style.setProperty("--fy", `${(centre * Number(el.dataset.float)).toFixed(1)}px`);
+        }
+      });
+
+      let needsMore = false;
+
+      if (finePointer) {
+        // Cursor ring eases toward the pointer; the dot snaps to it
+        pointer.rx += (pointer.x - pointer.rx) * 0.2;
+        pointer.ry += (pointer.y - pointer.ry) * 0.2;
+        if (ring) ring.style.transform = `translate3d(${pointer.rx.toFixed(1)}px, ${pointer.ry.toFixed(1)}px, 0)`;
+        if (dot) dot.style.transform = `translate3d(${pointer.x}px, ${pointer.y}px, 0)`;
+        if (Math.abs(pointer.x - pointer.rx) > 0.3 || Math.abs(pointer.y - pointer.ry) > 0.3) {
+          needsMore = true;
+        }
+
+        if (tiltEl) {
+          const r = tiltEl.getBoundingClientRect();
+          const x = pointer.x - r.left;
+          const yy = pointer.y - r.top;
+          tiltEl.style.setProperty("--mx", `${x}px`);
+          tiltEl.style.setProperty("--my", `${yy}px`);
+          tiltEl.style.setProperty("--rx", `${((yy / r.height - 0.5) * -12).toFixed(2)}deg`);
+          tiltEl.style.setProperty("--ry", `${((x / r.width - 0.5) * 12).toFixed(2)}deg`);
+        }
+
+        if (magnetEl) {
+          const r = magnetEl.getBoundingClientRect();
+          const dx = pointer.x - (r.left + r.width / 2);
+          const dy = pointer.y - (r.top + r.height / 2);
+          magnetEl.style.setProperty("--bx", `${clamp(dx * 0.3, -12, 12).toFixed(1)}px`);
+          magnetEl.style.setProperty("--by", `${clamp(dy * 0.4, -8, 8).toFixed(1)}px`);
+        }
+
+        if (heroEl) {
+          const r = heroEl.getBoundingClientRect();
+          heroEl.style.setProperty("--hx", `${(pointer.x - r.left).toFixed(0)}px`);
+          heroEl.style.setProperty("--hy", `${(pointer.y - r.top).toFixed(0)}px`);
+        }
       }
+
+      if (needsMore) request();
     };
-    updateScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    cleanups.push(() => window.removeEventListener("scroll", onScroll));
+    const request = () => {
+      if (!raf) raf = requestAnimationFrame(frame);
+    };
+
+    request();
+    window.addEventListener("scroll", request, { passive: true });
+    window.addEventListener("resize", request);
+    cleanups.push(() => {
+      window.removeEventListener("scroll", request);
+      window.removeEventListener("resize", request);
+      cancelAnimationFrame(raf);
+    });
 
     if (reduce) return () => cleanups.forEach((fn) => fn());
 
-    // 2. Tag existing markup so no component has to be rewritten
-    const tag = (selectors, attr, value = "") =>
-      selectors.forEach((sel) =>
-        document.querySelectorAll(sel).forEach((el) => {
-          if (!el.hasAttribute(attr)) el.setAttribute(attr, value);
-        })
-      );
-    tag(AUTO_PARALLAX, "data-parallax", "0.18");
-    tag(AUTO_SPOTLIGHT, "data-spotlight");
-    tag(AUTO_REVEAL, "data-reveal");
+    // Tag existing markup so no component has to be rewritten
+    REVEALS.forEach(([selector, kind]) =>
+      document.querySelectorAll(selector).forEach((el) => {
+        if (!el.hasAttribute("data-reveal")) el.setAttribute("data-reveal", kind);
+      })
+    );
+    SPOTLIGHT.forEach((selector) =>
+      document.querySelectorAll(selector).forEach((el) => el.setAttribute("data-spotlight", ""))
+    );
+    document.querySelectorAll(HERO_PARALLAX).forEach((el) => {
+      el.setAttribute("data-parallax", "0.3");
+      el.setAttribute("data-ps", "1.3");
+      el.style.setProperty("--ps", "1.3");
+    });
+    document.querySelectorAll(".about-image-area").forEach((area) =>
+      area.querySelectorAll(".about-image").forEach((img, i) =>
+        img.setAttribute("data-float", i % 2 ? "0.09" : "-0.07")
+      )
+    );
 
-    // 3. Reveal on scroll
+    // Stagger siblings that reveal together (wraps every four so later rows stay snappy)
+    const siblingCount = new Map();
+    document.querySelectorAll("[data-reveal]").forEach((el) => {
+      const n = siblingCount.get(el.parentElement) || 0;
+      siblingCount.set(el.parentElement, n + 1);
+      if (n > 0) el.style.setProperty("--d", `${(n % 4) * 120}ms`);
+    });
+
     const revealObserver = new IntersectionObserver(
       (entries) =>
         entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.setAttribute("data-revealed", "");
-            revealObserver.unobserve(entry.target);
-          }
+          if (!entry.isIntersecting) return;
+          const el = entry.target;
+          el.setAttribute("data-revealed", "");
+          revealObserver.unobserve(el);
+          // Drop the slow reveal transition once finished so hover states stay instant
+          window.setTimeout(() => el.removeAttribute("data-reveal-ready"), 2200);
         }),
-      { rootMargin: "0px 0px -8% 0px", threshold: 0.12 }
+      { rootMargin: "0px 0px -8% 0px", threshold: 0.1 }
     );
     document.querySelectorAll("[data-reveal]:not([data-revealed])").forEach((el) => {
       el.setAttribute("data-reveal-ready", "");
@@ -75,74 +178,88 @@ export default function MotionLayer() {
     });
     cleanups.push(() => revealObserver.disconnect());
 
-    // 4. Parallax, updated only while the element is on screen
-    const visible = new Set();
-    const parallaxObserver = new IntersectionObserver((entries) =>
-      entries.forEach((e) => (e.isIntersecting ? visible.add(e.target) : visible.delete(e.target)))
-    );
-    document.querySelectorAll("[data-parallax]").forEach((el) => parallaxObserver.observe(el));
-    let raf = 0;
-    const loop = () => {
-      const vh = window.innerHeight;
-      visible.forEach((el) => {
-        const parent = el.parentElement || el;
-        const rect = parent.getBoundingClientRect();
-        const offset = (rect.top + rect.height / 2 - vh / 2) * -Number(el.dataset.parallax || 0.15);
-        el.style.setProperty("--py", `${offset.toFixed(1)}px`);
-      });
-      raf = requestAnimationFrame(loop);
-    };
-    raf = requestAnimationFrame(loop);
+    // Only animate parallax nodes that are on screen
+    const motionObserver = new IntersectionObserver((entries) => {
+      entries.forEach((e) => (e.isIntersecting ? visible.add(e.target) : visible.delete(e.target)));
+      request();
+    });
+    document
+      .querySelectorAll("[data-parallax],[data-float]")
+      .forEach((el) => motionObserver.observe(el));
     cleanups.push(() => {
-      cancelAnimationFrame(raf);
-      parallaxObserver.disconnect();
+      motionObserver.disconnect();
+      visible.clear();
     });
 
-    // 5. Pointer spotlight and tilt
     if (finePointer) {
-      let target = null;
-      let frame = 0;
-      let px = 0;
-      let py = 0;
-      const apply = () => {
-        frame = 0;
-        if (!target) return;
-        const r = target.getBoundingClientRect();
-        const x = px - r.left;
-        const y = py - r.top;
-        target.style.setProperty("--mx", `${x}px`);
-        target.style.setProperty("--my", `${y}px`);
-        target.style.setProperty("--rx", `${(((y / r.height) - 0.5) * -6).toFixed(2)}deg`);
-        target.style.setProperty("--ry", `${(((x / r.width) - 0.5) * 6).toFixed(2)}deg`);
+      const resetMagnet = (el) => {
+        el.style.removeProperty("--bx");
+        el.style.removeProperty("--by");
       };
+      const resetTilt = (el) => {
+        el.removeAttribute("data-hover");
+        el.style.removeProperty("--rx");
+        el.style.removeProperty("--ry");
+      };
+
       const onMove = (e) => {
-        const el = e.target.closest?.("[data-spotlight]");
-        if (target && target !== el) target.removeAttribute("data-hover");
-        target = el;
-        if (!el) return;
-        el.setAttribute("data-hover", "");
-        px = e.clientX;
-        py = e.clientY;
-        if (!frame) frame = requestAnimationFrame(apply);
+        if (e.pointerType && e.pointerType !== "mouse") return;
+        pointer.x = e.clientX;
+        pointer.y = e.clientY;
+        if (!pointer.shown) {
+          pointer.shown = true;
+          pointer.rx = e.clientX;
+          pointer.ry = e.clientY;
+          root.setAttribute("data-cursor", "");
+        }
+        root.removeAttribute("data-cursor-out");
+
+        const t = e.target instanceof Element ? e.target : null;
+        ring?.classList.toggle("is-active", Boolean(t?.closest(INTERACTIVE)));
+
+        const nextTilt = t?.closest("[data-spotlight]") || null;
+        if (tiltEl && tiltEl !== nextTilt) resetTilt(tiltEl);
+        tiltEl = nextTilt;
+        tiltEl?.setAttribute("data-hover", "");
+
+        const nextMagnet = t?.closest(".btn-bottom") || null;
+        if (magnetEl && magnetEl !== nextMagnet) resetMagnet(magnetEl);
+        magnetEl = nextMagnet;
+
+        heroEl = t?.closest(".intro-section") || null;
+        request();
       };
       const onLeave = () => {
-        if (target) {
-          target.removeAttribute("data-hover");
-          target.style.removeProperty("--rx");
-          target.style.removeProperty("--ry");
-          target = null;
-        }
+        root.setAttribute("data-cursor-out", "");
+        if (tiltEl) resetTilt(tiltEl);
+        if (magnetEl) resetMagnet(magnetEl);
+        tiltEl = null;
+        magnetEl = null;
+        heroEl = null;
       };
+      const onDown = () => ring?.classList.add("is-down");
+      const onUp = () => ring?.classList.remove("is-down");
+
       document.addEventListener("pointermove", onMove, { passive: true });
-      document.addEventListener("pointerleave", onLeave);
+      document.addEventListener("pointerdown", onDown, { passive: true });
+      document.addEventListener("pointerup", onUp, { passive: true });
+      root.addEventListener("mouseleave", onLeave);
       cleanups.push(() => {
         document.removeEventListener("pointermove", onMove);
-        document.removeEventListener("pointerleave", onLeave);
+        document.removeEventListener("pointerdown", onDown);
+        document.removeEventListener("pointerup", onUp);
+        root.removeEventListener("mouseleave", onLeave);
       });
     }
 
     return () => cleanups.forEach((fn) => fn());
   }, [pathname]);
 
-  return <div className="scroll-progress" aria-hidden="true" />;
+  return (
+    <>
+      <div className="scroll-progress" aria-hidden="true" />
+      <div ref={ringRef} className="cursor-ring" aria-hidden="true" />
+      <div ref={dotRef} className="cursor-dot" aria-hidden="true" />
+    </>
+  );
 }

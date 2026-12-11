@@ -28,6 +28,21 @@ export const teamProfiles = [
   },
 ];
 
+export const techStack = [
+  "Next.js",
+  "React",
+  "Node.js",
+  ".NET",
+  "Python",
+  "Azure",
+  "SQL Server",
+  "PostgreSQL",
+  "AI & RAG",
+  "iOS & Android",
+  "DevOps",
+  "Power BI",
+];
+
 export const upworkStats = [
   { value: "Top Rated Plus", label: "Upwork status" },
   { value: "100%", label: "Job Success" },

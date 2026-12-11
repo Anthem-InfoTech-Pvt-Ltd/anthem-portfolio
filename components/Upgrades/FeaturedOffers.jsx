@@ -14,12 +14,14 @@ const FeaturedOffers = () => (
       </div>
       <ul className={styles.cardGrid}>
         {featuredOffers.map((offer) => (
-          <li key={offer.title} className={styles.card}>
-            <h3>{offer.title}</h3>
-            <p>{offer.description}</p>
-            <Link href={offer.href} className={styles.cardLink}>
-              {offer.cta}
-            </Link>
+          <li key={offer.title} className={styles.cardItem}>
+            <div className={styles.card}>
+              <h3>{offer.title}</h3>
+              <p>{offer.description}</p>
+              <Link href={offer.href} className={styles.cardLink}>
+                {offer.cta}
+              </Link>
+            </div>
           </li>
         ))}
       </ul>
