@@ -32,5 +32,11 @@ Anthem Infotech works with startups and enterprises on AI document intelligence 
 - Phone: +91 9815-34-0123
 - Address: #11, Floor 11, Sushma Infinium, Chandigarh - Ambala Highway, Near Best Price, Zirakpur, Punjab 140603, India
 
+## Verified track record
+- [Anthem Infotech on Upwork (agency)](https://www.upwork.com/agencies/antheminfotech/)
+- [Hemant on Upwork (Top Rated Plus, 100% Job Success)](https://www.upwork.com/freelancers/hemantg)
+- [Senior developer on Upwork](https://www.upwork.com/freelancers/~01407d753989a0e8d3)
+- [Anthem Infotech on GitHub](https://github.com/Anthem-InfoTech-Pvt-Ltd)
+
 ## Optional
 - [Sitemap](https://antheminfotech.com/sitemap.xml)

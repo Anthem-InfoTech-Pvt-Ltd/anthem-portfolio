@@ -2,11 +2,31 @@
 // Empty strings are treated as "not set": the UI hides the link instead of
 // rendering a broken one.
 export const siteConfig = {
-  // Hemant's Upwork profile URL, e.g. https://www.upwork.com/freelancers/~xxxxxxxx
-  upworkUrl: "",
+  // Hemant's Upwork profile (the stats in the badge row come from this profile)
+  upworkUrl: "https://www.upwork.com/freelancers/hemantg",
+  upworkAgencyUrl: "https://www.upwork.com/agencies/antheminfotech/",
+  githubOrgUrl: "https://github.com/Anthem-InfoTech-Pvt-Ltd",
   // Booking page / scheduling widget URL, e.g. a Calendly or Cal.com link
   bookingUrl: "",
 };
+
+export const teamProfiles = [
+  {
+    label: "Anthem Infotech agency",
+    upwork: "https://www.upwork.com/agencies/antheminfotech/",
+    github: "https://github.com/Anthem-InfoTech-Pvt-Ltd",
+  },
+  {
+    label: "Hemant, Top Rated Plus",
+    upwork: "https://www.upwork.com/freelancers/hemantg",
+    github: "https://github.com/anthemi",
+  },
+  {
+    label: "Senior developer",
+    upwork: "https://www.upwork.com/freelancers/~01407d753989a0e8d3",
+    github: "https://github.com/diljeetrana",
+  },
+];
 
 export const upworkStats = [
   { value: "Top Rated Plus", label: "Upwork status" },
