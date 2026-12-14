@@ -93,9 +93,10 @@ export default function NavigationProgress() {
         return;
       }
 
+      const resolvedHref = typeof anchor.href === "string" ? anchor.href : rawHref;
       let targetUrl;
       try {
-        targetUrl = new URL(anchor.href, window.location.href);
+        targetUrl = new URL(resolvedHref, window.location.href);
       } catch {
         return;
       }

@@ -87,6 +87,7 @@
 .wc-stage {
   position: relative;
   width: 100%;
+  contain: layout style paint;
 }
 
 /* A soft light that follows the pointer across the stage */
@@ -108,26 +109,13 @@
   overflow: visible;
 }
 
-.wc-float {
-  animation: wc-float var(--fd, 7s) ease-in-out var(--fdl, 0s) infinite alternate;
-}
-
-@keyframes wc-float {
-  from {
-    transform: translate(-2px, -3px);
-  }
-  to {
-    transform: translate(2px, 3px);
-  }
-}
-
 .wc-word {
   cursor: pointer;
   font-weight: 700;
   transform-box: fill-box;
   transform-origin: center;
-  animation: wc-in 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--i, 0) * 14ms + 150ms) backwards;
-  transition: opacity 0.3s, fill 0.3s, transform 0.3s, filter 0.3s;
+  animation: wc-in 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--i, 0) * 12ms + 80ms) backwards;
+  transition: opacity 0.22s ease, fill 0.22s ease, transform 0.22s ease;
 }
 
 @keyframes wc-in {
@@ -195,7 +183,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .wc-float,
   .wc-word {
     animation: none;
   }

@@ -8,6 +8,12 @@ import { getProjects } from "../../services/projectsservices";
 import Loader from "../Loader/Loader";
 import "./WordCloud.css";
 
+const CACHE_MS = 5 * 60 * 1000;
+let projectsCache = null;
+let cacheTime = 0;
+
+const isCacheFresh = () => projectsCache !== null && Date.now() - cacheTime < CACHE_MS;
+
 const normaliseKey = (text) => text.toLowerCase().replace(/[^a-z0-9]/g, "");
 
 const slugFor = (text) =>
@@ -17,6 +23,15 @@ const slugFor = (text) =>
     .replace(/[\/\s_]+/g, "-")
     .replace(/-+/g, "-")
     .replace(/^-|-$/g, "");
+
+// Deterministic PRNG so the layout stays stable across resizes and re-renders.
+const createSeededRandom = (seed = 0x13579bdf) => {
+  let state = seed >>> 0;
+  return () => {
+    state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
+    return state / 4294967296;
+  };
+};
 
 // Merges spelling variants ("Next Js", "Next.js", "Next js") and counts the projects using each technology.
 const buildWords = (projects) => {
@@ -54,63 +69,92 @@ const buildWords = (projects) => {
   });
 };
 
+// Returns only primitive values so effect dependencies never trigger an infinite re-layout loop.
 const layoutSettings = (width) => {
-  if (width < 520) return { height: 560, fonts: [13, 32], limit: 60 };
-  if (width < 900) return { height: 540, fonts: [14, 44], limit: 100 };
-  return { height: Math.min(640, Math.round(width * 0.5)), fonts: [15, 58], limit: 150 };
+  if (width < 520) return { height: 560, minFont: 13, maxFont: 32, limit: 60 };
+  if (width < 900) return { height: 540, minFont: 14, maxFont: 44, limit: 100 };
+  return { height: Math.min(640, Math.round(width * 0.5)), minFont: 15, maxFont: 58, limit: 150 };
 };
 
 const WordCloud = ({ classOption = "" }) => {
   const router = useRouter();
   const stageRef = useRef(null);
-  const [token, setToken] = useState(null);
-  const [projects, setProjects] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const pointerRafRef = useRef(0);
+  const latestPointerRef = useRef({ x: 0, y: 0 });
+  const [projects, setProjects] = useState(() => (isCacheFresh() ? projectsCache : []));
+  const [loading, setLoading] = useState(() => !isCacheFresh());
   const [width, setWidth] = useState(0);
   const [placed, setPlaced] = useState([]);
   const [activeKey, setActiveKey] = useState(null);
   const [query, setQuery] = useState("");
 
   useEffect(() => {
-    const fetchToken = async () => {
-      try {
-        const data = await getToken();
-        if (data?.token) setToken(data.token);
-      } catch (err) {
-        console.error("Token fetch error:", err);
-      }
-    };
-    fetchToken();
-  }, []);
+    if (isCacheFresh()) {
+      setProjects(projectsCache);
+      setLoading(false);
+      return undefined;
+    }
 
-  useEffect(() => {
-    if (!token) return;
-    const fetchProjects = async () => {
+    let cancelled = false;
+
+    const loadProjects = async () => {
       try {
-        const data = await getProjects(token);
-        setProjects(Array.isArray(data) ? data : []);
+        if (!localStorage.getItem("token")) {
+          await getToken();
+        }
+        const data = await getProjects();
+        const rawList = Array.isArray(data) ? data : data?.data || data?.projects || [];
+        const published = rawList.filter(
+          (project) =>
+            project.isPublished === undefined ||
+            project.isPublished === true ||
+            project.isPublished === 1
+        );
+
+        if (published.length > 0) {
+          projectsCache = published;
+          cacheTime = Date.now();
+        }
+        if (!cancelled) setProjects(published);
       } catch (err) {
-        console.error("Project fetch error:", err);
+        console.error("Technologies load error:", err);
+        if (!cancelled) setProjects([]);
       } finally {
-        setLoading(false);
+        if (!cancelled) setLoading(false);
       }
     };
-    fetchProjects();
-  }, [token]);
+
+    loadProjects();
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const words = useMemo(() => buildWords(projects), [projects]);
 
   useEffect(() => {
     const stage = stageRef.current;
     if (!stage) return undefined;
+
     const observer = new ResizeObserver(([entry]) => {
-      setWidth(Math.round(entry.contentRect.width));
+      const nextWidth = Math.round(entry.contentRect.width);
+      if (nextWidth > 0) {
+        setWidth((prev) => (prev === nextWidth ? prev : nextWidth));
+      }
     });
+
     observer.observe(stage);
     return () => observer.disconnect();
   }, [loading, words.length]);
 
-  const { height, fonts, limit } = layoutSettings(width);
+  useEffect(() => {
+    return () => {
+      if (pointerRafRef.current) cancelAnimationFrame(pointerRafRef.current);
+    };
+  }, []);
+
+  const { height, minFont, maxFont, limit } = layoutSettings(width);
 
   useEffect(() => {
     if (!width || words.length === 0) return undefined;
@@ -125,34 +169,45 @@ const WordCloud = ({ classOption = "" }) => {
 
     const sizeFor = (count) => {
       const ratio = maxCount === minCount ? 0 : (count - minCount) / (maxCount - minCount);
-      return fonts[0] + (fonts[1] - fonts[0]) * Math.sqrt(ratio);
+      return minFont + (maxFont - minFont) * Math.sqrt(ratio);
     };
 
-    cloud()
+    const layout = cloud()
       .size([width, height])
       .words(visible.map((word) => ({ ...word, size: sizeFor(word.count) })))
       .padding(width < 520 ? 5 : 8)
       .rotate(0)
       .spiral("rectangular")
+      .random(createSeededRandom())
+      .timeInterval(25)
       .font(fontFamily)
       .fontWeight(700)
       .fontSize((word) => word.size)
       .on("end", (result) => {
         if (!cancelled) setPlaced(result);
-      })
-      .start();
+      });
+
+    layout.start();
 
     return () => {
       cancelled = true;
+      layout.stop();
     };
-  }, [words, width, height, fonts, limit]);
+  }, [words, width, height, minFont, maxFont, limit]);
 
   const handlePointerMove = (event) => {
-    const stage = stageRef.current;
-    if (!stage) return;
-    const bounds = stage.getBoundingClientRect();
-    stage.style.setProperty("--mx", `${event.clientX - bounds.left}px`);
-    stage.style.setProperty("--my", `${event.clientY - bounds.top}px`);
+    latestPointerRef.current = { x: event.clientX, y: event.clientY };
+    if (pointerRafRef.current) return;
+
+    pointerRafRef.current = requestAnimationFrame(() => {
+      pointerRafRef.current = 0;
+      const stage = stageRef.current;
+      if (!stage) return;
+      const bounds = stage.getBoundingClientRect();
+      const { x, y } = latestPointerRef.current;
+      stage.style.setProperty("--mx", `${Math.round(x - bounds.left)}px`);
+      stage.style.setProperty("--my", `${Math.round(y - bounds.top)}px`);
+    });
   };
 
   const openWord = (event, word) => {
@@ -238,36 +293,28 @@ const WordCloud = ({ classOption = "" }) => {
                     key={word.key}
                     transform={`translate(${width / 2 + word.x},${height / 2 + word.y})`}
                   >
-                    <g
-                      className="wc-float"
-                      style={{
-                        "--fd": `${5 + (index % 7)}s`,
-                        "--fdl": `${-(index % 9) * 0.7}s`,
-                      }}
+                    <a
+                      href={`/OurWork/${slugFor(word.text)}`}
+                      onClick={(event) => openWord(event, word)}
+                      onMouseEnter={() => setActiveKey(word.key)}
+                      onMouseLeave={() => setActiveKey(null)}
+                      onFocus={() => setActiveKey(word.key)}
+                      onBlur={() => setActiveKey(null)}
+                      aria-label={`${word.text}, ${word.count} ${
+                        word.count === 1 ? "project" : "projects"
+                      }`}
                     >
-                      <a
-                        href={`/OurWork/${slugFor(word.text)}`}
-                        onClick={(event) => openWord(event, word)}
-                        onMouseEnter={() => setActiveKey(word.key)}
-                        onMouseLeave={() => setActiveKey(null)}
-                        onFocus={() => setActiveKey(word.key)}
-                        onBlur={() => setActiveKey(null)}
-                        aria-label={`${word.text}, ${word.count} ${
-                          word.count === 1 ? "project" : "projects"
-                        }`}
+                      <text
+                        className={`wc-word${isHit(word) ? " is-hit" : ""}`}
+                        data-tier={word.tier}
+                        style={{ "--i": Math.min(index, 40) }}
+                        textAnchor="middle"
+                        dominantBaseline="central"
+                        fontSize={word.size}
                       >
-                        <text
-                          className={`wc-word${isHit(word) ? " is-hit" : ""}`}
-                          data-tier={word.tier}
-                          style={{ "--i": index }}
-                          textAnchor="middle"
-                          dominantBaseline="central"
-                          fontSize={word.size}
-                        >
-                          {word.text}
-                        </text>
-                      </a>
-                    </g>
+                        {word.text}
+                      </text>
+                    </a>
                   </g>
                 ))}
               </svg>
