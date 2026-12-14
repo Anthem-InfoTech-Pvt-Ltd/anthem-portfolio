@@ -32,8 +32,11 @@ const RequestQuote = () => {
     handleSubmit,
     reset,
     setValue,
+    watch,
     formState: { errors },
   } = useForm({ mode: "onBlur" });
+
+  const selectedBudget = watch("budget", "");
 
   const onSubmit = async (data) => {
     if (isSubmitting) return;
@@ -298,23 +301,44 @@ const RequestQuote = () => {
               )}
             </div>
 
-            <div className="col-md-6 col-12 mb-6">
+            <div className="col-md-3 col-12 mb-3">
               <label htmlFor="budget">
                 Budget <span>(Optional)</span>
               </label>
-              <select
-                id="budget"
-                className="textbox-border"
-                defaultValue=""
-                {...register("budget")}
-              >
-                <option value="">Select a range</option>
-                <option value="Under $5,000">Under $5,000</option>
-                <option value="$5,000 - $15,000">$5,000 - $15,000</option>
-                <option value="$15,000 - $50,000">$15,000 - $50,000</option>
-                <option value="$50,000+">$50,000+</option>
-                <option value="Not sure yet">Not sure yet</option>
-              </select>
+              <div className="budget-select-wrap">
+                <select
+                  id="budget"
+                  className={`textbox-border budget-select${
+                    !selectedBudget ? " is-placeholder" : ""
+                  }`}
+                  defaultValue=""
+                  {...register("budget")}
+                >
+                  <option value="">Select a range</option>
+                  <option value="Under $5,000">Under $5,000</option>
+                  <option value="$5,000 - $15,000">$5,000 - $15,000</option>
+                  <option value="$15,000 - $50,000">$15,000 - $50,000</option>
+                  <option value="$50,000+">$50,000+</option>
+                  <option value="Not sure yet">Not sure yet</option>
+                </select>
+                {/* <span className="budget-select-chevron" aria-hidden="true">
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 16 16"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      d="M4 6L8 10L12 6"
+                      stroke="currentColor"
+                      strokeWidth="1.8"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </span> */}
+              </div>
             </div>
 
             {/* Checkbox Section for Goals */}
@@ -350,6 +374,52 @@ const RequestQuote = () => {
                 <p className="text-danger mt-2">{errors.goal.message}</p>
               )}
               <style jsx>{`
+                .budget-select-wrap {
+                  position: relative;
+                  width: 100%;
+                }
+                select.budget-select {
+                  width: 100%;
+                  min-height: 56px;
+                  padding: 12px 46px 12px 20px;
+                  border-radius: 5px;
+                  font-size: 15px;
+                  line-height: 1.4;
+                  cursor: pointer;
+                  color-scheme: light;
+                  color: #333 !important;
+                  appearance: none;
+                  -webkit-appearance: none;
+                  -moz-appearance: none;
+                  transition: box-shadow 0.2s ease, color 0.2s ease;
+                }
+                select.budget-select.is-placeholder {
+                  color: #9f9f9f !important;
+                }
+                select.budget-select:focus,
+                select.budget-select:focus-visible {
+                  box-shadow: 0 0 0 2px rgba(14, 100, 151, 0.28),
+                    0 0 2px 0 rgb(169, 169, 169) !important;
+                }
+                select.budget-select option {
+                  background-color: #ffffff;
+                  color: #14293a;
+                }
+                .budget-select-chevron {
+                  position: absolute;
+                  right: 16px;
+                  top: 50%;
+                  transform: translateY(-50%);
+                  display: inline-flex;
+                  align-items: center;
+                  justify-content: center;
+                  color: #0e6497;
+                  pointer-events: none;
+                  transition: transform 0.2s ease;
+                }
+                .budget-select-wrap:focus-within .budget-select-chevron {
+                  transform: translateY(-50%) rotate(180deg);
+                }
                 .goal-checkbox-grid {
                   display: grid;
                   grid-template-columns: repeat(4, 1fr);
