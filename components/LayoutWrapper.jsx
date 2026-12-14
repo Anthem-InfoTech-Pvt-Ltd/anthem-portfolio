@@ -22,7 +22,7 @@ export default function LayoutWrapper({ children }) {
       </main>
 
       {!isAdmin && <ScrollToTop />}
-      {!isAdmin && <Chatbot />}
+      {/* {!isAdmin && <Chatbot />} */}
       {!isAdmin && <Footer />}
     </>
   );
