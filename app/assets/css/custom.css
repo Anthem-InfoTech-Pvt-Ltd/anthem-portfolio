@@ -345,8 +345,8 @@ span.ruby-dropdown-toggle:after {
     > ul.ruby-menu-mega-blog-nav
     > li
     > div {
-    transform: translateY(-50px);
-    transition: all 0.5s ease;
+    transform: none;
+    transition: opacity 0.2s ease, visibility 0s linear 0.2s;
   }
   ul.ruby-menu
     > li.ruby-menu-mega-blog:hover
@@ -360,7 +360,8 @@ span.ruby-dropdown-toggle:after {
     > ul.ruby-menu-mega-blog-nav
     > li:hover
     > div {
-    transform: translateY(0);
+    transform: none;
+    transition-delay: 0s;
   }
 }
 div.ruby-wrapper {
@@ -468,7 +469,8 @@ ul.ruby-menu > li.ruby-menu-mega > div {
 ul.ruby-menu > li.ruby-menu-mega-blog > div > ul.ruby-menu-mega-blog-nav {
   position: relative;
   width: 280px;
-  height: 450px;
+  height: auto;
+  min-height: 450px;
   left: 0;
   top: 0;
   background: #ffffff;
@@ -487,9 +489,10 @@ ul.ruby-menu
   > ul.ruby-menu-mega-blog-nav
   > li
   > a {
+  position: relative;
   display: block;
-  line-height: 40px;
-  padding: 0 15px;
+  line-height: 1.35;
+  padding: 10px 15px;
   background: #ffffff;
   color: #666;
   text-decoration: none;
@@ -503,7 +506,7 @@ ul.ruby-menu
   > div {
   position: absolute;
 
-  width: 700px;
+  width: 620px;
   height: auto;
   min-height: 100%;
   left: 280px;
@@ -528,7 +531,7 @@ div.ruby-grid-lined {
 }
 div.ruby-grid > div.ruby-row {
   position: relative;
-  width: 90%;
+  width: 100%;
   height: auto;
 }
 div.ruby-grid > div.ruby-row div.ruby-row [class^="ruby-col"] {
@@ -764,7 +767,7 @@ span.ruby-c-content {
     > div {
     visibility: hidden;
     opacity: 0;
-     pointer-events: none;
+    pointer-events: none;
   }
   ul.ruby-menu
     > li.ruby-menu-mega-blog:hover
@@ -774,6 +777,7 @@ span.ruby-c-content {
     > div {
     visibility: visible;
     opacity: 1;
+    pointer-events: auto;
   }
   ul.ruby-menu
     > li.ruby-menu-mega-blog
@@ -783,6 +787,7 @@ span.ruby-c-content {
     > div {
     visibility: visible;
     opacity: 1;
+    pointer-events: auto;
     z-index: 101;
   }
   ul.ruby-menu > li > a:after {
@@ -836,7 +841,8 @@ span.ruby-c-content {
     content: "";
     position: absolute;
     right: 0;
-    margin-top: 13px;
+    top: 50%;
+    transform: translateY(-50%);
     width: 0;
     height: 0;
     border-style: solid;

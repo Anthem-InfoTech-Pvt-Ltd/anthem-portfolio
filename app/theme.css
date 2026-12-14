@@ -136,6 +136,13 @@
     transform: none;
     transition-delay: 0s;
   }
+  ul.ruby-menu > li.mega-dismissed > div,
+  ul.ruby-menu > li.mega-dismissed > ul {
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+    transition-delay: 0s !important;
+  }
 
   ul.ruby-menu > li.ruby-menu-mega-blog > div,
   ul.ruby-menu > li.ruby-menu-mega > div,
@@ -149,6 +156,32 @@
     box-shadow: none;
   }
 
+  /* Second-level mega panels: ensure only the active/focused category panel is visible and interactive */
+  ul.ruby-menu > li.ruby-menu-mega-blog > div > ul.ruby-menu-mega-blog-nav > li > div {
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+    transform: none;
+    z-index: 1;
+    transition: opacity 0.16s ease, visibility 0s linear 0.16s;
+  }
+  ul.ruby-menu > li.ruby-menu-mega-blog:hover > div > ul.ruby-menu-mega-blog-nav[data-mega-js="true"] > li.mega-cat-active > div,
+  ul.ruby-menu > li.ruby-menu-mega-blog:focus-within > div > ul.ruby-menu-mega-blog-nav[data-mega-js="true"] > li.mega-cat-active > div,
+  ul.ruby-menu > li.ruby-menu-mega-blog:hover > div > ul.ruby-menu-mega-blog-nav:not([data-mega-js="true"]):not(:has(> li:hover)) > li.ruby-active-menu-item > div,
+  ul.ruby-menu > li.ruby-menu-mega-blog:hover > div > ul.ruby-menu-mega-blog-nav:not([data-mega-js="true"]) > li:hover > div,
+  ul.ruby-menu > li.ruby-menu-mega-blog:focus-within > div > ul.ruby-menu-mega-blog-nav > li:focus-within > div {
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+    z-index: 101;
+    transition: opacity 0.16s ease, visibility 0s;
+  }
+  ul.ruby-menu > li.ruby-menu-mega-blog.mega-dismissed > div > ul.ruby-menu-mega-blog-nav > li > div {
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+
   /* Left rail links */
   ul.ruby-menu > li.ruby-menu-mega-blog > div > ul.ruby-menu-mega-blog-nav > li > a,
   ul.ruby-menu > li > ul > li > a {
@@ -156,13 +189,35 @@
     background: transparent;
     transition: background-color 0.25s ease, color 0.25s ease, padding-left 0.3s var(--ease-out);
   }
-  ul.ruby-menu > li.ruby-menu-mega-blog > div > ul.ruby-menu-mega-blog-nav > li:hover > a,
+  ul.ruby-menu > li.ruby-menu-mega-blog > div > ul.ruby-menu-mega-blog-nav[data-mega-js="true"] > li:hover > a {
+    background: transparent;
+    color: var(--brand-slate);
+    padding-left: 15px;
+  }
+  ul.ruby-menu > li.ruby-menu-mega-blog > div > ul.ruby-menu-mega-blog-nav[data-mega-js="true"] > li.ruby-active-menu-item:not(.mega-cat-active) > a:after,
+  ul.ruby-menu > li.ruby-menu-mega-blog > div > ul.ruby-menu-mega-blog-nav[data-mega-js="true"] > li:hover:not(.mega-cat-active) > a:after {
+    border-color: transparent;
+  }
+  ul.ruby-menu > li.ruby-menu-mega-blog > div > ul.ruby-menu-mega-blog-nav[data-mega-js="true"] > li.mega-cat-active > a,
+  ul.ruby-menu > li.ruby-menu-mega-blog > div > ul.ruby-menu-mega-blog-nav:not([data-mega-js="true"]) > li:hover > a,
   ul.ruby-menu > li.ruby-menu-mega-blog > div > ul.ruby-menu-mega-blog-nav > li > a:focus-visible,
   ul.ruby-menu > li > ul > li:hover > a,
   ul.ruby-menu > li > ul > li > a:focus-visible {
     background: linear-gradient(90deg, rgba(14, 100, 151, 0.12), rgba(52, 204, 207, 0.05));
     color: var(--brand-blue);
     padding-left: 24px;
+  }
+  ul.ruby-menu > li.ruby-menu-mega-blog > div > ul.ruby-menu-mega-blog-nav[data-mega-js="true"] > li.mega-cat-active > a:after {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 0;
+    height: 0;
+    border-style: solid;
+    border-width: 6px 8px 6px 0;
+    border-color: transparent #fff transparent transparent;
   }
 
   /* Service tiles inside the mega panel: staggered reveal + lift */
@@ -186,13 +241,54 @@
   ul.ruby-menu .ruby-col-3:nth-child(7) { transition-delay: 0.3s; }
   ul.ruby-menu .ruby-col-3:nth-child(n + 8) { transition-delay: 0.34s; }
 
+  ul.ruby-menu div.ruby-grid > div.ruby-row {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  ul.ruby-menu div.ruby-grid > div.ruby-row::after {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: block;
+    height: 1px;
+    pointer-events: none;
+  }
+  ul.ruby-menu div.ruby-grid > div.ruby-row > div.ruby-col-3 {
+    float: none;
+    width: 100%;
+  }
+
+  ul.ruby-menu .ruby-col-3 a.mega-tile-link,
   ul.ruby-menu .ruby-col-3 .menu-text a {
     color: var(--brand-slate);
+    text-decoration: none;
     transition: color 0.25s ease;
   }
+  ul.ruby-menu .ruby-col-3 a.mega-tile-link {
+    display: block;
+    width: 100%;
+    padding: 6px 4px;
+    text-align: center;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  ul.ruby-menu .ruby-col-3 a.mega-tile-link .menu-text {
+    display: block;
+    line-height: 1.35;
+    font-size: 13.5px;
+    margin-top: 4px;
+  }
+  ul.ruby-menu .ruby-col-3:hover a.mega-tile-link,
+  ul.ruby-menu .ruby-col-3 a.mega-tile-link:hover,
+  ul.ruby-menu .ruby-col-3 a.mega-tile-link:focus-visible,
   ul.ruby-menu .ruby-col-3:hover .menu-text a,
   ul.ruby-menu .ruby-col-3 .menu-text a:focus-visible {
     color: var(--brand-blue);
+  }
+  ul.ruby-menu .ruby-col-3 a.mega-tile-link:focus-visible {
+    outline: 2px solid var(--brand-teal);
+    outline-offset: 2px;
   }
   ul.ruby-menu .ruby-col-3 .custom-svg {
     transition: transform 0.4s var(--ease-spring);
@@ -320,14 +416,60 @@
 .site-main-mobile-menu.active .site-mobile-menu > ul > li:nth-child(7) { transition-delay: 0.32s; }
 .site-main-mobile-menu.active .site-mobile-menu > ul > li:nth-child(8) { transition-delay: 0.36s; }
 
+/* ---------- Route navigation top progress line & smooth page entrance ---------- */
+.nav-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3.5px;
+  z-index: 100010;
+  pointer-events: none;
+  background: var(--brand-gradient);
+  box-shadow: 0 0 12px rgba(52, 204, 207, 0.75);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  opacity: 0;
+}
+.nav-progress-bar.is-loading {
+  opacity: 1;
+  transform: scaleX(0.85);
+  transition: transform 1.8s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.15s ease;
+}
+.nav-progress-bar.is-finishing {
+  opacity: 0;
+  transform: scaleX(1);
+  transition: transform 0.22s ease-out, opacity 0.25s ease 0.06s;
+}
+
+#main-content[data-nav-state="entering"] {
+  animation: page-smooth-enter 0.38s var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1)) both;
+}
+@keyframes page-smooth-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .nav-indicator,
   ul.ruby-menu > li > div,
   ul.ruby-menu > li > ul,
   ul.ruby-menu .ruby-col-3,
   .site-main-mobile-menu-inner,
-  .site-main-mobile-menu .site-mobile-menu > ul > li {
+  .site-main-mobile-menu .site-mobile-menu > ul > li,
+  .nav-progress-bar,
+  #main-content {
     transition-duration: 0.01ms !important;
     transition-delay: 0s !important;
+    animation-duration: 0.01ms !important;
+  }
+  #main-content[data-nav-state="entering"] {
+    animation: none;
   }
 }
