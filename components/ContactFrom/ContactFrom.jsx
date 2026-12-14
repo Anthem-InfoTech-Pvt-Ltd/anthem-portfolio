@@ -9,6 +9,9 @@ import Swal from 'sweetalert2';
 // Letters, numbers and . _ % + - before @, valid domain, TLD of 2-10 letters, no consecutive dots
 const EMAIL_REGEX = /^(?!.*\.\.)[A-Za-z0-9][A-Za-z0-9._%+-]*@[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?)*\.[A-Za-z]{2,10}$/;
 
+// ✅ Default country code (India). Backend ko "91XXXXXXXXXX" format me jayega
+const COUNTRY_CODE = "91";
+
 const ContactForm = () => {
     const [token, setToken] = useState(null);
 
@@ -36,7 +39,7 @@ const ContactForm = () => {
         };
     }, []);
 
-    const { register, handleSubmit, reset, formState: { errors } } = useForm({
+    const { register, handleSubmit, reset, setValue, formState: { errors } } = useForm({
         mode: "onBlur"
     });
 
@@ -58,7 +61,8 @@ const ContactForm = () => {
             const formData = new FormData();
             formData.append("Name", data.name.trim());
             formData.append("Email", data.email.trim());
-            formData.append("Number", data.contactnumber);
+            // ✅ 91 + 10 digit number (agar backend ko sirf 10 digits chahiye to data.contactnumber bhejo)
+            formData.append("Number", `${COUNTRY_CODE}${data.contactnumber}`);
             formData.append("Message", data.message.trim());
 
             if (token && recaptchaToken) {
@@ -174,29 +178,72 @@ const ContactForm = () => {
   {errors?.email && <p className="text-danger">{errors.email.message}</p>}
 </div>
 
+                   {/* ✅ Contact Number: fixed +91 prefix + sirf 10 digits */}
                    <div className="col-md-12 col-12 mb-6">
-  <label className="form-label">
+  <label className="form-label" htmlFor="contactnumber">
     Contact Number <span className="text-danger">*</span>
   </label>
-  <input
-    type="tel"
-    inputMode="numeric"
-    className="textbox-border"
-    placeholder="Enter contact number"
-    maxLength={13}
-    {...register("contactnumber", {
-      required: "Contact number is required.",
-      pattern: {
-        value: /^[0-9]{10,13}$/,
-        message: "Contact number must contain 10 to 13 digits.",
-      },
-      validate: (value) =>
-        !/^(\d)\1+$/.test(value) || "Please enter a valid contact number.",
-    })}
-    onInput={(e) => {
-      e.target.value = e.target.value.replace(/[^0-9]/g, "");
-    }}
-  />
+  <div style={{ display: "flex", alignItems: "stretch",gap:"2px" }}>
+    {/* +91 box: same textbox-border class, isliye number field jaisa hi color aur radius */}
+    <span
+      aria-hidden="true"
+      className="textbox-border"
+      style={{
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        width: "auto",
+        flex: "0 0 auto",
+        padding: "0 16px",
+        whiteSpace: "nowrap",
+        cursor: "default",
+        userSelect: "none",
+        borderRadius: 4,
+      
+        borderRight: "1px solid #e3e3e3",
+      }}
+    >
+      +{COUNTRY_CODE}
+    </span>
+    <input
+      id="contactnumber"
+      type="tel"
+      inputMode="numeric"
+      className="textbox-border"
+      placeholder="Enter 10 digit number"
+      maxLength={10}
+      style={{
+        flex: 1,
+        minWidth: 0,
+        borderTopLeftRadius: 0,
+        borderBottomLeftRadius: 0,
+      }}
+      onInput={(e) => {
+        e.target.value = e.target.value.replace(/[^0-9]/g, "").slice(0, 10);
+      }}
+      onPaste={(e) => {
+        // +91 / 91 ke saath paste kiya number bhi sahi chale
+        e.preventDefault();
+        let digits = e.clipboardData.getData("text").replace(/\D/g, "");
+        if (digits.length > 10 && digits.startsWith(COUNTRY_CODE)) {
+          digits = digits.slice(COUNTRY_CODE.length);
+        }
+        setValue("contactnumber", digits.slice(0, 10), {
+          shouldValidate: true,
+          shouldDirty: true,
+        });
+      }}
+      {...register("contactnumber", {
+        required: "Contact number is required.",
+        pattern: {
+          value: /^[0-9]{10}$/,
+          message: "Contact number must be exactly 10 digits.",
+        },
+        validate: (value) =>
+          !/^(\d)\1+$/.test(value) || "Please enter a valid contact number.",
+      })}
+    />
+  </div>
   {errors?.contactnumber && (
     <p className="text-danger">{errors.contactnumber.message}</p>
   )}

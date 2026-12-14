@@ -17,6 +17,9 @@ const ALLOWED_TYPES = [
 
 const MAX_FILE_MB = 5; // change if your backend allows a different size
 
+// ✅ Default country code (India). Backend ko "91XXXXXXXXXX" format me jayega
+const COUNTRY_CODE = "91";
+
 const CareerForm = () => {
   const [token, setToken] = useState(null);
   const [fileName, setFileName] = useState("");
@@ -66,7 +69,14 @@ const CareerForm = () => {
   // ✅ recaptchaToken state, recaptchaRef, onRecaptchaChange — sab hata diye
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const { register, handleSubmit, reset, formState: { errors } } = useForm({ mode: "onBlur" });
+  const {
+    register,
+    handleSubmit,
+    reset,
+    setValue,
+    getValues,
+    formState: { errors },
+  } = useForm({ mode: "onBlur" });
 
   const onSubmit = async (data) => {
     if (isSubmitting) return;
@@ -80,24 +90,11 @@ const CareerForm = () => {
       }
       const recaptchaToken = await executeRecaptcha("career_form"); // ✅
 
-      const expText = data.experienceyear || "";
+      // ✅ Experience ab 2 alag boxes se aata hai (years aur months)
+      let experienceYear = Number(data.experienceyears) || 0;
+      let experienceMonth = Number(data.experiencemonths) || 0;
 
-      const yearMatch = expText.match(/(\d+(\.\d+)?)\s*(year|years|yr|yrs)/i);
-      const monthMatch = expText.match(/(\d{1,2})\s*(month|months|mo|mos)/i);
-
-      let experienceYear = 0;
-      let experienceMonth = 0;
-
-      if (yearMatch) {
-        const yearValue = parseFloat(yearMatch[1]);
-        experienceYear = Math.floor(yearValue);
-        experienceMonth += Math.round((yearValue - experienceYear) * 12);
-      }
-
-      if (monthMatch) {
-        experienceMonth += Number(monthMatch[1]);
-      }
-
+      // 12 months = 1 year
       experienceYear += Math.floor(experienceMonth / 12);
       experienceMonth = experienceMonth % 12;
 
@@ -109,7 +106,8 @@ const CareerForm = () => {
       formData.append("file", fileInputRef.current?.files[0]);
       formData.append("Name", data.name.trim());
       formData.append("Email", data.email.trim());
-      formData.append("Number", data.contactnumber);
+      // ✅ 91 + 10 digit number (agar backend ko sirf 10 digits chahiye to data.contactnumber bhejo)
+      formData.append("Number", `${COUNTRY_CODE}${data.contactnumber}`);
       formData.append("ExpYears", experienceYear);
       formData.append("ExpMonth", experienceMonth);
       formData.append("TextArea", data.message.trim());
@@ -217,28 +215,64 @@ const CareerForm = () => {
             {errors?.email && <p className="text-danger">{errors.email.message}</p>}
           </div>
 
+          {/* ✅ Contact Number: fixed +91 prefix + sirf 10 digits */}
           <div className="col-md-6 col-12 mb-6">
             <label htmlFor="contactnumber">Contact Number *</label>
-            <input
-              id="contactnumber"
-              type="text"
-              inputMode="numeric"
-              placeholder="Enter Contact Number"
-              className="textbox-border"
-              maxLength={13}
-              onInput={(e) => {
-                e.target.value = e.target.value.replace(/[^0-9]/g, "");
-              }}
-              {...register("contactnumber", {
-                required: "Contact Number is required.",
-                pattern: {
-                  value: /^[0-9]{10,13}$/,
-                  message: "Contact Number must be between 10 to 13 digits.",
-                },
-                validate: (value) =>
-                  !/^(\d)\1+$/.test(value) || "Please enter a valid contact number.",
-              })}
-            />
+            <div style={{ display: "flex", alignItems: "stretch", gap: "2px" }}>
+              <span
+      aria-hidden="true"
+      className="textbox-border"
+      style={{
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        width: "auto",
+        flex: "0 0 auto",
+        padding: "0 16px",
+        whiteSpace: "nowrap",
+        cursor: "default",
+        userSelect: "none",
+        borderRadius: 4,
+      
+        borderRight: "1px solid #e3e3e3",
+      }}
+    >
+      +{COUNTRY_CODE}
+    </span>
+              <input
+                id="contactnumber"
+                type="text"
+                inputMode="numeric"
+                placeholder="Enter 10 digit number"
+                className="textbox-border"
+                maxLength={10}
+                style={{ flex: 1, minWidth: 0 }}
+                onInput={(e) => {
+                  e.target.value = e.target.value.replace(/[^0-9]/g, "").slice(0, 10);
+                }}
+                onPaste={(e) => {
+                  // +91 / 91 ke saath paste kiya number bhi sahi chale
+                  e.preventDefault();
+                  let digits = e.clipboardData.getData("text").replace(/\D/g, "");
+                  if (digits.length > 10 && digits.startsWith(COUNTRY_CODE)) {
+                    digits = digits.slice(COUNTRY_CODE.length);
+                  }
+                  setValue("contactnumber", digits.slice(0, 10), {
+                    shouldValidate: true,
+                    shouldDirty: true,
+                  });
+                }}
+                {...register("contactnumber", {
+                  required: "Contact Number is required.",
+                  pattern: {
+                    value: /^[0-9]{10}$/,
+                    message: "Contact Number must be exactly 10 digits.",
+                  },
+                  validate: (value) =>
+                    !/^(\d)\1+$/.test(value) || "Please enter a valid contact number.",
+                })}
+              />
+            </div>
             {errors?.contactnumber && (
               <p className="text-danger">{errors.contactnumber.message}</p>
             )}
@@ -269,55 +303,73 @@ const CareerForm = () => {
             )}
           </div>
 
+          {/* ✅ Total Experience: chhote boxes, text box ke bahar: [box] years [box] months */}
           <div className="col-md-6 col-12 mb-6">
-            <label htmlFor="experienceyear">Total Experience *</label>
-            <input
-              id="experienceyear"
-              type="text"
-              placeholder="e.g., 1.5 years or 1y 6m"
-              className="textbox-border"
-              maxLength={14}
-              onInput={(e) => {
-                let value = e.target.value.toLowerCase();
-                value = value.replace(/[^0-9.a-z\s]/g, "");
-                value = value
-                  .replace(/\byrs?\b/g, " year")
-                  .replace(/\by\b/g, " year")
-                  .replace(/\bmos?\b/g, " month")
-                  .replace(/\bm\b/g, " month");
-                value = value.replace(/\s+/g, " ").trim();
-                e.target.value = value;
+            <label htmlFor="experienceyears">Total Experience *</label>
+            <div
+              style={{
+                display: "flex",
+                alignItems: "center",
+                flexWrap: "wrap",
+                gap: "10px",
               }}
-              {...register("experienceyear", {
-                required: "Total Experience is required.",
-                validate: (value) => {
-                  const yearMatch = value.match(/(\d+(\.\d+)?)\s*year/i);
-                  const monthMatch = value.match(/(\d{1,2})\s*month/i);
+            >
+              <input
+                id="experienceyears"
+                type="text"
+                inputMode="numeric"
+                placeholder="0"
+                aria-label="Experience in years"
+                className="textbox-border"
+                maxLength={2}
+                style={{ width: "80px", flex: "0 0 80px", textAlign: "center" }}
+                onInput={(e) => {
+                  e.target.value = e.target.value.replace(/\D/g, "").slice(0, 2);
+                }}
+                {...register("experienceyears", {
+                  required: "Years is required (enter 0 if none).",
+                  validate: (value) => {
+                    const num = Number(value);
+                    if (isNaN(num)) return "Please enter a number.";
+                    if (num < 0 || num > 99) return "Years must be between 0 and 99.";
+                    return true;
+                  },
+                })}
+              />
+              <span style={{ marginRight: "10px" }}>years</span>
 
-                  let years = 0;
-                  let months = 0;
-
-                  if (yearMatch) {
-                    const yearValue = parseFloat(yearMatch[1]);
-                    years = Math.floor(yearValue);
-                    months += Math.round((yearValue - years) * 12);
-                  }
-                  if (monthMatch) {
-                    months += Number(monthMatch[1]);
-                  }
-
-                  years += Math.floor(months / 12);
-                  months = months % 12;
-
-                  if (years === 0 && months === 0) return "Enter experience like 1.5 years or 1y 6m";
-                  if (years > 20) return "Years cannot exceed 20";
-                  if (months > 11) return "Months must be between 0–11";
-                  return true;
-                },
-              })}
-            />
-            {errors?.experienceyear && (
-              <span className="text-danger">{errors.experienceyear.message}</span>
+              <input
+                id="experiencemonths"
+                type="text"
+                inputMode="numeric"
+                placeholder="0"
+                aria-label="Experience in months"
+                className="textbox-border"
+                maxLength={2}
+                style={{ width: "80px", flex: "0 0 80px", textAlign: "center" }}
+                onInput={(e) => {
+                  e.target.value = e.target.value.replace(/\D/g, "").slice(0, 2);
+                }}
+                {...register("experiencemonths", {
+                  required: "Months is required (enter 0 if none).",
+                  validate: (value) => {
+                    const num = Number(value);
+                    if (isNaN(num)) return "Please enter a number.";
+                    if (num < 0 || num > 12) return "Months must be between 0 and 12.";
+                    if (Number(getValues("experienceyears")) >= 99 && num >= 12) {
+                      return "Maximum experience is 99 years 11 months.";
+                    }
+                    return true;
+                  },
+                })}
+              />
+              <span>months</span>
+            </div>
+            {errors?.experienceyears && (
+              <p className="text-danger">{errors.experienceyears.message}</p>
+            )}
+            {errors?.experiencemonths && (
+              <p className="text-danger">{errors.experiencemonths.message}</p>
             )}
           </div>
 
