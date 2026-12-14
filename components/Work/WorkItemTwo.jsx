@@ -152,7 +152,7 @@ const WorkItemTwo = ({ data }) => {
               style={{ textDecoration: "none" }}
             >
               <button className="text-primary btn-View-More">
-                View More<span className="pf-arrow" aria-hidden="true">&rarr;</span>
+                View More<span className="pf-arrow" aria-hidden="true"></span>
               </button>
             </Link>
           </div>
