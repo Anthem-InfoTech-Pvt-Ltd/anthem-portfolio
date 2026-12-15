@@ -16,4 +16,4 @@ export const getProjectByID = async (projectID) => {
   } catch (error) {
     throw new Error("Failed to fetch project");
   }
-};
+}; 
