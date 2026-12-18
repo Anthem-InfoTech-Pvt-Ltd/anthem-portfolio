@@ -1,0 +1,337 @@
+.section {
+  position: relative;
+  overflow: hidden;
+  padding: 80px 0;
+  background: #12152e;
+  color: #ffffff;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 640px);
+  gap: 48px;
+  align-items: center;
+}
+
+.eyebrow {
+  margin: 0 0 12px;
+  color: #34cccf;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.title {
+  margin: 0 0 16px;
+  color: #ffffff;
+  font-size: 40px;
+  line-height: 1.15;
+}
+
+.lede {
+  max-width: 480px;
+  margin: 0 0 26px;
+  color: #aab0d4;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 26px;
+}
+
+.filter {
+  padding: 8px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 999px;
+  background: transparent;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.filter:hover {
+  border-color: #34cccf;
+  transform: translateY(-2px);
+}
+
+.filter[aria-pressed="true"] {
+  border-color: #34cccf;
+  background: #34cccf;
+  color: #12152e;
+}
+
+.readout {
+  display: flex;
+  min-height: 112px;
+  align-items: center;
+  gap: 16px;
+  max-width: 480px;
+  padding: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.readoutIcon {
+  display: grid;
+  flex: none;
+  width: 52px;
+  height: 52px;
+  place-items: center;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #34cccf, #0e6497);
+  color: #ffffff;
+  font-size: 22px;
+}
+
+.readoutName {
+  margin: 0 0 4px;
+  color: #ffffff;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.readoutName span {
+  margin-left: 8px;
+  color: #34cccf;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.readoutText {
+  margin: 0;
+  color: #aab0d4;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+/* ---------- Orbit ---------- */
+.orbitWrap {
+  position: relative;
+  width: 100%;
+  max-width: 640px;
+  margin-inline: auto;
+}
+
+.stage {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 640px;
+  height: 640px;
+  margin-left: -320px;
+  transform-origin: top center;
+}
+
+.glow {
+  position: absolute;
+  inset: 90px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(14, 100, 151, 0.55), transparent 68%);
+}
+
+.ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: calc(var(--r) * 2);
+  height: calc(var(--r) * 2);
+  margin: calc(var(--r) * -1) 0 0 calc(var(--r) * -1);
+  border: 1px dashed rgba(255, 255, 255, 0.16);
+  border-radius: 50%;
+  animation: spin var(--dur) linear infinite;
+}
+
+.reverse,
+.reverse .upright {
+  animation-direction: reverse;
+}
+
+.stage[data-paused="true"] .ring,
+.stage[data-paused="true"] .upright {
+  animation-play-state: paused;
+}
+
+.node {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  transform: rotate(var(--a)) translateX(var(--r));
+}
+
+.upright {
+  position: absolute;
+  width: 0;
+  height: 0;
+  transform: rotate(calc(var(--a) * -1));
+  animation: counter var(--dur) linear infinite;
+}
+
+.pill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  background: #1c2045;
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transform: translate(-50%, -50%);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease,
+    color 0.3s ease, opacity 0.4s ease, box-shadow 0.4s ease, border-color 0.3s ease;
+}
+
+.pill i {
+  color: #34cccf;
+  font-size: 17px;
+  transition: color 0.3s ease;
+}
+
+.pill:hover,
+.pill:focus-visible,
+.pill[data-on="true"] {
+  z-index: 5;
+  border-color: #34cccf;
+  background: #34cccf;
+  color: #12152e;
+  box-shadow: 0 0 0 8px rgba(52, 204, 207, 0.18), 0 18px 36px -10px rgba(52, 204, 207, 0.7);
+  transform: translate(-50%, -50%) scale(1.16);
+}
+
+.pill:hover i,
+.pill:focus-visible i,
+.pill[data-on="true"] i {
+  color: #12152e;
+}
+
+.pill[data-dim="true"] {
+  opacity: 0.18;
+}
+
+.hub {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  width: 168px;
+  height: 168px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: -84px 0 0 -84px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 25%, #1f6fa3, #0e3d66 70%);
+  box-shadow: 0 0 60px rgba(52, 204, 207, 0.35), inset 0 0 30px rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  text-align: center;
+}
+
+.hub i {
+  color: #34cccf;
+  font-size: 30px;
+}
+
+.hub strong {
+  max-width: 130px;
+  font-size: 19px;
+  line-height: 1.15;
+}
+
+.hubCount {
+  font-size: 52px !important;
+  line-height: 1 !important;
+}
+
+.hub span {
+  max-width: 120px;
+  color: #cfe9f6;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* Compact: icon-only nodes so they stay tappable when the orbit is scaled down */
+.stage[data-compact="true"] .pill {
+  width: 84px;
+  height: 84px;
+  justify-content: center;
+  padding: 0;
+}
+
+.stage[data-compact="true"] .pill i {
+  font-size: 32px;
+}
+
+.stage[data-compact="true"] .label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes counter {
+  from {
+    transform: rotate(calc(var(--a) * -1));
+  }
+
+  to {
+    transform: rotate(calc(var(--a) * -1 - 360deg));
+  }
+}
+
+@media (max-width: 991px) {
+  .section {
+    padding: 60px 0;
+  }
+
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+
+  .title {
+    font-size: 32px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ring,
+  .upright {
+    animation: none;
+  }
+
+  .pill,
+  .filter {
+    transition: none;
+  }
+}
