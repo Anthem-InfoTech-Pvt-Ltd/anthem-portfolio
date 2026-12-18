@@ -2,9 +2,9 @@
   position: relative;
   z-index: 12;
   clear: both;
-  margin-top: -76px;
-  padding: 0 0 28px;
-  background: linear-gradient(180deg, transparent 0, transparent 76px, #ffffff 76px);
+  margin-top: 0;
+  padding: 32px 0 28px;
+  background: #ffffff;
 }
 
 .badgeRow {

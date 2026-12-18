@@ -7,6 +7,9 @@ import SectionTitle from '../SectionTitles/SectionTitle';
 import SectionTitleTwo from '../SectionTitles/SectionTitleTwo';
 import Tilt from 'react-parallax-tilt';
 import Parallax from 'parallax-js';
+import AutomationHub from "../Upgrades/AutomationHub";
+import AiTermChips from "../Upgrades/AiTermChips";
+
 
 const HomeAbout = ({ classOption }) => {
   const [scale] = useState(1.04);
@@ -115,11 +118,15 @@ const HomeAbout = ({ classOption }) => {
               </div>
 
               <p className="justify-content">
-                At Anthem Infotech, we build trust through consistent commitment and reliable delivery. By automating manual workflows with AI-enabled and custom software solutions, we help organisations optimise operations, improve efficiency, and stay ahead in today’s fast-changing digital landscape.
+                We turn manual, repetitive work into intelligent workflows. Using n8n, Make.com, Zapier and Power Automate alongside custom AI agents, LLMs and RAG on your own data, we connect your CRM, finance, support and reporting tools so processes run on their own, with people approving what matters.
               </p>
+
+              <AiTermChips />
             </div>
           </div>
         </div>
+
+        <AutomationHub />
       </div>
     </div>
     </>

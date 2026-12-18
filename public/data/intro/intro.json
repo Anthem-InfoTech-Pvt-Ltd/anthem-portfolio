@@ -7,8 +7,8 @@
     },
     {
         "id": "2",
-        "title": "<span class='text-color-span'>Custom Software</span> to Automate Business Processes",
-        "desc": "Bespoke software solutions crafted to streamline operations and enhance your business efficiency.",
+        "title": "<span class='text-color-span'>AI Workflow Automation</span> That Runs Your Business",
+        "desc": "Automate repetitive work with n8n, Make.com and custom AI agents, connected to the tools your team already uses.",
         "backgroundImage": "/images/hero-image/Custom.webp"
     },
     {
@@ -19,8 +19,8 @@
     },
     {
         "id": "4",
-        "title": "<span class='text-color-span'>AI Solutions</span> for Modern Business",
-        "desc": "Harness the power of AI to drive innovation with bespoke machine learning and artificial intelligence solutions.",
+        "title": "<span class='text-color-span'>Agentic AI</span> Solutions for Modern Business",
+        "desc": "Deploy AI agents, copilots and LLM-powered tools with RAG on your own data. Secure, measurable and production-ready.",
         "backgroundImage": "/images/hero-image/AI.webp"
     }
     ,
@@ -33,8 +33,8 @@
     ,  
     {
         "id": "6",
-        "title": "Advanced <span class='text-color-span'>Generative AI</span>",
-        "desc": "Create unique content with our generative AI technologies, including text, images, and music.",
+        "title": "Advanced <span class='text-color-span'>Generative AI</span> and LLM Apps",
+        "desc": "Custom chatbots, document intelligence and content generation built on the latest large language models.",
         "backgroundImage": "/images/hero-image/GenerativeAI.webp"
     }
     ,  
