@@ -44,7 +44,7 @@ export const techStack = [
 ];
 
 export const upworkStats = [
-  { value: "Top Rated Plus", label: "Upwork status" },
+  { value: "Top Rated Plus", label: "Upwork status", logo: true },
   { value: "100%", label: "Job Success" },
   { value: "17,955", label: "Hours worked" },
   { value: "72", label: "Completed jobs" },
@@ -90,19 +90,27 @@ export const featuredOffers = [
   },
 ];
 
-export const techCategories = ["All", "Web & Mobile", "Backend", "Cloud", "Data", "AI"];
+export const techCategories = ["All", "AI", "Web & Mobile", "Backend", "Automation", "Cloud", "Data"];
 
 export const techShowcase = [
-  { name: "AI & RAG", category: "AI", ring: "inner", icon: "fa-solid fa-wand-magic-sparkles", blurb: "Document intelligence, copilots and agents that answer from your own data." },
-  { name: ".NET", category: "Backend", ring: "inner", icon: "fa-brands fa-microsoft", blurb: "Enterprise systems and modernization of legacy ASP.NET." },
-  { name: "Azure", category: "Cloud", ring: "inner", icon: "fa-solid fa-cloud", blurb: "Cloud hosting, identity and zero-downtime migrations." },
-  { name: "PostgreSQL", category: "Data", ring: "inner", icon: "fa-solid fa-database", blurb: "Open-source relational data for modern SaaS products." },
-  { name: "React", category: "Web & Mobile", ring: "inner", icon: "fa-brands fa-react", blurb: "Interactive product interfaces and dashboards." },
-  { name: "Next.js", category: "Web & Mobile", ring: "outer", icon: "fa-solid fa-layer-group", blurb: "Fast, SEO-ready web apps and marketing sites." },
-  { name: "Node.js", category: "Backend", ring: "outer", icon: "fa-brands fa-node-js", blurb: "APIs and real-time back ends for SaaS products." },
-  { name: "Python", category: "Backend", ring: "outer", icon: "fa-brands fa-python", blurb: "Data pipelines, automation and AI services." },
-  { name: "SQL Server", category: "Data", ring: "outer", icon: "fa-solid fa-server", blurb: "Reliable relational data for enterprise applications." },
-  { name: "iOS & Android", category: "Web & Mobile", ring: "outer", icon: "fa-solid fa-mobile-screen-button", blurb: "Mobile apps for both app stores from one team." },
-  { name: "DevOps", category: "Cloud", ring: "outer", icon: "fa-solid fa-infinity", blurb: "CI/CD pipelines, monitoring and calm releases." },
-  { name: "Power BI", category: "Data", ring: "outer", icon: "fa-solid fa-chart-column", blurb: "Dashboards that turn raw data into decisions." },
+  { name: "AI Agents", category: "AI", ring: "inner", icon: "fa-solid fa-robot", blurb: "Conversational agents and copilots that take action on your behalf." },
+  { name: "RAG & LLMs", category: "AI", ring: "inner", icon: "fa-solid fa-brain", blurb: "Retrieval-augmented answers grounded in your own documents." },
+  { name: "Vector Search", category: "AI", ring: "inner", icon: "fa-solid fa-magnifying-glass", blurb: "Semantic search and document Q&A across large record sets." },
+  { name: "OCR & Document AI", category: "AI", ring: "inner", icon: "fa-solid fa-file-lines", blurb: "Google Document AI and OCR to turn scans into structured data." },
+  { name: "React", category: "Web & Mobile", ring: "middle", icon: "fa-brands fa-react", blurb: "Interactive product interfaces and real-time dashboards." },
+  { name: "Next.js", category: "Web & Mobile", ring: "middle", icon: "fa-solid fa-layer-group", blurb: "Fast, SEO-ready web apps and multi-tenant SaaS front ends." },
+  { name: "Node.js", category: "Backend", ring: "middle", icon: "fa-brands fa-node-js", blurb: "APIs and real-time back ends built on clean architecture." },
+  { name: "ASP.NET Core", category: "Backend", ring: "middle", icon: "fa-brands fa-microsoft", blurb: "Enterprise systems and modernization of legacy ASP.NET." },
+  { name: "C#", category: "Backend", ring: "middle", icon: "fa-solid fa-code", blurb: "Scalable business logic for enterprise and SaaS platforms." },
+  { name: "n8n", category: "Automation", ring: "middle", icon: "fa-solid fa-diagram-project", blurb: "End-to-end workflows that connect your CRM, payments and APIs." },
+  { name: "Zapier", category: "Automation", ring: "middle", icon: "fa-solid fa-bolt", blurb: "Quick no-code automations wired into the tools your team uses." },
+  { name: "GoHighLevel", category: "Automation", ring: "outer", icon: "fa-solid fa-gears", blurb: "CRM, pipelines and marketing automation set up end to end." },
+  { name: "DocuSign", category: "Automation", ring: "outer", icon: "fa-solid fa-file-signature", blurb: "Signature and document flows tied into your business process." },
+  { name: "Stripe", category: "Backend", ring: "outer", icon: "fa-brands fa-stripe", blurb: "Payments, subscriptions and loyalty programs that just work." },
+  { name: "Supabase", category: "Data", ring: "outer", icon: "fa-solid fa-bolt-lightning", blurb: "Auth, storage and Postgres for fast-moving products." },
+  { name: "PostgreSQL", category: "Data", ring: "outer", icon: "fa-solid fa-database", blurb: "Open-source relational data and analytics engines." },
+  { name: "Azure", category: "Cloud", ring: "outer", icon: "fa-solid fa-cloud", blurb: "Cloud hosting, identity and zero-downtime migrations." },
+  { name: "AWS", category: "Cloud", ring: "outer", icon: "fa-brands fa-aws", blurb: "Scalable infrastructure and production deployment." },
+  { name: "Vercel", category: "Cloud", ring: "outer", icon: "fa-solid fa-cloud-arrow-up", blurb: "Production deployment for Next.js and v0 or Lovable codebases." },
+  { name: "GitHub & CI/CD", category: "Cloud", ring: "outer", icon: "fa-brands fa-github", blurb: "Repository setup and automated build and release pipelines." },
 ];

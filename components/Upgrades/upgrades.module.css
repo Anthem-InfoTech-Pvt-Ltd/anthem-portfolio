@@ -67,9 +67,25 @@
 }
 
 .badgeLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   color: #5b6082;
   font-size: 14px;
   line-height: 1.4;
+}
+
+.upworkLogo {
+  display: inline-grid;
+  flex: none;
+  width: 22px;
+  height: 22px;
+  place-items: center;
+  border-radius: 50%;
+  background: #14a800;
+  color: #ffffff;
+  font-size: 12px;
+  line-height: 1;
 }
 
 .badgeFooter {

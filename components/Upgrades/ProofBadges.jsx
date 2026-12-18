@@ -10,7 +10,14 @@ const ProofBadges = () => {
           {upworkStats.map((stat) => (
             <li key={stat.label} className={styles.badge}>
               <CountUp value={stat.value} className={styles.badgeValue} />
-              <span className={styles.badgeLabel}>{stat.label}</span>
+              <span className={styles.badgeLabel}>
+                {stat.logo ? (
+                  <span className={styles.upworkLogo} aria-hidden="true">
+                    <i className="fa-brands fa-upwork" />
+                  </span>
+                ) : null}
+                {stat.label}
+              </span>
             </li>
           ))}
         </ul>
