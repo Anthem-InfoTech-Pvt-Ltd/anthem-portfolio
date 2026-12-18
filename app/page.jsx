@@ -68,7 +68,7 @@ import ScrollToTop from "../components/ScrollToTop";
 import ProofBadges from "../components/Upgrades/ProofBadges";
 import SectionDivider from "../components/Upgrades/SectionDivider";
 import FeaturedOffers from "../components/Upgrades/FeaturedOffers";
-import TechMarquee from "../components/Upgrades/TechMarquee";
+import TechOrbit from "../components/Upgrades/TechOrbit";
 import AiTicker from "../components/Upgrades/AiTicker";
 import Script from "next/script";
 import "./home-enhance.css";
@@ -152,7 +152,7 @@ export default function HomePage() {
         <IntroSlider />
         <AiTicker />
         <ProofBadges />
-        <TechMarquee />
+        <TechOrbit />
         <SectionDivider label="What we do best" icon="fa-solid fa-bullseye" />
         <FeaturedOffers />
         <SectionDivider label="AI and automation" icon="fa-solid fa-wand-magic-sparkles" tint />
