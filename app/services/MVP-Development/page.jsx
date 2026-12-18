@@ -30,7 +30,7 @@ const MVPDevelopment = () => {
             url: "https://antheminfotech.com/",
           },
           {
-            name: "Services/MVP-Development",
+            name: "MVP Development",
             url: "https://antheminfotech.com/services/MVP-Development",
           },
         ]}

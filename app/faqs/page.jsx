@@ -5,7 +5,7 @@ import Faq from "@/container/Faq/Faq";
 import Script from "next/script";
 import ServiceHero from "@/components/ServiceHero";
 export const metadata = {
-  title: "FAQs | Anthem Infotech",
+  title: "FAQs",
   description: "Find answers to your questions about Anthem Infotech's services, solutions, and how we can help your business succeed with our expert technology offerings. Learn about Web Development, AI Solutions, Custom Software Development, and more.",
   openGraph: {
     title: "FAQs | Anthem Infotech",
@@ -93,7 +93,7 @@ const FaqsPage = () => {
     ]}
   />
       <ServiceHero>
-        <Breadcrumb
+        <Breadcrumb titleTag="h2"
           image="/images/bg/faq.webp"
           title="Everything You Need to Know About Our <span class='text-color-span'>Services</span> and <span class='text-color-span'>Solutions</span>"
           content="Home"

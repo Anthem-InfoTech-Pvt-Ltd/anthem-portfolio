@@ -75,6 +75,23 @@
   line-height: 1.4;
 }
 
+.badgeRating {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #1f2347;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.badgeStars {
+  display: inline-flex;
+  gap: 2px;
+  color: #f5a623;
+  font-size: 12px;
+}
+
 .upworkLogo {
   display: inline-grid;
   flex: none;

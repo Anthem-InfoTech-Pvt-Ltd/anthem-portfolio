@@ -6,7 +6,7 @@ import { siteConfig } from "../../data/site";
 import styles from "../../components/Upgrades/upgrades.module.css";
 
 export const metadata = {
-  title: "How We Work & Engagement Models | Anthem Infotech",
+  title: "How We Work & Engagement Models",
   description:
     "Fixed price, dedicated team or hourly: how Anthem Infotech scopes, builds and ships software, and which engagement model fits your project.",
   alternates: { canonical: "https://antheminfotech.com/how-we-work" },
@@ -56,7 +56,7 @@ const HowWeWorkPage = () => (
       ]}
     />
     <ServiceHero>
-      <Breadcrumb
+      <Breadcrumb titleTag="h2"
         image="/images/bg/breadcrumb-bg-three.webp"
         title="How <span class='text-color-span'>We Work</span>"
         content="Home"

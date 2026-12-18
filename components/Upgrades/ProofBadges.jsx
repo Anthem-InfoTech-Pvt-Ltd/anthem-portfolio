@@ -1,4 +1,4 @@
-import { teamProfiles, upworkStats } from "../../data/site";
+import { teamProfiles, upworkRating, upworkStats } from "../../data/site";
 import CountUp from "./CountUp";
 import styles from "./upgrades.module.css";
 
@@ -18,6 +18,20 @@ const ProofBadges = () => {
                 ) : null}
                 {stat.label}
               </span>
+              {stat.rating ? (
+                <span
+                  className={styles.badgeRating}
+                  role="img"
+                  aria-label={`Rated ${upworkRating.ratingValue.toFixed(1)} out of ${upworkRating.bestRating}`}
+                >
+                  <span className={styles.badgeStars} aria-hidden="true">
+                    {Array.from({ length: upworkRating.bestRating }, (_, index) => (
+                      <i key={index} className="fa-solid fa-star" />
+                    ))}
+                  </span>
+                  <span aria-hidden="true">{upworkRating.ratingValue.toFixed(1)}</span>
+                </span>
+              ) : null}
             </li>
           ))}
         </ul>

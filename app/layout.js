@@ -46,13 +46,7 @@ export const metadata = {
   },
   description:
     "Anthem Infotech specializes in end-to-end software product development, IT consulting, and digital solutions for businesses worldwide. Leading Web Development Company in Chandigarh, India since 2011.",
-  alternates: {
-    canonical: "https://antheminfotech.com",
-    languages: {
-      "en-in": "https://antheminfotech.com/",
-      "x-default": "https://antheminfotech.com/",
-    },
-  },
+  manifest: "/manifest.json",
   robots: {
     index: true,
     follow: true,
@@ -63,7 +57,6 @@ export const metadata = {
   },
   openGraph: {
     type: "website",
-    url: "https://antheminfotech.com",
     siteName: "Anthem Infotech",
     title: "Anthem Infotech - Software Product Development & IT Solutions",
     images: [
