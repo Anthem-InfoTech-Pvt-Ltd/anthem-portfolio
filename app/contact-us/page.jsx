@@ -5,6 +5,7 @@ import IntroThree from "@/container/IntroSlider/IntroThree";
 import ContactInformation from "../../container/ContactInformation/ContactInformation";
 import Contactsection from "../../container/CallToAction/Contactsection";
 import GoogleMap from "../../container/Map/GoogleMap";
+import ContactFaq from "@/components/ContactFaq";
 import ServiceHero from "@/components/ServiceHero";
 import ContactFromContainer from "../../container/ContactFromContainer/ContactFromContainer";
 
@@ -111,6 +112,7 @@ const ContactUs = () => {
       <IntroThree />
 
       <GoogleMap classOption="bg-white" />
+      <ContactFaq />
       <Contactsection classOption="bg-white" />
     </>
   );
