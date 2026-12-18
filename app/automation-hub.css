@@ -1,4 +1,5 @@
 /* AI workflow automation hub, AI term chips and AI ticker on the home page.
+   Light theme in the Anthem logo colors: brand blue #0e6497, silver gray, white.
    All motion is switched off under prefers-reduced-motion at the end of the file. */
 
 /* ---------- AI ticker under the hero ---------- */
@@ -6,9 +7,10 @@
   display: flex;
   align-items: center;
   width: 100%;
-  background: linear-gradient(90deg, #030f27 0%, #07264a 60%, #0a4a73 100%);
-  border-bottom: 1px solid rgba(52, 204, 207, 0.25);
-  color: #fff;
+  background: #f2f7fb;
+  border-top: 1px solid #dde8f1;
+  border-bottom: 1px solid #dde8f1;
+  color: #0b3a5c;
   overflow: hidden;
 }
 
@@ -20,7 +22,8 @@
   align-items: center;
   gap: 8px;
   padding: 12px 18px 12px 20px;
-  background: linear-gradient(135deg, #34cccf, #0e6497);
+  background: #0e6497;
+  color: #fff;
   font-size: 13px;
   font-weight: 800;
   letter-spacing: 0.08em;
@@ -58,7 +61,7 @@
   align-items: center;
   gap: 22px;
   padding-left: 22px;
-  color: rgba(255, 255, 255, 0.88);
+  color: #0b3a5c;
   font-size: 14px;
   font-weight: 600;
   white-space: nowrap;
@@ -69,8 +72,8 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #34cccf;
-  box-shadow: 0 0 10px #34cccf;
+  background: #0e6497;
+  box-shadow: 0 0 0 3px rgba(14, 100, 151, 0.15);
 }
 
 @keyframes ai-ticker {
@@ -95,7 +98,7 @@
   padding: 7px 14px;
   border: 1px solid rgba(14, 100, 151, 0.25);
   border-radius: 999px;
-  background: rgba(52, 204, 207, 0.1);
+  background: #eef5fa;
   color: #0e6497;
   font-size: 13px;
   font-weight: 700;
@@ -114,7 +117,7 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.7) 50%, transparent 70%);
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.8) 50%, transparent 70%);
   transform: translateX(-120%);
   animation: ah-chip-shine 6s ease-in-out infinite calc(var(--i) * 0.45s + 1s);
 }
@@ -158,12 +161,13 @@
   position: relative;
   overflow: hidden;
   padding: 48px 40px 40px;
+  border: 1px solid #dde8f1;
   border-radius: 28px;
-  color: #fff;
+  color: #0b3a5c;
   background:
-    radial-gradient(circle at 1px 1px, rgba(52, 204, 207, 0.14) 1px, transparent 0) 0 0 / 28px 28px,
-    linear-gradient(160deg, #030f27 0%, #07264a 55%, #0a4a73 100%);
-  box-shadow: 0 40px 80px -40px rgba(3, 15, 39, 0.7);
+    radial-gradient(circle at 1px 1px, rgba(14, 100, 151, 0.1) 1px, transparent 0) 0 0 / 28px 28px,
+    linear-gradient(180deg, #f5f9fc 0%, #ffffff 100%);
+  box-shadow: 0 30px 60px -36px rgba(14, 100, 151, 0.35);
 }
 
 .ah-reveal {
@@ -189,10 +193,10 @@
   gap: 8px;
   margin-bottom: 16px;
   padding: 7px 16px;
-  border: 1px solid rgba(52, 204, 207, 0.4);
+  border: 1px solid rgba(14, 100, 151, 0.25);
   border-radius: 999px;
-  background: rgba(52, 204, 207, 0.1);
-  color: #7ee7ea;
+  background: #e8f1f8;
+  color: #0e6497;
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.1em;
@@ -201,7 +205,7 @@
 
 .ah-title {
   margin: 0 0 14px;
-  color: #fff;
+  color: #0b3a5c;
   font-size: clamp(1.6rem, 3vw, 2.35rem);
   line-height: 1.25;
   text-wrap: balance;
@@ -209,7 +213,7 @@
 
 .ah-lead {
   margin: 0;
-  color: rgba(255, 255, 255, 0.78);
+  color: #536372;
   font-size: 1.02rem;
   line-height: 1.7;
   text-wrap: pretty;
@@ -229,10 +233,10 @@
   align-items: center;
   gap: 9px;
   padding: 10px 18px;
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  border: 1px solid #d3dfe9;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.04);
-  color: rgba(255, 255, 255, 0.82);
+  background: #fff;
+  color: #3c4d5c;
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
@@ -240,25 +244,26 @@
     background 0.25s ease,
     border-color 0.25s ease,
     transform 0.25s ease,
-    color 0.25s ease;
+    color 0.25s ease,
+    box-shadow 0.25s ease;
 }
 
 .ah-tab i {
-  color: #34cccf;
+  color: #0e6497;
   transition: color 0.25s ease;
 }
 
 .ah-tab:hover {
   transform: translateY(-2px);
-  border-color: rgba(52, 204, 207, 0.6);
-  color: #fff;
+  border-color: #0e6497;
+  color: #0e6497;
 }
 
 .ah-tab.is-active {
-  border-color: transparent;
-  background: linear-gradient(135deg, #34cccf, #0e6497);
+  border-color: #0e6497;
+  background: #0e6497;
   color: #fff;
-  box-shadow: 0 10px 28px -10px rgba(52, 204, 207, 0.7);
+  box-shadow: 0 10px 24px -12px rgba(14, 100, 151, 0.7);
 }
 
 .ah-tab.is-active i {
@@ -270,9 +275,10 @@
   position: relative;
   overflow: hidden;
   padding: 26px 24px 24px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid #dde8f1;
   border-radius: 22px;
-  background: rgba(3, 15, 39, 0.55);
+  background: #fff;
+  box-shadow: 0 16px 40px -28px rgba(14, 100, 151, 0.35);
 }
 
 .ah-progress {
@@ -281,13 +287,13 @@
   right: 0;
   left: 0;
   height: 3px;
-  background: rgba(255, 255, 255, 0.08);
+  background: #e8eff5;
 }
 
 .ah-progress span {
   display: block;
   height: 100%;
-  background: linear-gradient(90deg, #34cccf, #7ee7ea);
+  background: linear-gradient(90deg, #0e6497, #3a9fd6);
   transition: width 0.6s ease;
 }
 
@@ -305,7 +311,7 @@
   display: inline-flex;
   align-items: center;
   gap: 9px;
-  color: rgba(255, 255, 255, 0.85);
+  color: #0b3a5c;
   font-weight: 600;
 }
 
@@ -313,17 +319,17 @@
   width: 9px;
   height: 9px;
   border-radius: 50%;
-  background: #34cccf;
-  box-shadow: 0 0 0 0 rgba(52, 204, 207, 0.7);
+  background: #22a06b;
+  box-shadow: 0 0 0 0 rgba(34, 160, 107, 0.6);
   animation: ah-live 2s ease-out infinite;
 }
 
 .ah-built {
-  color: rgba(255, 255, 255, 0.6);
+  color: #6b7785;
 }
 
 .ah-built strong {
-  color: #7ee7ea;
+  color: #0e6497;
 }
 
 .ah-replay {
@@ -331,10 +337,10 @@
   align-items: center;
   gap: 8px;
   padding: 7px 14px;
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  border: 1px solid #d3dfe9;
   border-radius: 999px;
-  background: transparent;
-  color: #fff;
+  background: #fff;
+  color: #0b3a5c;
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
@@ -344,8 +350,8 @@
 }
 
 .ah-replay:hover {
-  border-color: #34cccf;
-  background: rgba(52, 204, 207, 0.15);
+  border-color: #0e6497;
+  background: #eef5fa;
 }
 
 /* Flow */
@@ -385,14 +391,15 @@
 
 .ah-orb {
   position: relative;
+  z-index: 1;
   display: grid;
   place-items: center;
   width: 64px;
   height: 64px;
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  border: 1px solid #d3dfe9;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.06);
-  color: #7ee7ea;
+  background: #f5f9fc;
+  color: #8a96a3;
   font-size: 22px;
   transition:
     transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
@@ -403,35 +410,37 @@
 }
 
 .ah-node:hover .ah-orb {
-  border-color: #34cccf;
+  border-color: #0e6497;
+  color: #0e6497;
   transform: translateY(-3px);
 }
 
 .ah-node:focus-visible .ah-orb {
-  outline: 2px solid #7ee7ea;
+  outline: 2px solid #0e6497;
   outline-offset: 4px;
 }
 
 .ah-node.is-done .ah-orb {
-  border-color: rgba(52, 204, 207, 0.7);
-  background: rgba(52, 204, 207, 0.18);
+  border-color: rgba(14, 100, 151, 0.45);
+  background: #e8f1f8;
+  color: #0e6497;
 }
 
 .ah-node.is-active .ah-orb {
   border-color: transparent;
-  background: linear-gradient(135deg, #34cccf, #0e6497);
+  background: linear-gradient(135deg, #3a9fd6, #0e6497);
   color: #fff;
   transform: scale(1.14);
   box-shadow:
-    0 0 0 6px rgba(52, 204, 207, 0.18),
-    0 0 34px rgba(52, 204, 207, 0.55);
+    0 0 0 6px rgba(14, 100, 151, 0.12),
+    0 14px 28px -8px rgba(14, 100, 151, 0.55);
 }
 
 .ah-node.is-active .ah-orb::after {
   content: "";
   position: absolute;
   inset: -2px;
-  border: 2px solid rgba(126, 231, 234, 0.8);
+  border: 2px solid rgba(14, 100, 151, 0.45);
   border-radius: 50%;
   animation: ah-ring 1.7s ease-out infinite;
 }
@@ -443,7 +452,7 @@
 }
 
 .ah-node-type {
-  color: rgba(255, 255, 255, 0.5);
+  color: #8a96a3;
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.1em;
@@ -451,14 +460,14 @@
 }
 
 .ah-node-title {
-  color: rgba(255, 255, 255, 0.92);
+  color: #0b3a5c;
   font-size: 14px;
   font-weight: 700;
   line-height: 1.3;
 }
 
 .ah-node.is-active .ah-node-type {
-  color: #7ee7ea;
+  color: #0e6497;
 }
 
 /* Connectors */
@@ -482,11 +491,11 @@
 }
 
 .ah-link-track {
-  background: rgba(255, 255, 255, 0.14);
+  background: #dde8f1;
 }
 
 .ah-link-fill {
-  background: linear-gradient(90deg, #34cccf, #7ee7ea);
+  background: linear-gradient(90deg, #0e6497, #3a9fd6);
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 0.6s ease;
@@ -503,8 +512,8 @@
   width: 10px;
   height: 6px;
   border-radius: 50%;
-  background: #fff;
-  box-shadow: 0 0 12px 2px #34cccf;
+  background: #0e6497;
+  box-shadow: 0 0 10px 2px rgba(58, 159, 214, 0.6);
   opacity: 0;
 }
 
@@ -516,9 +525,9 @@
 .ah-inspector {
   margin-top: 28px;
   padding: 18px 22px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid #dde8f1;
   border-radius: 16px;
-  background: rgba(255, 255, 255, 0.05);
+  background: #f5f9fc;
 }
 
 .ah-inspector-body {
@@ -535,8 +544,8 @@
   gap: 6px;
   padding: 6px 14px;
   border-radius: 999px;
-  background: rgba(52, 204, 207, 0.18);
-  color: #7ee7ea;
+  background: #e1ecf5;
+  color: #0e6497;
   font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.08em;
@@ -544,24 +553,24 @@
 }
 
 .ah-badge.is-ai {
-  background: linear-gradient(135deg, #34cccf, #0e6497);
+  background: linear-gradient(135deg, #3a9fd6, #0e6497);
   color: #fff;
 }
 
 .ah-badge.is-success {
-  background: #34cccf;
-  color: #030f27;
+  background: #dcf3e8;
+  color: #17734c;
 }
 
 .ah-inspector-title {
   margin: 0 0 4px;
-  color: #fff;
+  color: #0b3a5c;
   font-size: 1.05rem;
 }
 
 .ah-inspector-text {
   margin: 0;
-  color: rgba(255, 255, 255, 0.78);
+  color: #536372;
   font-size: 0.97rem;
   line-height: 1.6;
 }
@@ -575,7 +584,7 @@
 .ah-platforms-label {
   display: block;
   margin-bottom: 14px;
-  color: rgba(255, 255, 255, 0.55);
+  color: #6b7785;
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.12em;
@@ -591,42 +600,44 @@
 
 .ah-platform {
   padding: 9px 18px;
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  border: 1px solid #d3dfe9;
   border-radius: 12px;
-  background: rgba(255, 255, 255, 0.04);
-  color: rgba(255, 255, 255, 0.85);
+  background: #fff;
+  color: #3c4d5c;
   font-size: 14px;
   font-weight: 700;
   cursor: pointer;
   transition:
     background 0.25s ease,
     border-color 0.25s ease,
+    color 0.25s ease,
     transform 0.25s ease;
 }
 
 .ah-platform:hover {
   transform: translateY(-2px);
-  border-color: #34cccf;
+  border-color: #0e6497;
+  color: #0e6497;
 }
 
 .ah-platform.is-active {
-  border-color: #34cccf;
-  background: rgba(52, 204, 207, 0.2);
-  color: #fff;
+  border-color: #0e6497;
+  background: #e8f1f8;
+  color: #0e6497;
 }
 
 .ah-platform-note {
   max-width: 720px;
   min-height: 3.4em;
   margin: 16px auto 0;
-  color: rgba(255, 255, 255, 0.78);
+  color: #536372;
   line-height: 1.7;
   animation: ah-fade 0.45s ease;
   text-wrap: pretty;
 }
 
 .ah-platform-note strong {
-  color: #7ee7ea;
+  color: #0e6497;
 }
 
 /* Metrics */
@@ -644,32 +655,31 @@
   flex-direction: column;
   gap: 4px;
   padding: 18px 16px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid #dde8f1;
   border-radius: 16px;
-  background: rgba(255, 255, 255, 0.04);
+  background: #fff;
   text-align: center;
   transition:
     transform 0.3s ease,
-    border-color 0.3s ease;
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
 .ah-metrics li:hover {
   transform: translateY(-4px);
-  border-color: rgba(52, 204, 207, 0.6);
+  border-color: rgba(14, 100, 151, 0.5);
+  box-shadow: 0 16px 30px -20px rgba(14, 100, 151, 0.5);
 }
 
 .ah-metric-value {
-  background: linear-gradient(135deg, #7ee7ea, #34cccf 50%, #5bb0e6);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: #0e6497;
   font-size: 1.9rem;
   font-weight: 800;
   line-height: 1.2;
 }
 
 .ah-metric-label {
-  color: rgba(255, 255, 255, 0.7);
+  color: #6b7785;
   font-size: 13px;
   line-height: 1.4;
 }
@@ -691,16 +701,19 @@
   gap: 10px;
   padding: 14px 26px;
   border-radius: 12px;
-  background: linear-gradient(135deg, #34cccf, #0e6497);
+  background: #0e6497;
   color: #fff;
   font-weight: 700;
   text-decoration: none;
   animation: ah-cta 2.6s ease-out infinite;
-  transition: transform 0.25s ease;
+  transition:
+    transform 0.25s ease,
+    background 0.25s ease;
 }
 
 .ah-cta:hover {
   transform: translateY(-2px);
+  background: #0b5482;
   color: #fff;
 }
 
@@ -714,7 +727,7 @@
 
 .ah-cta-note {
   max-width: 420px;
-  color: rgba(255, 255, 255, 0.7);
+  color: #6b7785;
   font-size: 14px;
   line-height: 1.5;
 }
@@ -723,7 +736,7 @@
 @keyframes ah-live {
   70%,
   100% {
-    box-shadow: 0 0 0 10px rgba(52, 204, 207, 0);
+    box-shadow: 0 0 0 10px rgba(34, 160, 107, 0);
   }
 }
 
@@ -777,11 +790,11 @@
 
 @keyframes ah-cta {
   0% {
-    box-shadow: 0 0 0 0 rgba(52, 204, 207, 0.6);
+    box-shadow: 0 0 0 0 rgba(14, 100, 151, 0.45);
   }
   70%,
   100% {
-    box-shadow: 0 0 0 16px rgba(52, 204, 207, 0);
+    box-shadow: 0 0 0 16px rgba(14, 100, 151, 0);
   }
 }
 
