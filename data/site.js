@@ -48,7 +48,7 @@ export const upworkStats = [
   { value: "100%", label: "Job Success" },
   { value: "17,955", label: "Hours worked" },
   { value: "72", label: "Completed jobs" },
-  { value: "29", label: "Client reviews" },
+  { value: "29", label: "Client reviews", rating: true },
 ];
 
 // Feeds the aggregateRating structured data. Upwork shows Job Success, not a
