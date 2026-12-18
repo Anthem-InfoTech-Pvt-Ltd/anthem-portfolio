@@ -4,10 +4,12 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { techCategories, techShowcase } from "../../data/site";
 import styles from "./techOrbit.module.css";
 
-const STAGE = 640;
+const STAGE = 470;
+const TOUR_INTERVAL = 2600;
 const RINGS = [
-  { id: "inner", radius: 158, duration: 70, reverse: false, offset: -90 },
-  { id: "outer", radius: 252, duration: 96, reverse: true, offset: -64 },
+  { id: "inner", radius: 92, duration: 60, reverse: false, offset: -90 },
+  { id: "middle", radius: 150, duration: 84, reverse: true, offset: -80 },
+  { id: "outer", radius: 208, duration: 112, reverse: false, offset: -72 },
 ];
 
 const TechOrbit = () => {
@@ -18,8 +20,12 @@ const TechOrbit = () => {
   const [focused, setFocused] = useState(null);
   const [visible, setVisible] = useState(false);
   const [scale, setScale] = useState(1);
+  const [tourIndex, setTourIndex] = useState(0);
+  const [reducedMotion, setReducedMotion] = useState(true);
 
   useEffect(() => {
+    setReducedMotion(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+
     const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting), {
       rootMargin: "80px",
     });
@@ -45,10 +51,25 @@ const TechOrbit = () => {
     []
   );
 
-  const matchCount = techShowcase.filter(
-    (tech) => filter === "All" || tech.category === filter
-  ).length;
-  const current = focused === null ? null : techShowcase.find((tech) => tech.name === focused);
+  const matching = useMemo(
+    () => techShowcase.filter((tech) => filter === "All" || tech.category === filter),
+    [filter]
+  );
+  const matchCount = matching.length;
+  const touring = visible && !reducedMotion && focused === null;
+
+  useEffect(() => {
+    setTourIndex(0);
+  }, [filter]);
+
+  useEffect(() => {
+    if (!touring || matchCount === 0) return undefined;
+    const timer = setInterval(() => setTourIndex((index) => (index + 1) % matchCount), TOUR_INTERVAL);
+    return () => clearInterval(timer);
+  }, [touring, matchCount]);
+
+  const activeName = focused ?? (touring ? matching[tourIndex % matchCount]?.name ?? null : null);
+  const current = activeName === null ? null : techShowcase.find((tech) => tech.name === activeName);
   const compact = scale < 0.86;
   const paused = !visible || focused !== null;
 
@@ -62,8 +83,8 @@ const TechOrbit = () => {
               Technologies We Build With
             </h2>
             <p className={styles.lede}>
-              {techShowcase.length} technologies, one team. Filter the orbit by discipline, then
-              hover or tap a node to see what we use it for.
+              {techShowcase.length} technologies, one team. Filter the orbit by discipline, or
+              hover or tap any node to see what we use it for.
             </p>
 
             <div className={styles.filters} role="group" aria-label="Filter technologies">
@@ -80,7 +101,7 @@ const TechOrbit = () => {
               ))}
             </div>
 
-            <div className={styles.readout} aria-live="polite">
+            <div className={styles.readout} aria-live={focused === null ? "off" : "polite"}>
               {current ? (
                 <>
                   <span className={styles.readoutIcon}>
@@ -147,7 +168,7 @@ const TechOrbit = () => {
                             type="button"
                             className={styles.pill}
                             data-dim={!matches}
-                            data-on={focused === tech.name}
+                            data-on={activeName === tech.name}
                             aria-label={`${tech.name}: ${tech.blurb}`}
                             onPointerEnter={(event) => {
                               if (event.pointerType === "mouse") setFocused(tech.name);
