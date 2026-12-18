@@ -1,4 +1,5 @@
 import ServiceSchema from "@/components/ServiceSchema";
+import ServiceFaq from "@/components/ServiceFaq";
 
 export const metadata = {
   title: "Web & Mobile App Development Company in Chandigarh",
@@ -33,6 +34,7 @@ export default function Layout({ children }) {
     <>
       <ServiceSchema slug="Web-Mobile-Apps" />
       {children}
+      <ServiceFaq slug="Web-Mobile-Apps" />
     </>
   );
 }

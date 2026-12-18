@@ -1,4 +1,5 @@
 import ServiceSchema from "@/components/ServiceSchema";
+import ServiceFaq from "@/components/ServiceFaq";
 
 export const metadata = {
   title: "AI Development & AI App Solutions Company in Chandigarh",
@@ -33,6 +34,7 @@ export default function Layout({ children }) {
     <>
       <ServiceSchema slug="AI-Powered-Solutions" />
       {children}
+      <ServiceFaq slug="AI-Powered-Solutions" />
     </>
   );
 }

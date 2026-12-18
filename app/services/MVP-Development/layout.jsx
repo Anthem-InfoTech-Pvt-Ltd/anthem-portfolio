@@ -1,4 +1,5 @@
 import ServiceSchema from "@/components/ServiceSchema";
+import ServiceFaq from "@/components/ServiceFaq";
 
 export const metadata = {
   title: "MVP Development Company in Chandigarh",
@@ -33,6 +34,7 @@ export default function Layout({ children }) {
     <>
       <ServiceSchema slug="MVP-Development" />
       {children}
+      <ServiceFaq slug="MVP-Development" />
     </>
   );
 }

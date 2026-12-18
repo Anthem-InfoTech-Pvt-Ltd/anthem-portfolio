@@ -1,4 +1,5 @@
 import ServiceSchema from "@/components/ServiceSchema";
+import ServiceFaq from "@/components/ServiceFaq";
 
 export const metadata = {
   title: "UI/UX Design Company in Chandigarh",
@@ -33,6 +34,7 @@ export default function Layout({ children }) {
     <>
       <ServiceSchema slug="UI-UX-Design" />
       {children}
+      <ServiceFaq slug="UI-UX-Design" />
     </>
   );
 }

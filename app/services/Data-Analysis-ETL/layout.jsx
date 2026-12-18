@@ -1,4 +1,5 @@
 import ServiceSchema from "@/components/ServiceSchema";
+import ServiceFaq from "@/components/ServiceFaq";
 
 export const metadata = {
   title: "Data Analysis & ETL Solutions Company in Chandigarh",
@@ -33,6 +34,7 @@ export default function Layout({ children }) {
     <>
       <ServiceSchema slug="Data-Analysis-ETL" />
       {children}
+      <ServiceFaq slug="Data-Analysis-ETL" />
     </>
   );
 }
