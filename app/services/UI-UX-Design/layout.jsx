@@ -1,3 +1,5 @@
+import ServiceSchema from "@/components/ServiceSchema";
+
 export const metadata = {
   title: "UI/UX Design Company in Chandigarh",
   description: "Design intuitive and engaging user interfaces for web and mobile apps. Our user-centred UI/UX design services enhance usability, increase engagement, and deliver a seamless digital experience.",
@@ -27,5 +29,10 @@ export const metadata = {
 };
 
 export default function Layout({ children }) {
-  return children;
+  return (
+    <>
+      <ServiceSchema slug="UI-UX-Design" />
+      {children}
+    </>
+  );
 }

@@ -1,3 +1,5 @@
+import ServiceSchema from "@/components/ServiceSchema";
+
 export const metadata = {
   title: "MVP Development Company in Chandigarh",
   description: "Rapidly develop a Minimum Viable Product (MVP) to test, validate, and launch your idea. Our AI and web development experts help startups and businesses achieve fast time-to-market and product-market fit.",
@@ -27,5 +29,10 @@ export const metadata = {
 };
 
 export default function Layout({ children }) {
-  return children;
+  return (
+    <>
+      <ServiceSchema slug="MVP-Development" />
+      {children}
+    </>
+  );
 }

@@ -1,3 +1,5 @@
+import ServiceSchema from "@/components/ServiceSchema";
+
 export const metadata = {
   title: "Enterprise Software Development Company in Chandigarh",
   description: "Build scalable, secure enterprise software to improve data management, workflow efficiency, and operational performance. Anthem Infotech delivers custom enterprise solutions for long-term growth.",
@@ -27,5 +29,10 @@ export const metadata = {
 };
 
 export default function Layout({ children }) {
-  return children;
+  return (
+    <>
+      <ServiceSchema slug="Enterprise-Software" />
+      {children}
+    </>
+  );
 }

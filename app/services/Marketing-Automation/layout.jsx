@@ -1,3 +1,5 @@
+import ServiceSchema from "@/components/ServiceSchema";
+
 export const metadata = {
   title: "Marketing Automation Services in Chandigarh",
   description: "Automate and optimise your marketing campaigns with AI-driven tools. Enhance engagement, increase ROI, and streamline marketing strategies with Anthem Infotech\u2019s digital marketing and automation expertise.",
@@ -27,5 +29,10 @@ export const metadata = {
 };
 
 export default function Layout({ children }) {
-  return children;
+  return (
+    <>
+      <ServiceSchema slug="Marketing-Automation" />
+      {children}
+    </>
+  );
 }

@@ -13,6 +13,7 @@ import ScrollToTop from "../../components/ScrollToTop";
 import servicesData from "../../data/services/services.json";
 import BreadcrumbSchema from "../../components/BreadCrumbSchema";
 import ServiceHero from "../../components/ServiceHero";
+import { servicesIndexSchema } from "@/lib/schema";
 
 
 const ServicePage = () => {
@@ -31,6 +32,13 @@ const ServicePage = () => {
   ogtitle="Custom Software Development Services | Anthem Infotech"
   ogdescription="Anthem Infotech delivers custom software development, AI, and web solutions for startups and enterprises."
 />
+
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(servicesIndexSchema).replace(/</g, "\\u003c"),
+        }}
+      />
 
  {/* BreadcrumbList Schema */}
   <BreadcrumbSchema

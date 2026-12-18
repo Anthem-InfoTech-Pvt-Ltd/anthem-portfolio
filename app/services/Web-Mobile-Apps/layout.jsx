@@ -1,3 +1,5 @@
+import ServiceSchema from "@/components/ServiceSchema";
+
 export const metadata = {
   title: "Web & Mobile App Development Company in Chandigarh",
   description: "Build high-performance web and mobile applications with Anthem Infotech. Our team specializes in cross-platform app development, AI-powered apps, and user-focused interfaces to enhance business growth.",
@@ -27,5 +29,10 @@ export const metadata = {
 };
 
 export default function Layout({ children }) {
-  return children;
+  return (
+    <>
+      <ServiceSchema slug="Web-Mobile-Apps" />
+      {children}
+    </>
+  );
 }

@@ -1,3 +1,5 @@
+import ServiceSchema from "@/components/ServiceSchema";
+
 export const metadata = {
   title: "Hire Dedicated AI & Web Developers in Chandigarh",
   description: "Access flexible, skilled on-demand developers for your projects. Our dedicated AI, web, and full-stack talent ensures fast delivery, high-quality solutions, and scalable support for your business.",
@@ -27,5 +29,10 @@ export const metadata = {
 };
 
 export default function Layout({ children }) {
-  return children;
+  return (
+    <>
+      <ServiceSchema slug="On-Demand-Dedicated-Talent" />
+      {children}
+    </>
+  );
 }

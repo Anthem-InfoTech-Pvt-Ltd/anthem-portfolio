@@ -1,3 +1,5 @@
+import ServiceSchema from "@/components/ServiceSchema";
+
 export const metadata = {
   title: "Data Analysis & ETL Solutions Company in Chandigarh",
   description: "Unlock the power of your data with data analysis, ETL pipelines, and custom dashboards. Make smarter, data-driven decisions with our AI-enabled analytics solutions.",
@@ -27,5 +29,10 @@ export const metadata = {
 };
 
 export default function Layout({ children }) {
-  return children;
+  return (
+    <>
+      <ServiceSchema slug="Data-Analysis-ETL" />
+      {children}
+    </>
+  );
 }

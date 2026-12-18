@@ -1,3 +1,5 @@
+import ServiceSchema from "@/components/ServiceSchema";
+
 export const metadata = {
   title: "AI Development & AI App Solutions Company in Chandigarh",
   description: "Transform your business with AI-powered solutions, AI app development, and intelligent software. Our AI experts provide predictive analytics, content automation, and machine learning solutions for enterprises.",
@@ -27,5 +29,10 @@ export const metadata = {
 };
 
 export default function Layout({ children }) {
-  return children;
+  return (
+    <>
+      <ServiceSchema slug="AI-Powered-Solutions" />
+      {children}
+    </>
+  );
 }

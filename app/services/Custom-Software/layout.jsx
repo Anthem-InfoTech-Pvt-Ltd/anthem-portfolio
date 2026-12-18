@@ -1,3 +1,5 @@
+import ServiceSchema from "@/components/ServiceSchema";
+
 export const metadata = {
   title: "Custom Software Development Company in Chandigarh",
   description: "Delivering custom software solutions to meet your business needs. Our experts in AI development, full-stack, and web development create scalable and efficient software for enterprises and startups.",
@@ -27,5 +29,10 @@ export const metadata = {
 };
 
 export default function Layout({ children }) {
-  return children;
+  return (
+    <>
+      <ServiceSchema slug="Custom-Software" />
+      {children}
+    </>
+  );
 }
