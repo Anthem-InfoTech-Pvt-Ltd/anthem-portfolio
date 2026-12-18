@@ -51,6 +51,18 @@ export const upworkStats = [
   { value: "29", label: "Client reviews" },
 ];
 
+// Feeds the aggregateRating structured data. Upwork shows Job Success, not a
+// star average, so ratingValue is the owner-confirmed 5.0 and reviewCount
+// must match the "Client reviews" stat above.
+export const upworkRating = {
+  ratingValue: 5,
+  bestRating: 5,
+  worstRating: 1,
+  reviewCount: Number(
+    upworkStats.find((stat) => stat.label === "Client reviews")?.value
+  ),
+};
+
 export const featuredOffers = [
   {
     title: "AI Document Intelligence & RAG Systems",
