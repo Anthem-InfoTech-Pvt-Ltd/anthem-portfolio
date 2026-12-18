@@ -71,6 +71,7 @@ import FeaturedOffers from "../components/Upgrades/FeaturedOffers";
 import TechOrbit from "../components/Upgrades/TechOrbit";
 import AiTicker from "../components/Upgrades/AiTicker";
 import Script from "next/script";
+import HomeFaq from "../components/HomeFaq";
 import "./home-enhance.css";
 import "./automation-hub.css";
 import "./service-explorer.css";
@@ -163,6 +164,7 @@ export default function HomePage() {
         <CallToAction />
         <SectionDivider label="Client success" icon="fa-solid fa-trophy" />
         <HomeSuccess classOption="bg-white" />
+        <HomeFaq />
         <div style={{ display: "none" }}>
           <ContactInformation />
         </div>

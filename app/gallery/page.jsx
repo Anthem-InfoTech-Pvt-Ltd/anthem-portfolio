@@ -7,7 +7,7 @@ import ServiceHero from "@/components/ServiceHero";
 
 // Server-side SSG metadata
 export async function generateMetadata() {
-  const title = "Our Gallery ∣ Web Development & AI Projects Showcase in Chandigarh";
+  const title = "Our Gallery - Web & AI Project Showcase";
   const description =
     "Explore our gallery of innovative web, mobile, and AI software projects. See how our Chandigarh-based team delivers creative, custom software solutions that drive business success.";
 
@@ -26,7 +26,7 @@ export async function generateMetadata() {
     openGraph: {
       title,
       description,
-      url: "https://antheminfotech.com/OurWork",
+      url: "https://antheminfotech.com/gallery",
       siteName: "Anthem Infotech",
       type: "website",
       locale: "en_IN",
@@ -46,7 +46,7 @@ export async function generateMetadata() {
       images: ["/images/og-image.png"],
     },
     alternates: {
-      canonical: "https://antheminfotech.com/OurWork",
+      canonical: "https://antheminfotech.com/gallery",
     },
     robots: {
       index: true,
@@ -67,9 +67,9 @@ export default function Portfolio() {
           __html: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "CollectionPage",
-            "name": "Anthem Infotech Portfolio",
+            "name": "Anthem Infotech Gallery",
             "description": "Showcase of successful web and AI development projects",
-            "url": "https://antheminfotech.com/OurWork",
+            "url": "https://antheminfotech.com/gallery",
             "about": {
               "@type": "Thing",
               "name": "Software Development Projects",
@@ -95,7 +95,7 @@ export default function Portfolio() {
   
   
   <ServiceHero>
-    <Breadcrumb
+    <Breadcrumb titleTag="h2"
       image="/images/bg/portfoliobg.webp"
       title={`Explore Our <span class='text-color-span'>Project Gallery</span> – A Showcase of <span class='text-color-span'>Innovation & Success</span>`}
       content="Home"

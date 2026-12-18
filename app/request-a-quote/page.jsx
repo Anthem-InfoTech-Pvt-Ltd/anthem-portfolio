@@ -5,7 +5,7 @@ import RequestQuoteContainer from "../../container/RequestQuoteContainer/Request
 import ServiceHero from "../../components/ServiceHero";
 export const metadata = {
   title:
-    "Request a Free Quote | Web & AI Software Development Company – Anthem Infotech",
+    "Request a Free Quote | Web & AI Software Development",
 
   description:
     "Request a free project quote from Anthem Infotech. We deliver Web Development, AI Solutions, and Custom Software Development tailored to your business goals.",
@@ -66,7 +66,7 @@ const RequestQuote = () => {
     ]}
   /> 
       <ServiceHero>
-        <Breadcrumb
+        <Breadcrumb titleTag="h2"
           image="/images/bg/breadcrumb-bg-three.webp"
           title="Request a<span class='text-color-span'> Free Quote</span>"
           content="Home"

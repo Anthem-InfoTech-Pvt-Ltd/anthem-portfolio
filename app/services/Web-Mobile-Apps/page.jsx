@@ -30,7 +30,7 @@ const WebMobileApps = () => {
             url: "https://antheminfotech.com/",
           },
           {
-            name: "Services/Web-Mobile-Apps",
+            name: "Web Mobile Apps",
             url: "https://antheminfotech.com/services/Web-Mobile-Apps",
           },
         ]}

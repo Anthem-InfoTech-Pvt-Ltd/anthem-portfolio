@@ -9,7 +9,7 @@ import { toTitleCase } from "@/lib/titleCase";
 const allComplete = caseStudies.every(isCaseStudyComplete);
 
 export const metadata = {
-  title: "Case Studies | Anthem Infotech",
+  title: "Case Studies",
   description:
     "Real client problems, what Anthem Infotech built, the stack used, measurable results and what clients said.",
   alternates: { canonical: "https://antheminfotech.com/case-studies" },
@@ -33,7 +33,7 @@ const CaseStudiesPage = () => (
       ]}
     />
     <ServiceHero>
-      <Breadcrumb
+      <Breadcrumb titleTag="h2"
         image="/images/bg/breadcrumb-bg-three.webp"
         title="Case <span class='text-color-span'>Studies</span>"
         content="Home"
