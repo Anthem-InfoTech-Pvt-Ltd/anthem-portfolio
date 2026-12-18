@@ -49,7 +49,7 @@ const ServicePage = () => {
 
       {/* Breadcrumb */}
       <ServiceHero>
-      <Breadcrumb
+      <Breadcrumb titleTag="h2"
         image="/images/bg/breadcrumb-bg-four.webp"
         title="End-to-End Partner in <span class='text-color-span'>Developing, Scaling</span>, and <span class='text-color-span'>Transforming</span> Businesses with Technology"
         content="Home"

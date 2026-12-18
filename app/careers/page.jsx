@@ -8,7 +8,7 @@ import Script from "next/script";
 
 // Dynamic/Static metadata for SEO
 export async function generateMetadata() {
-  const title =  "Careers at Anthem Infotech | Web & AI Development Company";
+  const title =  "Careers | Web & AI Development Company in Chandigarh";
  const description = "Explore career opportunities at Anthem Infotech. Join our Web, AI, and software development teams in Chandigarh and grow your tech career."
 
 
@@ -110,7 +110,7 @@ const Career = () => {
   />
       {/* Breadcrumb */}
       <ServiceHero>
-        <Breadcrumb
+        <Breadcrumb titleTag="h2"
           image="/images/bg/breadcrumb-bg.webp"
           title="Explore <span class='text-color-span'>Career Opportunities</span> with Anthem Infotech"
           content="Home"

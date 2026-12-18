@@ -8,6 +8,7 @@ import Tilt from "react-parallax-tilt";
 
 const AlbumItemTwo = ({ data, onPreview }) => {
   const [scale] = useState(1.04);
+  const [failed, setFailed] = useState(false);
 
   useEffect(() => {
     AOS.init({
@@ -17,6 +18,8 @@ const AlbumItemTwo = ({ data, onPreview }) => {
     });
   }, []);
 
+  if (failed) return null;
+
   return (
     <>
       <Tilt scale={scale} transitionSpeed={3000}>
@@ -25,6 +28,8 @@ const AlbumItemTwo = ({ data, onPreview }) => {
             src={data.image}
             alt={data.title}
             className="gallery-img"
+            loading="lazy"
+            onError={() => setFailed(true)}
           />
 
           {/* Preview Button */}

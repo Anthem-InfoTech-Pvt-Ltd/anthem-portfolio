@@ -187,6 +187,7 @@ useEffect(()=>{
 
           <img
             src={visibleData[activeIndex].image}
+            alt={visibleData[activeIndex].title}
             style={{
               maxWidth: "85%",
               maxHeight: "85%",

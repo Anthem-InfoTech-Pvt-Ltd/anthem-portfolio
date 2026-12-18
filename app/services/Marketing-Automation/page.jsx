@@ -28,7 +28,7 @@ const MarketingAutomation = () => {
             url: "https://antheminfotech.com/",
           },
           {
-            name: "Services/Marketing-Automation",
+            name: "Marketing Automation",
             url: "https://antheminfotech.com/services/Marketing-Automation",
           },
         ]}

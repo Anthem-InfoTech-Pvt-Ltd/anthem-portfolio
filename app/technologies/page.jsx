@@ -5,7 +5,7 @@ import BreadcrumbSchema from "@/components/BreadCrumbSchema";
 import Script from "next/script";
 
 export const metadata = {
-  title: "Technologies We Use - Modern Tech Stack | Anthem Infotech",
+  title: "Technologies We Use - Modern Tech Stack",
   description: "Explore the cutting-edge technologies and modern tech stack used by Anthem Infotech. We leverage the latest frameworks, languages, and tools for Web Development, AI Solutions, and Custom Software Development.",
   keywords: [
     "Technologies",

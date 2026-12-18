@@ -31,7 +31,7 @@ const UIUXDesign = () => {
             url: "https://antheminfotech.com/",
           },
           {
-            name: "Services/UI-UX-Design",
+            name: "UI UX Design",
             url: "https://antheminfotech.com/services/UI-UX-Design",
           },
         ]}
