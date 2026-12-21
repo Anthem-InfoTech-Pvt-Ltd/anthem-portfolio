@@ -71,6 +71,7 @@ const ContactForm = () => {
             // ✅ 91 + 10 digit number (agar backend ko sirf 10 digits chahiye to data.contactnumber bhejo)
             formData.append("Number", toBackendNumber(data.contactnumber, countryRef.current));
             formData.append("Message", data.message.trim());
+            formData.append("RecaptchaToken", recaptchaToken);
 
             if (token && recaptchaToken) {
                 const response = await axios.post(
@@ -264,4 +265,4 @@ const ContactForm = () => {
     );
 };
 
-export default ContactForm;
+export default ContactForm;
