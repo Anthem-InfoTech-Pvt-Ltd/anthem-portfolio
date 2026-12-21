@@ -31,7 +31,7 @@ const OnDemandDedicatedTalent = () => {
             url: "https://antheminfotech.com/",
           },
           {
-            name: "Services/On-Demand-Dedicated-Talent",
+            name: "On Demand Dedicated Talent",
             url: "https://antheminfotech.com/services/On-Demand-Dedicated-Talent",
           },
         ]}

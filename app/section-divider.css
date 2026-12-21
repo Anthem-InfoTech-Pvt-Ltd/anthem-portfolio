@@ -1,0 +1,86 @@
+/* Divider between home sections: lines draw outward from a centred label when scrolled into view. */
+.sd {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 28px 24px;
+  background: #fff;
+}
+
+.sd-tint {
+  background: linear-gradient(180deg, #fff 0%, #f2f7fb 100%);
+}
+
+.sd-line {
+  flex: 1 1 0;
+  max-width: 360px;
+  height: 2px;
+  border-radius: 2px;
+  transform: scaleX(0);
+  transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.sd-line-l {
+  background: linear-gradient(90deg, transparent, #0e6497);
+  transform-origin: right center;
+}
+
+.sd-line-r {
+  background: linear-gradient(90deg, #34cccf, transparent);
+  transform-origin: left center;
+}
+
+.sd.is-in .sd-line {
+  transform: scaleX(1);
+}
+
+.sd-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  border: 1px solid #cfe0ec;
+  background: #f4f9fc;
+  color: #0a4a73;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: 0;
+  transform: scale(0.9);
+  transition: opacity 0.5s ease 0.15s, transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) 0.15s;
+}
+
+.sd.is-in .sd-pill {
+  opacity: 1;
+  transform: none;
+}
+
+.sd-pill i {
+  color: #34cccf;
+  font-size: 11px;
+}
+
+@media (max-width: 575px) {
+  .sd {
+    gap: 10px;
+    padding: 20px 16px;
+  }
+
+  .sd-pill {
+    padding: 7px 14px;
+    font-size: 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sd-line,
+  .sd-pill {
+    transform: none;
+    opacity: 1;
+    transition: none;
+  }
+}

@@ -8,7 +8,7 @@ import { escapeHtml } from "@/lib/escapeHtml";
 export async function generateMetadata({ searchParams }) {
   // Static SEO metadata for Industries page
   const titleTag =
-    "Industries We Serve | Custom Software & AI Solutions by Anthem Infotech";
+    "Industries We Serve - Custom Software & AI";
 
   const metaDescription =
     "Discover how Anthem Infotech delivers custom software and AI solutions across industries, helping businesses innovate and scale globally.";
@@ -16,6 +16,9 @@ export async function generateMetadata({ searchParams }) {
   return {
     title: titleTag,
     description: metaDescription,
+    alternates: {
+      canonical: "https://antheminfotech.com/Home/Industries",
+    },
     openGraph: {
       title: titleTag,
       description: metaDescription,
@@ -65,7 +68,7 @@ const IndustriesPage = async ({ searchParams }) => {
       />
 
       <ServiceHero>
-        <Breadcrumb
+        <Breadcrumb titleTag="h2"
           image="/images/Industries/industryHeader.webp"
           title={`We Work With <span class='text-color-span'>Bold Brands</span> That We <span class='text-color-span'>Believe</span> in <span class='text-color-span'>${
             industryType || ""

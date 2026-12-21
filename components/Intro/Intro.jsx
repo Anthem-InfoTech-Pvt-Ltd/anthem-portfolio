@@ -24,7 +24,8 @@ const splitWords = (html = "") => {
     .join("");
 };
 
-const Intro = ({ data }) => {
+const Intro = ({ data, headingTag = "h2" }) => {
+  const HeadingTag = headingTag;
   // Extract the image name from the path
   const imageName = data.backgroundImage;
   const backgroundImage = `${process.env.NEXT_PUBLIC_CLOUDINARY_IMAGE_BASE_URL}${imageName.startsWith('/') ? imageName : '/' + imageName}`;
@@ -106,7 +107,7 @@ const Intro = ({ data }) => {
         <div className="row row-cols-lg-1 row-cols-1">
           <div className="col align-self-center">
             <div className="intro-content mt-xl-8 mt-lg-8 mt-md-8 mt-sm-8 mt-xs-8">
-              <h1
+              <HeadingTag
                 className="title"
                 dangerouslySetInnerHTML={{ __html: splitWords(toTitleCase(data.title)) }}
               />
@@ -133,6 +134,7 @@ const Intro = ({ data }) => {
 
 Intro.propTypes = {
   data: PropTypes.object,
+  headingTag: PropTypes.oneOf(["h1", "h2"]),
 };
 
 export default Intro;

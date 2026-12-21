@@ -31,7 +31,7 @@ const AIMLDevelopment = () => {
             url: "https://antheminfotech.com/",
           },
           {
-            name: "Services/AI-Powered-Solutions",
+            name: "AI Powered Solutions",
             url: "https://antheminfotech.com/services/AI-Powered-Solutions",
           },
         ]}

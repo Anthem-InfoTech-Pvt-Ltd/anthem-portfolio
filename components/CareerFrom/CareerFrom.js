@@ -4,6 +4,8 @@ import axios from "axios";
 import React, { useRef, useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { useGoogleReCaptcha } from "react-google-recaptcha-v3"; // ✅ v3 import
+import CountryPhoneField from "@/components/PhoneField/CountryPhoneField";
+import { DEFAULT_COUNTRY, toBackendNumber, validatePhone } from "@/components/PhoneField/phone";
 import Swal from "sweetalert2";
 
 // Letters, numbers and . _ % + - before @, valid domain, TLD of 2-10 letters, no consecutive dots
@@ -16,9 +18,6 @@ const ALLOWED_TYPES = [
 ];
 
 const MAX_FILE_MB = 5; // change if your backend allows a different size
-
-// ✅ Default country code (India). Backend ko "91XXXXXXXXXX" format me jayega
-const COUNTRY_CODE = "91";
 
 const CareerForm = () => {
   const [token, setToken] = useState(null);
@@ -75,8 +74,17 @@ const CareerForm = () => {
     reset,
     setValue,
     getValues,
+    trigger,
     formState: { errors },
   } = useForm({ mode: "onBlur" });
+
+  const [country, setCountry] = useState(DEFAULT_COUNTRY);
+  const countryRef = useRef(DEFAULT_COUNTRY);
+  const handleCountryChange = (iso) => {
+    countryRef.current = iso;
+    setCountry(iso);
+    if (getValues("contactnumber")) trigger("contactnumber");
+  };
 
   const onSubmit = async (data) => {
     if (isSubmitting) return;
@@ -106,8 +114,7 @@ const CareerForm = () => {
       formData.append("file", fileInputRef.current?.files[0]);
       formData.append("Name", data.name.trim());
       formData.append("Email", data.email.trim());
-      // ✅ 91 + 10 digit number (agar backend ko sirf 10 digits chahiye to data.contactnumber bhejo)
-      formData.append("Number", `${COUNTRY_CODE}${data.contactnumber}`);
+      formData.append("Number", toBackendNumber(data.contactnumber, countryRef.current));
       formData.append("ExpYears", experienceYear);
       formData.append("ExpMonth", experienceMonth);
       formData.append("TextArea", data.message.trim());
@@ -215,67 +222,20 @@ const CareerForm = () => {
             {errors?.email && <p className="text-danger">{errors.email.message}</p>}
           </div>
 
-          {/* ✅ Contact Number: fixed +91 prefix + sirf 10 digits */}
           <div className="col-md-6 col-12 mb-6">
             <label htmlFor="contactnumber">Contact Number *</label>
-            <div style={{ display: "flex", alignItems: "stretch", gap: "2px" }}>
-              <span
-      aria-hidden="true"
-      className="textbox-border"
-      style={{
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-        width: "auto",
-        flex: "0 0 auto",
-        padding: "0 16px",
-        whiteSpace: "nowrap",
-        cursor: "default",
-        userSelect: "none",
-        borderRadius: 4,
-      
-        borderRight: "1px solid #e3e3e3",
-      }}
-    >
-      +{COUNTRY_CODE}
-    </span>
-              <input
-                id="contactnumber"
-                type="text"
-                inputMode="numeric"
-                placeholder="Enter 10 digit number"
-                className="textbox-border"
-                maxLength={10}
-                style={{ flex: 1, minWidth: 0 }}
-                onInput={(e) => {
-                  e.target.value = e.target.value.replace(/[^0-9]/g, "").slice(0, 10);
-                }}
-                onPaste={(e) => {
-                  // +91 / 91 ke saath paste kiya number bhi sahi chale
-                  e.preventDefault();
-                  let digits = e.clipboardData.getData("text").replace(/\D/g, "");
-                  if (digits.length > 10 && digits.startsWith(COUNTRY_CODE)) {
-                    digits = digits.slice(COUNTRY_CODE.length);
-                  }
-                  setValue("contactnumber", digits.slice(0, 10), {
-                    shouldValidate: true,
-                    shouldDirty: true,
-                  });
-                }}
-                {...register("contactnumber", {
-                  required: "Contact Number is required.",
-                  pattern: {
-                    value: /^[0-9]{10}$/,
-                    message: "Contact Number must be exactly 10 digits.",
-                  },
-                  validate: (value) =>
-                    !/^(\d)\1+$/.test(value) || "Please enter a valid contact number.",
-                })}
-              />
-            </div>
-            {errors?.contactnumber && (
-              <p className="text-danger">{errors.contactnumber.message}</p>
-            )}
+            <CountryPhoneField
+              id="contactnumber"
+              country={country}
+              onCountryChange={handleCountryChange}
+              setNumber={(digits) =>
+                setValue("contactnumber", digits, { shouldValidate: true, shouldDirty: true })
+              }
+              error={errors?.contactnumber?.message}
+              inputProps={register("contactnumber", {
+                validate: (value) => validatePhone(value, countryRef.current),
+              })}
+            />
           </div>
 
           <div className="col-md-6 col-12 mb-6">

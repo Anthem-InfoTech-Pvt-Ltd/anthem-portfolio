@@ -1,7 +1,19 @@
 export const metadata = {
   title: "Anthem Infotech Pvt. Ltd. | Software Product Development Company",
   description:
-    "Anthem Infotech Pvt. Ltd. is a software product development company delivering custom software, MVP development, AI solutions, and enterprise applications since 2011.",
+    "Anthem Infotech Pvt. Ltd. is a software product development company delivering AI workflow automation with n8n and Make.com, agentic AI, generative AI, custom software, MVP development, and enterprise applications since 2011.",
+  keywords: [
+    "AI workflow automation",
+    "business process automation",
+    "n8n automation",
+    "Make.com automation",
+    "agentic AI",
+    "generative AI development",
+    "AI agents",
+    "LLM integration",
+    "RAG",
+    "custom software development",
+  ],
  
   openGraph: {
     title: "Anthem Infotech Pvt. Ltd. | Software Product Development Company",
@@ -54,11 +66,16 @@ import ContactInformation from "../container/ContactInformation/ContactInformati
 import BrandContainer from "../container/Brand/BrandContainer";
 import ScrollToTop from "../components/ScrollToTop";
 import ProofBadges from "../components/Upgrades/ProofBadges";
+import SectionDivider from "../components/Upgrades/SectionDivider";
 import FeaturedOffers from "../components/Upgrades/FeaturedOffers";
-import TechMarquee from "../components/Upgrades/TechMarquee";
+import TechOrbit from "../components/Upgrades/TechOrbit";
+import AiTicker from "../components/Upgrades/AiTicker";
 import Script from "next/script";
+import HomeFaq from "../components/HomeFaq";
 import "./home-enhance.css";
+import "./automation-hub.css";
 import "./service-explorer.css";
+import "./section-divider.css";
 
 
 export default function HomePage() {
@@ -134,15 +151,20 @@ export default function HomePage() {
 
       <div>
         <IntroSlider />
+        <AiTicker />
         <ProofBadges />
-        <TechMarquee />
+        <TechOrbit />
+        <SectionDivider label="What we do best" icon="fa-solid fa-bullseye" />
         <FeaturedOffers />
+        <SectionDivider label="AI and automation" icon="fa-solid fa-wand-magic-sparkles" tint />
         <HomeAbout classOption="bg-white" />
         {/* <Funfact classOption="bg-white" /> */}
         {/* <BrandContainer classOption=" custom-background-2" /> */}
         <ServiceIconBox classOption="background-1" />
         <CallToAction />
+        <SectionDivider label="Client success" icon="fa-solid fa-trophy" />
         <HomeSuccess classOption="bg-white" />
+        <HomeFaq />
         <div style={{ display: "none" }}>
           <ContactInformation />
         </div>

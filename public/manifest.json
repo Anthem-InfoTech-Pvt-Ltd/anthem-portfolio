@@ -1,15 +1,13 @@
 {
-  "short_name": "React App",
-  "name": "Create React App Sample",
+  "short_name": "Anthem Infotech",
+  "name": "Anthem Infotech Pvt. Ltd.",
+  "description": "Software product development, AI automation and web and mobile apps from Chandigarh, India.",
   "icons": [
-    {
-      "src": "favicon.ico",
-      "sizes": "32x32",
-      "type": "image/png"
-    }
+    { "src": "/images/favicon.png", "sizes": "any", "type": "image/png", "purpose": "any" }
   ],
-  "start_url": ".",
+  "start_url": "/",
+  "scope": "/",
   "display": "standalone",
-  "theme_color": "#000000",
-  "background_color": "#ffffff"
+  "theme_color": "#030f27",
+  "background_color": "#030f27"
 }
