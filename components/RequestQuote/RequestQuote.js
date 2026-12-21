@@ -3,6 +3,8 @@ import axios from "axios";
 import React, { useRef, useState, useEffect } from "react";
 import { useGoogleReCaptcha } from "react-google-recaptcha-v3"; // ✅ v3 import
 import { useForm } from "react-hook-form";
+import CountryPhoneField from "@/components/PhoneField/CountryPhoneField";
+import { DEFAULT_COUNTRY, toBackendNumber, validatePhone } from "@/components/PhoneField/phone";
 import Swal from "sweetalert2";
 
 // Letters, numbers and . _ % + - before @, valid domain, TLD of 2-10 letters, no consecutive dots
@@ -10,9 +12,6 @@ const EMAIL_REGEX = /^(?!.*\.\.)[A-Za-z0-9][A-Za-z0-9._%+-]*@[A-Za-z0-9](?:[A-Za
 
 // Optional http(s)://, domain with TLD of 2-10 letters, optional path without spaces
 const WEBSITE_REGEX = /^(https?:\/\/)?([A-Za-z0-9-]+\.)+[A-Za-z]{2,10}(\/\S*)?$/i;
-
-// ✅ Default country code (India). Backend ko "91XXXXXXXXXX" format me jayega
-const COUNTRY_CODE = "91";
 
 const RequestQuote = () => {
   const [token, setToken] = useState(null);
@@ -32,9 +31,19 @@ const RequestQuote = () => {
     handleSubmit,
     reset,
     setValue,
+    getValues,
+    trigger,
     watch,
     formState: { errors },
   } = useForm({ mode: "onBlur" });
+
+  const [country, setCountry] = useState(DEFAULT_COUNTRY);
+  const countryRef = useRef(DEFAULT_COUNTRY);
+  const handleCountryChange = (iso) => {
+    countryRef.current = iso;
+    setCountry(iso);
+    if (getValues("contactnumber")) trigger("contactnumber");
+  };
 
   const selectedBudget = watch("budget", "");
 
@@ -58,7 +67,7 @@ const RequestQuote = () => {
           name: data.name.trim(),
           email: data.email.trim(),
           // ✅ 91 + 10 digit number (agar backend ko sirf 10 digits chahiye to data.contactnumber bhejo)
-          number: `${COUNTRY_CODE}${data.contactnumber}`,
+          number: toBackendNumber(data.contactnumber, countryRef.current),
           website: data.website?.trim() || "",
           // The API has no budget field, so it travels with the message.
           message: data.budget
@@ -179,70 +188,18 @@ const RequestQuote = () => {
               <label htmlFor="contactnumber">
                 Contact Number <span className="text-danger">*</span>
               </label>
-              <div style={{ display: "flex", alignItems: "stretch",gap:"2px" }}>
-                {/* +91 box: same textbox-border class, isliye number field jaisa hi color aur radius */}
-                <span
-                  aria-hidden="true"
-                  className="textbox-border"
-                  style={{
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    width: "auto",
-                    flex: "0 0 auto",
-                    padding: "0 16px",
-                    whiteSpace: "nowrap",
-                    cursor: "default",
-                    userSelect: "none",
-                    borderRadius: 4,
-                   
-                    borderRight: "1px solid #e3e3e3",
-                  }}
-                >
-                  +{COUNTRY_CODE}
-                </span>
-                <input
-                  id="contactnumber"
-                  type="tel"
-                  inputMode="numeric"
-                  placeholder="Enter 10 digit number"
-                  className="textbox-border"
-                  maxLength={10}
-                  style={{
-                    flex: 1,
-                    minWidth: 0,
-                    // borderTopLeftRadius: 0,
-                    // borderBottomLeftRadius: 0,
-                  }}
-                  onInput={(e) => {
-                    e.target.value = e.target.value.replace(/[^0-9]/g, "").slice(0, 10);
-                  }}
-                  onPaste={(e) => {
-                    // +91 / 91 ke saath paste kiya number bhi sahi chale
-                    e.preventDefault();
-                    let digits = e.clipboardData.getData("text").replace(/\D/g, "");
-                    if (digits.length > 10 && digits.startsWith(COUNTRY_CODE)) {
-                      digits = digits.slice(COUNTRY_CODE.length);
-                    }
-                    setValue("contactnumber", digits.slice(0, 10), {
-                      shouldValidate: true,
-                      shouldDirty: true,
-                    });
-                  }}
-                  {...register("contactnumber", {
-                    required: "Contact number is required.",
-                    pattern: {
-                      value: /^[0-9]{10}$/,
-                      message: "Contact number must be exactly 10 digits.",
-                    },
-                    validate: (value) =>
-                      !/^(\d)\1+$/.test(value) || "Please enter a valid contact number.",
-                  })}
-                />
-              </div>
-              {errors?.contactnumber && (
-                <p className="text-danger">{errors.contactnumber.message}</p>
-              )}
+              <CountryPhoneField
+                id="contactnumber"
+                country={country}
+                onCountryChange={handleCountryChange}
+                setNumber={(digits) =>
+                  setValue("contactnumber", digits, { shouldValidate: true, shouldDirty: true })
+                }
+                error={errors?.contactnumber?.message}
+                inputProps={register("contactnumber", {
+                  validate: (value) => validatePhone(value, countryRef.current),
+                })}
+              />
             </div>
 
             <div className="col-md-6 col-12 mb-6">
@@ -498,4 +455,4 @@ const RequestQuote = () => {
   );
 };
 
-export default RequestQuote;
+export default RequestQuote;

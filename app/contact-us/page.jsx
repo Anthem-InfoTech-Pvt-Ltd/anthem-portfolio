@@ -5,15 +5,16 @@ import IntroThree from "@/container/IntroSlider/IntroThree";
 import ContactInformation from "../../container/ContactInformation/ContactInformation";
 import Contactsection from "../../container/CallToAction/Contactsection";
 import GoogleMap from "../../container/Map/GoogleMap";
+import ContactFaq from "@/components/ContactFaq";
 import ServiceHero from "@/components/ServiceHero";
 import ContactFromContainer from "../../container/ContactFromContainer/ContactFromContainer";
 
 export const metadata = {
-  title: "Contact Anthem Infotech - Web Development & AI Experts in Chandigarh",
+  title: "Contact Us - Web & AI Development Experts",
   description: "Ready to start your project? Contact the leading Custom Software Development and Web Development Company in Chandigarh for a free consultation. Talk to our AI experts today! Get expert advice on Web Development, AI Solutions, and Custom Software Development.",
 
   openGraph: {
-    title: "Contact Anthem Infotech - Web Development & AI Experts in Chandigarh",
+    title: "Contact Us - Web & AI Development Experts",
     description: "Ready to start your project? Contact the leading Custom Software Development and Web Development Company in Chandigarh for a free consultation. Talk to our AI experts today!",
     url: "https://antheminfotech.com/contact-us",
     siteName: "Anthem Infotech",
@@ -30,7 +31,7 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Contact Anthem Infotech - Web Development & AI Experts in Chandigarh",
+    title: "Contact Us - Web & AI Development Experts",
     description: "Ready to start your project? Contact the leading Custom Software Development and Web Development Company in Chandigarh for a free consultation.",
     images: ["/images/og-image.png"],
   },
@@ -96,6 +97,7 @@ const ContactUs = () => {
       {/* Breadcrumb */}
       <ServiceHero>
 <Breadcrumb
+ titleTag="h2"
         image="/images/bg/breadcrumb-bg.webp"
         title="Get in Touch with Anthem Infotech"
         content="Home"
@@ -110,6 +112,7 @@ const ContactUs = () => {
       <IntroThree />
 
       <GoogleMap classOption="bg-white" />
+      <ContactFaq />
       <Contactsection classOption="bg-white" />
     </>
   );
@@ -130,11 +133,11 @@ import ContactFromContainer from "../../container/ContactFromContainer/ContactFr
 import Script from "next/script";
 
 export const metadata = {
-  title: "Contact Anthem Infotech - Web Development & AI Experts in Chandigarh",
+  title: "Contact Us - Web & AI Development Experts",
   description: "Ready to start your project? Contact the leading Custom Software Development and Web Development Company in Chandigarh for a free consultation. Talk to our AI experts today! Get expert advice on Web Development, AI Solutions, and Custom Software Development.",
 
   openGraph: {
-    title: "Contact Anthem Infotech - Web Development & AI Experts in Chandigarh",
+    title: "Contact Us - Web & AI Development Experts",
     description: "Ready to start your project? Contact the leading Custom Software Development and Web Development Company in Chandigarh for a free consultation. Talk to our AI experts today!",
     url: "https://antheminfotech.com/contact-us",
     siteName: "Anthem Infotech",
@@ -151,7 +154,7 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Contact Anthem Infotech - Web Development & AI Experts in Chandigarh",
+    title: "Contact Us - Web & AI Development Experts",
     description: "Ready to start your project? Contact the leading Custom Software Development and Web Development Company in Chandigarh for a free consultation.",
     images: ["/images/og-image.png"],
   },

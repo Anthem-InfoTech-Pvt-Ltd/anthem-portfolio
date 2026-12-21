@@ -32,7 +32,7 @@ const EnterpriseSoftware = () => {
             url: "https://antheminfotech.com/",
           },
           {
-            name: "Services/Enterprise-Software",
+            name: "Enterprise Software",
             url: "https://antheminfotech.com/services/Enterprise-Software",
           },
         ]}

@@ -7,7 +7,7 @@ import Clientsection from "../../container/CallToAction/Clientsection";
 import Script from "next/script";
 import ServiceHero from "@/components/ServiceHero";
 export const metadata = {
-  title: "Our Clients - Trusted by Leading Brands | Anthem Infotech",
+  title: "Our Clients - Trusted by Leading Brands",
   description: "Anthem Infotech is trusted by leading brands across various industries. Our clients benefit from innovative technology solutions that drive business growth and transformation. See who trusts us for Web Development, AI Solutions, and Custom Software Development.",
   keywords: [
     "Anthem Infotech Clients",
@@ -77,7 +77,7 @@ const OurClients = () => {
         url: "https://antheminfotech.com/our-clients",
       },
     ]}
-  />  <ServiceHero> <Breadcrumb
+  />  <ServiceHero> <Breadcrumb titleTag="h2"
         image="images/bg/clients.webp"
         title="<span class='text-color-span'>Trusted</span> by <span class='text-color-span'>Leading Brands</span> Across Industries"
         content="Home"

@@ -5,7 +5,8 @@ import Link from "next/link";
 import React from "react";
 import { toTitleCase } from "@/lib/titleCase";
 
-const Breadcrumb = ({ title, content, contentTwo, contentThree, image }) => {
+const Breadcrumb = ({ title, content, contentTwo, contentThree, image, titleTag = "h1" }) => {
+  const TitleTag = titleTag;
   const publicUrl = process.env.NEXT_PUBLIC_CLOUDINARY_IMAGE_BASE_URL;
 const capitalize = (text) =>
   text.charAt(0).toUpperCase() + text.slice(1);
@@ -57,10 +58,10 @@ const capitalize = (text) =>
       <div className="relative page-breadcrumb position-static " >
         <div >
            <div className="relative page-title">
-             <h1
+             <TitleTag
             className="title"
             dangerouslySetInnerHTML={{ __html: title }}
-          ></h1>
+          ></TitleTag>
            </div>
           <ul className="breadcrumb justify-content-center text-white" >
             <li>
@@ -88,6 +89,7 @@ const capitalize = (text) =>
   
 Breadcrumb.propTypes = {
   title: PropTypes.string,
+  titleTag: PropTypes.oneOf(["h1", "h2"]),
   content: PropTypes.string,
   contentTwo: PropTypes.string,
   contentThree: PropTypes.string,

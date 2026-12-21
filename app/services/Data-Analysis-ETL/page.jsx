@@ -32,7 +32,7 @@ const DataAnalysisETL = () => {
             url: "https://antheminfotech.com/",
           },
           {
-            name: "Services/Data-Analysis-ETL",
+            name: "Data Analysis ETL",
             url: "https://antheminfotech.com/services/Data-Analysis-ETL",
           },
         ]}

@@ -8,7 +8,7 @@ import ServiceHero from "../../components/ServiceHero";
 // Server-side SSG metadata
 export async function generateMetadata() {
 const title =
-  "Our Portfolio | Web & AI Development Projects by Anthem Infotech";
+  "Our Portfolio | Web & AI Development Projects";
 
 const description =
   "Explore Anthem Infotech’s portfolio of web, AI, and custom software projects showcasing innovative digital solutions for global clients.";
@@ -84,7 +84,7 @@ export default function Portfolio() {
     ]}
   /> 
   <ServiceHero>
-<Breadcrumb
+<Breadcrumb titleTag="h2"
         image="/images/bg/portfoliobg.webp"
         title={`A Glimpse Into Our Recent <span class='text-color-span'>Success Stories</span> and <span class='text-color-span'>Innovative Solutions</span>`}
         content="Home"

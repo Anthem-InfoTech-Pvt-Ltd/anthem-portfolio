@@ -25,6 +25,8 @@
     "clsx": "^2.1.1",
     "d3": "^7.9.0",
     "d3-cloud": "^1.2.7",
+    "flag-icons": "^7.9.0",
+    "libphonenumber-js": "^1.13.19",
     "next": "15.5",
     "next-auth": "^4.24.15",
     "parallax-js": "^3.1.0",

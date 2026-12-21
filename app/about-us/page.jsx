@@ -42,14 +42,14 @@ const AboutUs = ({classOption}) => {
         url: "https://antheminfotech.com/",
       },
       {
-        name: "Contact Us",
-        url: "https://antheminfotech.com/contact-us",
+        name: "About Us",
+        url: "https://antheminfotech.com/about-us",
       },
     ]}
   />
   <ServiceHero>
      {/* Breadcrumb */}
-      <Breadcrumb
+      <Breadcrumb titleTag="h2"
         image="/images/bg/breadcrumb-bg.webp"
         title="Powering  <span class='text-color-span'>Web</span> &  <span class='text-color-span'> AI Innovation</span>"
         content="Home"
