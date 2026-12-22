@@ -17,7 +17,7 @@ import { GoogleReCaptchaProvider } from 'react-google-recaptcha-v3';
 
 export default function RecaptchaProvider({ children }) {
   const siteKey = process.env.NEXT_PUBLIC_RECAPTCHA;
-  console.log('reCAPTCHA key:', siteKey);
+  // console.log('reCAPTCHA key:', siteKey);
 
   return (
     <GoogleReCaptchaProvider
