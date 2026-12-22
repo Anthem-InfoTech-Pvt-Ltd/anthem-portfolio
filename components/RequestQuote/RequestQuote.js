@@ -74,7 +74,7 @@ const RequestQuote = () => {
             ? `${data.message.trim()}\n\nBudget: ${data.budget}`
             : data.message.trim(),
           goal: goals.join(","),
-          recaptchaToken, // backend verification ke liye
+          recaptchaToken, // checked by the API before the email is sent
         };
 
         const response = await axios.post(
@@ -456,4 +456,4 @@ const RequestQuote = () => {
   );
 };
 
-export default RequestQuote;
+export default RequestQuote;
