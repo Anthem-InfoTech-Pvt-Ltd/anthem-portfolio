@@ -39,21 +39,18 @@ const ServiceSkill = ({ classOption }) => {
                   <h2 className="heading">UX Design</h2>
                   <div className="single-progress">
                     <div
-                      role="progressbar"
-                      aria-label="UX Design Progress: 81%"
-                      aria-valuenow="81"
-                      aria-valuemin="0"
-                      aria-valuemax="100"
                       data-aos="fade-right"
                       data-aos-delay="100"
                       data-aos-duration="450"
                       className="progress-bar-container"
                     >
-                      <ProgressBar
-                        className="gradient-1"
-                        now={81}
-                        label={<span>81%</span>}
-                      />
+                      <ProgressBar className="gradient-1">
+                        <ProgressBar
+                          now={81}
+                          label={<span>81%</span>}
+                          aria-label="UX Design"
+                        />
+                      </ProgressBar>
                     </div>
                   </div>
                 </div>
@@ -62,21 +59,18 @@ const ServiceSkill = ({ classOption }) => {
                   <h2 className="heading">Marketing</h2>
                   <div className="single-progress">
                     <div
-                      role="progressbar"
-                      aria-label="Marketing Progress: 72%"
-                      aria-valuenow="72"
-                      aria-valuemin="0"
-                      aria-valuemax="100"
                       data-aos="fade-right"
                       data-aos-delay="100"
                       data-aos-duration="450"
                       className="progress-bar-container"
                     >
-                      <ProgressBar
-                        className="gradient-2"
-                        now={72}
-                        label={<span>72%</span>}
-                      />
+                      <ProgressBar className="gradient-2">
+                        <ProgressBar
+                          now={72}
+                          label={<span>72%</span>}
+                          aria-label="Marketing"
+                        />
+                      </ProgressBar>
                     </div>
                   </div>
                 </div>
@@ -85,21 +79,18 @@ const ServiceSkill = ({ classOption }) => {
                   <h2 className="heading">Web Design</h2>
                   <div className="single-progress">
                     <div
-                      role="progressbar"
-                      aria-label="Web Design Progress: 81%"
-                      aria-valuenow="81"
-                      aria-valuemin="0"
-                      aria-valuemax="100"
                       data-aos="fade-right"
                       data-aos-delay="100"
                       data-aos-duration="450"
                       className="progress-bar-container"
                     >
-                      <ProgressBar
-                        className="gradient-3"
-                        now={81}
-                        label={<span>81%</span>}
-                      />
+                      <ProgressBar className="gradient-3">
+                        <ProgressBar
+                          now={81}
+                          label={<span>81%</span>}
+                          aria-label="Web Design"
+                        />
+                      </ProgressBar>
                     </div>
                   </div>
                 </div>
@@ -108,21 +99,18 @@ const ServiceSkill = ({ classOption }) => {
                   <h2 className="heading">Development</h2>
                   <div className="single-progress">
                     <div
-                      role="progressbar"
-                      aria-label="Development Progress: 81%"
-                      aria-valuenow="81"
-                      aria-valuemin="0"
-                      aria-valuemax="100"
                       data-aos="fade-right"
                       data-aos-delay="100"
                       data-aos-duration="450"
                       className="progress-bar-container"
                     >
-                      <ProgressBar
-                        className="gradient-4"
-                        now={81}
-                        label={<span>81%</span>}
-                      />
+                      <ProgressBar className="gradient-4">
+                        <ProgressBar
+                          now={81}
+                          label={<span>81%</span>}
+                          aria-label="Development"
+                        />
+                      </ProgressBar>
                     </div>
                   </div>
                 </div>
