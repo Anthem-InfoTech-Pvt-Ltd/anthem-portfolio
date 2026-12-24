@@ -1,9 +1,9 @@
 'use client';
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import AOS from "aos";
 import ProgressBar from "react-bootstrap/ProgressBar";
 import SectionTitleTwo from '../SectionTitles/SectionTitleTwo';
-import Tilt from 'react-parallax-tilt';
+import TiltCard from '../Motion/TiltCard';
 
 const HomeSuccess = ({ classOption }) => {
     const [scale] = useState(1.04);
@@ -17,24 +17,6 @@ const HomeSuccess = ({ classOption }) => {
         { label: "Mobile Applications", now: 80, percent: 90, className: "gradient-1" },
         { label: "Data ETL & Dashboards", now: 90, percent: 97, className: "gradient-2" },
     ];
-
-    // ✅ Images load hone ke baad page ki height badalti hai, to AOS ko positions dobara calculate karwao
-    useEffect(() => {
-        const refresh = () => AOS.refreshHard();
-
-        // Mount ke turant baad, aur thodi der baad (images/layout settle hone ke liye)
-        const t1 = setTimeout(refresh, 100);
-        const t2 = setTimeout(refresh, 800);
-
-        // Poora page (images, fonts) load hone ke baad
-        window.addEventListener("load", refresh);
-
-        return () => {
-            clearTimeout(t1);
-            clearTimeout(t2);
-            window.removeEventListener("load", refresh);
-        };
-    }, []);
 
     // ✅ Lazy images load hone par bhi refresh (layout shift ke liye)
     const handleImageLoad = () => AOS.refresh();
@@ -59,24 +41,24 @@ const HomeSuccess = ({ classOption }) => {
           style={{ position: "relative", overflow: "hidden", marginBottom: "0" }}
         >
           <div className="about-image">
-            <Tilt scale={scale} transitionSpeed={4000}>
+            <TiltCard scale={scale} transitionSpeed={4000}>
               <img
                 src={`${process.env.NEXT_PUBLIC_CLOUDINARY_IMAGE_BASE_URL}/images/skill/skill-1.webp`}
                 alt="skill-1"
                 loading="lazy"
                 onLoad={handleImageLoad}
               />
-            </Tilt>
+            </TiltCard>
           </div>
           <div className="about-image">
-            <Tilt scale={scale} transitionSpeed={4000}>
+            <TiltCard scale={scale} transitionSpeed={4000}>
               <img
                 src={`${process.env.NEXT_PUBLIC_CLOUDINARY_IMAGE_BASE_URL}/images/skill/skill-2.webp`}
                 alt="skill-2"
                 loading="lazy"
                 onLoad={handleImageLoad}
               />
-            </Tilt>
+            </TiltCard>
           </div>
         </div>
       </div>

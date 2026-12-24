@@ -1,19 +1,20 @@
-import "bootstrap/dist/css/bootstrap.min.css";
-import "@fortawesome/fontawesome-free/css/all.min.css";
+// The order of these imports is part of the design: later files win over earlier ones.
+// next.config.mjs sets cssChunking: "strict" so the build keeps this exact order.
+import "./assets/css/custom.css";
+import "./globals.css";
+import "./theme.css";
+import "@/components/FooterComponent/footer.css";
+import "./assets/css/fa/icons.css";
 import "swiper/css";
 import "swiper/css/pagination";
-import "aos/dist/aos.css";
 import "react-modal-video/scss/modal-video.scss";
-import "./assets/scss/style.scss";
-import "./assets/css/custom.css";
-import "./assets/css/plugins/animate.css";
-import "./globals.css";
+import "aos/dist/aos.css";
+import "./assets/scss/style.scss"; // includes Bootstrap
+import "./assets/css/animations.css";
 import "./motion.css";
-import "./theme.css";
 import { Mulish, Rubik } from "next/font/google";
-import Script from "next/script";
+import Analytics from "@/components/Analytics";
 import LayoutWrapper from "@/components/LayoutWrapper";
-import RecaptchaProvider from "@/components/RecaptchaProvider";
 import AosInit from "@/components/AosInit";
 import MotionLayer from "@/components/Motion/MotionLayer";
 import { organizationGraph } from "@/lib/schema";
@@ -92,7 +93,6 @@ export default function RootLayout({ children }) {
     >
       <head>
         <link rel="preconnect" href="https://res.cloudinary.com" crossOrigin="" />
-        <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
         <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM-readable site summary" />
         <script
           type="application/ld+json"
@@ -105,24 +105,10 @@ export default function RootLayout({ children }) {
         </a>
         <noscript>You need to enable JavaScript to run this app.</noscript>
 
-        <Script
-          src="https://www.googletagmanager.com/gtag/js?id=G-YGDQN3RN6W"
-          strategy="lazyOnload"
-        />
-        <Script id="google-analytics" strategy="lazyOnload">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('config', 'G-YGDQN3RN6W');
-          `}
-        </Script>
-
+        <Analytics />
         <AosInit />
         <MotionLayer />
-        <RecaptchaProvider>
-          <LayoutWrapper>{children}</LayoutWrapper>
-        </RecaptchaProvider>
+        <LayoutWrapper>{children}</LayoutWrapper>
       </body>
     </html>
   );

@@ -16,8 +16,6 @@ import re
 
 from fontTools import subset
 
-import utils.transport
-import utils.session
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CSS = os.path.join(ROOT, "node_modules/@fortawesome/fontawesome-free/css/all.min.css")
 SRC_FONT = os.path.join(ROOT, "node_modules/@fortawesome/fontawesome-free/webfonts/fa-solid-900.woff2")

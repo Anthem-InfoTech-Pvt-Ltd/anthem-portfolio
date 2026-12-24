@@ -40,7 +40,7 @@ const IntroSlider = ({ classOption = "" }) => {
         {IntroData &&
           IntroData.map((single, index) => (
             <SwiperSlide key={index}>
-              <Intro data={single} headingTag={index === 0 ? "h1" : "h2"} />
+              <Intro data={single} headingTag={index === 0 ? "h1" : "h2"} priority={index === 0} />
             </SwiperSlide>
           ))}
       </SwiperSlider>
