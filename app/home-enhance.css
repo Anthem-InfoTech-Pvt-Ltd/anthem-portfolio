@@ -187,3 +187,10 @@
     transition: none;
   }
 }
+
+/* Skip layout, paint and animations for sections until they come near the screen.
+   The first two children (hero and ticker) are visible on load. */
+.home-sections > :nth-child(n + 3) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 700px;
+}

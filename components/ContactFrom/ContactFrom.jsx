@@ -2,7 +2,7 @@
 
 import axios from 'axios';
 import React, { useRef, useState, useEffect } from 'react';
-import { useGoogleReCaptcha } from 'react-google-recaptcha-v3'; // ✅ v3 import
+import { useRecaptcha } from "@/lib/useRecaptcha";
 import { useForm } from "react-hook-form";
 import CountryPhoneField from "@/components/PhoneField/CountryPhoneField";
 import { DEFAULT_COUNTRY, toBackendNumber, validatePhone } from "@/components/PhoneField/phone";
@@ -17,7 +17,7 @@ const ContactForm = () => {
     useEffect(() => {
         setToken(localStorage.getItem("token"));
     }, []);
-    const { executeRecaptcha } = useGoogleReCaptcha(); // ✅ v3 hook
+    const { executeRecaptcha } = useRecaptcha(); // ✅ v3 hook
 
     // color body 
     useEffect(() => {
