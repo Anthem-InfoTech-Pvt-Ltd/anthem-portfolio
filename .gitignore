@@ -49,4 +49,3 @@ temp_interactive_push.bat
 .env.*.local
 dev_out.txt
 .env
-.env.local
