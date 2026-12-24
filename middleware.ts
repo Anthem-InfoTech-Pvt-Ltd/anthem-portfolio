@@ -1,28 +1,5 @@
 
 
-// import { NextResponse } from "next/server";
-
-// export function middleware(req) {
-//   const url = req.nextUrl;
-
-//   // ✅ Stamp pathname for root layout to read
-//   const response = NextResponse.next();
-//   response.headers.set("x-pathname", url.pathname);
-
-//   if (url.pathname === "/Career") {
-//     return NextResponse.redirect(
-//       new URL("/careers", req.url),
-//       301
-//     );
-//   }
-
-//   return response;
-// }
-
-// export const config = {
-//   matcher: ["/((?!_next/static|_next/image|favicon.ico).*)"],
-// };
-
 import { NextResponse } from "next/server";
 import { getToken } from "next-auth/jwt";
 

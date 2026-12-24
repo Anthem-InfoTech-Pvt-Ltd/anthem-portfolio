@@ -11,7 +11,7 @@ async function proxy(req, { params }) {
   }
 
   const adminToken = process.env.ADMIN_SECRET_TOKEN;
-  const backend = process.env.CHAT_API_URL || process.env.NEXT_PUBLIC_CHAT_API_URL;
+  const backend = process.env.CANONICAL_URL || process.env.NEXT_PUBLIC_CANONICAL_URL;
   if (!adminToken || !backend) {
     return NextResponse.json({ error: "Admin API is not configured" }, { status: 503 });
   }
@@ -30,7 +30,7 @@ async function proxy(req, { params }) {
   }
 
   try {
-    const upstream = await fetch(`${backend}/api/admin/${path[0]}`, {
+    const upstream = await fetch(`${backend}/api/chatbot/admin/${path[0]}`, {
       method: req.method,
       headers: { "Content-Type": "application/json", "x-admin-token": adminToken },
       body: body || undefined,

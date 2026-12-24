@@ -193,9 +193,9 @@ export default function Chatbot() {
 
       try {
         const allMessages = [...messages, userMessage].slice(-MAX_HISTORY_MESSAGES);
-        const API_URL = process.env.NEXT_PUBLIC_CHAT_API_URL;
+        const API_URL = process.env.NEXT_PUBLIC_CANONICAL_URL;
         if (!API_URL) throw new Error("Chat service is not configured");
-        const response = await fetch(`${API_URL}/api/chat`, {
+        const response = await fetch(`${API_URL}/api/chatbot/chat`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
