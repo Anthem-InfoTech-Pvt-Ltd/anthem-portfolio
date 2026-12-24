@@ -58,12 +58,9 @@ export const metadata = {
 
 import IntroSlider from "../container/IntroSlider/IntroSlider";
 import HomeAbout from "../components/About/HomeAbout.jsx";
-import Funfact from "../container/Funfact/Funfact";
 import ServiceIconBox from "../container/service/ServiceIconBox";
 import HomeSuccess from "../components/Success/HomeSuccess.jsx";
 import CallToAction from "../container/CallToAction/CallToAction";
-import ContactInformation from "../container/ContactInformation/ContactInformation";
-import BrandContainer from "../container/Brand/BrandContainer";
 import ScrollToTop from "../components/ScrollToTop";
 import ProofBadges from "../components/Upgrades/ProofBadges";
 import SectionDivider from "../components/Upgrades/SectionDivider";
@@ -149,7 +146,7 @@ export default function HomePage() {
         }}
       />
 
-      <div>
+      <div className="home-sections">
         <IntroSlider />
         <AiTicker />
         <ProofBadges />
@@ -165,9 +162,6 @@ export default function HomePage() {
         <SectionDivider label="Client success" icon="fa-solid fa-trophy" />
         <HomeSuccess classOption="bg-white" />
         <HomeFaq />
-        <div style={{ display: "none" }}>
-          <ContactInformation />
-        </div>
 
         {/* <ContactInformation classOption="bg-white" />      */}
       </div>

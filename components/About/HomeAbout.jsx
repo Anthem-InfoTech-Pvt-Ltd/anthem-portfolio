@@ -1,19 +1,17 @@
 'use client'
 
-import { useState, useRef, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { useInView } from "react-intersection-observer";
 import AnimatedNumber from "../CounterUp/AnimatedNumber";
 import SectionTitle from '../SectionTitles/SectionTitle';
 import SectionTitleTwo from '../SectionTitles/SectionTitleTwo';
-import Tilt from 'react-parallax-tilt';
-import Parallax from 'parallax-js';
+import TiltCard from '../Motion/TiltCard';
 import AutomationHub from "../Upgrades/AutomationHub";
 import AiTermChips from "../Upgrades/AiTermChips";
 
 
 const HomeAbout = ({ classOption }) => {
   const [scale] = useState(1.04);
-  const sceneEl = useRef(null);
   const [didViewCountUp, setDidViewCountUp] = useState(false);
  
 
@@ -30,13 +28,6 @@ const HomeAbout = ({ classOption }) => {
       setDidViewCountUp(true);
     }
   }, [clientsInView, projectsInView, didViewCountUp]);
-
-  useEffect(() => {
-    if (!sceneEl.current) return;
-    const parallaxInstance = new Parallax(sceneEl.current, { relativeInput: true });
-    parallaxInstance.enable();
-    return () => parallaxInstance.disable();
-  }, []);
 
   const aboutImage1 = `${process.env.NEXT_PUBLIC_CLOUDINARY_IMAGE_BASE_URL}/images/about/home-one-about/home_agency_about_1.webp`;
   const aboutImage2 = `${process.env.NEXT_PUBLIC_CLOUDINARY_IMAGE_BASE_URL}/images/about/home-one-about/home_agency_about_2.webp`;
@@ -58,15 +49,15 @@ const HomeAbout = ({ classOption }) => {
           <div className="col-xl-7 col-lg-6 col-12">
             <div className="about-image-area">
               <div className="about-image">
-                <Tilt scale={scale} transitionSpeed={4000}>
+                <TiltCard scale={scale} transitionSpeed={4000}>
                   <img src={aboutImage1} alt="home_agency_about" loading="lazy" />
-                </Tilt>
+                </TiltCard>
               </div>
 
               <div className="about-image ">
-                <Tilt scale={scale} transitionSpeed={4000}>
+                <TiltCard scale={scale} transitionSpeed={4000}>
                   <img src={aboutImage2} alt="home_agency_about" loading="lazy" />
-                </Tilt>
+                </TiltCard>
               </div>
 
               <div className="he-chip he-chip-a" aria-hidden="true">

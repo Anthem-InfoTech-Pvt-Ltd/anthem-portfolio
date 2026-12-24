@@ -112,7 +112,7 @@ function MessageBubble({ message }) {
             lineHeight: 1.65,
             wordBreak: "break-word",
             boxShadow: "0 2px 12px rgba(99,102,241,0.25)",
-            fontFamily: '"Open Sans", sans-serif',
+            fontFamily: 'var(--font-mulish), sans-serif',
           }}
           dangerouslySetInnerHTML={{ __html: parseMarkdown(message.content) }}
         />
@@ -133,7 +133,7 @@ function MessageBubble({ message }) {
           lineHeight: 1.65,
           wordBreak: "break-word",
           border: "1px solid #e2e8f0",
-          fontFamily: '"Open Sans", sans-serif',
+          fontFamily: 'var(--font-mulish), sans-serif',
         }}
         dangerouslySetInnerHTML={{ __html: parseMarkdown(message.content) }}
       />
@@ -245,8 +245,6 @@ export default function Chatbot() {
   return (
     <>
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600&display=swap');
-
         @keyframes anthemSlideUp {
           from { opacity: 0; transform: translateY(8px); }
           to   { opacity: 1; transform: translateY(0); }
@@ -281,7 +279,7 @@ export default function Chatbot() {
           flex-direction: column !important;
           gap: 12px !important;
           pointer-events: none !important;
-          font-family: "Open Sans", sans-serif !important;
+          font-family: var(--font-mulish), sans-serif !important;
         }
         .anthem-chat-wrapper > * {
           pointer-events: all !important;
@@ -348,7 +346,7 @@ export default function Chatbot() {
         .anthem-textarea {
           flex: 1;
           resize: none;
-          font-family: "Open Sans", sans-serif;
+          font-family: var(--font-mulish), sans-serif;
           font-size: 13px;
           line-height: 1.5;
           color: #1e293b;
@@ -380,7 +378,7 @@ export default function Chatbot() {
           cursor: pointer;
           white-space: nowrap;
           transition: all 0.15s ease;
-          font-family: "Open Sans", sans-serif;
+          font-family: var(--font-mulish), sans-serif;
           font-weight: 500;
         }
         .anthem-quick-btn:hover:not(:disabled) {

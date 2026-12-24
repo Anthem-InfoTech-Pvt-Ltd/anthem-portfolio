@@ -45,6 +45,7 @@ const nextConfig = {
   compress: true,
   poweredByHeader: false,
   experimental: {
+    cssChunking: "strict", // keep the import order from app/layout.js
     optimizePackageImports: [
       "react-bootstrap",
       "reactstrap",

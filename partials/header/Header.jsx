@@ -2,7 +2,6 @@
 
 import { Fragment, useState, useEffect, useCallback, memo } from "react";
 
-import axios from "axios";
 import NewNavBar from "@/components/NavBar/newNavBar";
 import MobileMenu from "@/components/NavBar/MobileMenu";
 import MainSearch from "@/components/NavBar/MainSearch";
@@ -65,8 +64,10 @@ const Header = () => {
   useEffect(() => {
     const fetchToken = async () => {
       try {
-        const response = await axios.post("/api/token");
-        localStorage.setItem("token", response.data.token);
+        const response = await fetch("/api/token", { method: "POST" });
+        if (!response.ok) throw new Error(`Token request failed (${response.status})`);
+        const { token } = await response.json();
+        localStorage.setItem("token", token);
       } catch (error) {
         console.error(error);
       }
