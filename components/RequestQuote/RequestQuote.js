@@ -1,7 +1,7 @@
 "use client";
 import axios from "axios";
 import React, { useRef, useState, useEffect } from "react";
-import { useGoogleReCaptcha } from "react-google-recaptcha-v3"; // ✅ v3 import
+import { useRecaptcha } from "@/lib/useRecaptcha";
 import { useForm } from "react-hook-form";
 import CountryPhoneField from "@/components/PhoneField/CountryPhoneField";
 import { DEFAULT_COUNTRY, toBackendNumber, validatePhone } from "@/components/PhoneField/phone";
@@ -16,7 +16,7 @@ const WEBSITE_REGEX = /^(https?:\/\/)?([A-Za-z0-9-]+\.)+[A-Za-z]{2,10}(\/\S*)?$/
 const RequestQuote = () => {
   const [token, setToken] = useState(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const { executeRecaptcha } = useGoogleReCaptcha(); // ✅ v3 hook
+  const { executeRecaptcha } = useRecaptcha(); // ✅ v3 hook
   // ✅ recaptchaToken, recaptchaRef, onRecaptchaChange — sab hata diye
 
   useEffect(() => {
