@@ -6,7 +6,7 @@ export const dynamic = "force-dynamic";
 import { NextResponse } from "next/server";
 import { getConnection } from "@/lib/chatbot/db";
 import sql from "mssql";
-import { upsertQdrant, deleteFromQdrant } from "@/lib/qdrant";
+import { upsertQdrant, deleteFromQdrant } from "@/lib/chatbot/qdrant";
 
 const allowedOrigins = process.env.CANONICAL_URL?.split(",") || [];
 
