@@ -58,7 +58,8 @@ const CountUp = ({ value, className }) => {
   }, [value]);
 
   return (
-    <span ref={ref} className={className} aria-label={value}>
+    <span ref={ref} className={className}>
+      <span className="visually-hidden">{value}</span>
       <span aria-hidden="true">{text}</span>
     </span>
   );

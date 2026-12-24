@@ -24,7 +24,7 @@ const splitWords = (html = "") => {
     .join("");
 };
 
-const Intro = ({ data, headingTag = "h2" }) => {
+const Intro = ({ data, headingTag = "h2", priority = false }) => {
   const HeadingTag = headingTag;
   // Extract the image name from the path
   const imageName = data.backgroundImage;
@@ -97,7 +97,9 @@ const Intro = ({ data, headingTag = "h2" }) => {
         className="hero-bg-img"
         fill
         style={{ objectFit: "cover", zIndex: -1 }}
-        priority
+        sizes="100vw"
+        priority={priority}
+        fetchPriority={priority ? "high" : "low"}
       />
 
       <div className="hero-fx" aria-hidden="true" />
@@ -135,6 +137,7 @@ const Intro = ({ data, headingTag = "h2" }) => {
 Intro.propTypes = {
   data: PropTypes.object,
   headingTag: PropTypes.oneOf(["h1", "h2"]),
+  priority: PropTypes.bool,
 };
 
 export default Intro;

@@ -3,7 +3,7 @@
 import axios from "axios";
 import React, { useRef, useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
-import { useGoogleReCaptcha } from "react-google-recaptcha-v3"; // ✅ v3 import
+import { useRecaptcha } from "@/lib/useRecaptcha";
 import CountryPhoneField from "@/components/PhoneField/CountryPhoneField";
 import { DEFAULT_COUNTRY, toBackendNumber, validatePhone } from "@/components/PhoneField/phone";
 import Swal from "sweetalert2";
@@ -23,7 +23,7 @@ const CareerForm = () => {
   const [token, setToken] = useState(null);
   const [fileName, setFileName] = useState("");
   const fileInputRef = useRef(null);
-  const { executeRecaptcha } = useGoogleReCaptcha(); // ✅ v3 hook
+  const { executeRecaptcha } = useRecaptcha(); // ✅ v3 hook
 
   useEffect(() => {
     if (typeof window !== "undefined") {

@@ -10,7 +10,8 @@
     "dev": "node init && next dev --turbopack",
     "build": "node init && next build",
     "start": "node init && node app.js",
-    "start:next": "node init && next start"
+    "start:next": "node init && next start",
+    "icons": "node scripts/build-icon-subset.mjs"
   },
   "dependencies": {
     "@fortawesome/fontawesome-free": "^7.1.0",
@@ -58,7 +59,9 @@
     "vivus": "^0.4.6"
   },
   "devDependencies": {
+    "@fullhuman/postcss-purgecss": "^6.0.0",
     "@tailwindcss/postcss": "^4",
+    "subset-font": "^2.10.0",
     "tailwindcss": "^4"
   },
   "overrides": {
