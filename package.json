@@ -7,7 +7,7 @@
     "node": ">=18.17.0"
   },
   "scripts": {
-    "dev": "node init && next dev --turbopack",
+    "dev": "node init && next dev",
     "build": "node init && next build",
     "start": "node init && node app.js",
     "start:next": "node init && next start",
