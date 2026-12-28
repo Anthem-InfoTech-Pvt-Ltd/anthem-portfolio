@@ -26,7 +26,7 @@ const capitalize = (text) =>
         data-parallax="0.3"
         data-ps="1.35"
         aria-hidden="true"
-        style={{ backgroundImage: `url(${publicUrl}/${image})`, "--ps": 1.35 }}
+        style={{ backgroundImage: `url(${publicUrl}/${image?.replace(/^\/+/, "")})`, "--ps": 1.35 }}
       />
        {/* ✅ Mobile styles */}
       <style>

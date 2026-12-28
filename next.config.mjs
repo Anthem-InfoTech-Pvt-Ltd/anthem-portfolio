@@ -11,12 +11,9 @@ const nextConfig = {
   env: {
     NEXT_PUBLIC_API_URL:
       process.env.NEXT_PUBLIC_API_URL ?? "https://anthemwebsiteapi.workanthem.com",
-    NEXT_PUBLIC_CLOUDINARY_IMAGE_BASE_URL:
-      process.env.NEXT_PUBLIC_CLOUDINARY_IMAGE_BASE_URL ??
-      "https://res.cloudinary.com/dzmfvr3dm/image/upload",
-    NEXT_PUBLIC_CLOUDINARY_VIDEO_BASE_URL:
-      process.env.NEXT_PUBLIC_CLOUDINARY_VIDEO_BASE_URL ??
-      "https://res.cloudinary.com/dzmfvr3dm/video/upload",
+    // Empty = images are served from the local /public folder.
+    NEXT_PUBLIC_CLOUDINARY_IMAGE_BASE_URL: "",
+    NEXT_PUBLIC_CLOUDINARY_VIDEO_BASE_URL: "",
     NEXT_PUBLIC_CLOUDINARY_GalleryIMAGE_BASE_URL:
       process.env.NEXT_PUBLIC_CLOUDINARY_GalleryIMAGE_BASE_URL ??
       "https://res.cloudinary.com/dzmfvr3dm/image/upload/images/gallery",

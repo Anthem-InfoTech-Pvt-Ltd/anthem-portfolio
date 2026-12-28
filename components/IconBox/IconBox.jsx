@@ -6,7 +6,7 @@ import Link from "next/link";
 
 const IconBox = ({ data, classOption }) => {
     const iconName = data.icon;
-    const iconUrl = `${process.env.NEXT_PUBLIC_CLOUDINARY_IMAGE_BASE_URL}/${iconName}`;
+    const iconUrl = `${process.env.NEXT_PUBLIC_CLOUDINARY_IMAGE_BASE_URL}/${iconName?.replace(/^\/+/, "")}`;
 
     useEffect(() => {
         const equalizeHeights = () => {
@@ -76,4 +76,3 @@ IconBox.defaultProps = {
 };
 
 export default IconBox;
-
