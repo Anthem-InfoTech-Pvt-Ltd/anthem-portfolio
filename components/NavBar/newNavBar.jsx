@@ -240,7 +240,7 @@ function NewNavBar() {
                                                     <Tilt scale={scale} transitionSpeed={4000}>
                                                         <Link href="/services/Custom-Software" className="mega-tile-link">
                                                             <img
-                                                                src={imgUrl("/images/mega-menu/Custom-Software/Content.svg")}
+                                                                src={imgUrl("/images/mega-menu/Custom-software/Content.svg")}
                                                                 className="custom-svg"
                                                                 alt="Content Management System"
                                                             />
@@ -252,7 +252,7 @@ function NewNavBar() {
                                                     <Tilt scale={scale} transitionSpeed={4000}>
                                                         <Link href="/services/Custom-Software" className="mega-tile-link">
                                                             <img
-                                                                src={imgUrl("/images/mega-menu/Custom-Software/business-briefcase-thin.svg")}
+                                                                src={imgUrl("/images/mega-menu/Custom-software/business-briefcase-thin.svg")}
                                                                 className="custom-svg"
                                                                 alt="Business Process Management"
                                                             />
@@ -264,7 +264,7 @@ function NewNavBar() {
                                                     <Tilt scale={scale} transitionSpeed={4000}>
                                                         <Link href="/services/Custom-Software" className="mega-tile-link">
                                                             <img
-                                                                src={imgUrl("/images/mega-menu/Custom-Software/HumanResourceManagement.svg")}
+                                                                src={imgUrl("/images/mega-menu/Custom-software/HumanResourceManagement.svg")}
                                                                 className="custom-svg"
                                                                 alt="Human Resource Management"
                                                             />
@@ -277,7 +277,7 @@ function NewNavBar() {
                                                         <Link href="/services/Custom-Software" className="mega-tile-link">
                                                             <img
                                                                 src={imgUrl(
-                                                                    "/images/mega-menu/Custom-Software/inventory.svg"
+                                                                    "/images/mega-menu/Custom-software/inventory.svg"
                                                                 )}
                                                                 className="custom-svg"
                                                                 alt="Inventory Management"
@@ -293,7 +293,7 @@ function NewNavBar() {
                                                         <Link href="/services/Custom-Software" className="mega-tile-link">
                                                             <img
                                                                 src={imgUrl(
-                                                                    "/images/mega-menu/Custom-Software/customer-service-agent-thin.svg"
+                                                                    "/images/mega-menu/Custom-software/customer-service-agent-thin.svg"
                                                                 )}
                                                                 className="custom-svg"
                                                                 alt="Customer Relationship Management"
@@ -308,7 +308,7 @@ function NewNavBar() {
                                                         <Link href="/services/Custom-Software" className="mega-tile-link">
                                                             <img
                                                                 src={imgUrl(
-                                                                    "/images/mega-menu/Custom-Software/financial-gain.svg"
+                                                                    "/images/mega-menu/Custom-software/financial-gain.svg"
                                                                 )}
                                                                 className="custom-svg"
                                                                 alt="Financial Systems"
@@ -322,7 +322,7 @@ function NewNavBar() {
                                                         <Link href="/services/Custom-Software" className="mega-tile-link">
                                                             <img
                                                                 src={imgUrl(
-                                                                    "/images/mega-menu/Custom-Software/truck.svg"
+                                                                    "/images/mega-menu/Custom-software/truck.svg"
                                                                 )}
                                                                 className="custom-svg"
                                                                 alt="Logistics Management"
@@ -336,7 +336,7 @@ function NewNavBar() {
                                                         <Link href="/services/Custom-Software" className="mega-tile-link">
                                                             <img
                                                                 src={imgUrl(
-                                                                    "/images/mega-menu/Custom-Software/supply-chain-optimization-02.svg"
+                                                                    "/images/mega-menu/Custom-software/supply-chain-optimization-02.svg"
                                                                 )}
                                                                 className="custom-svg"
                                                                 alt="Supply Chain Management (SCM)"
