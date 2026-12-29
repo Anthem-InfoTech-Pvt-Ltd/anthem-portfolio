@@ -4,6 +4,7 @@ import { NextResponse } from "next/server";
 import { searchQdrant } from "@/lib/chatbot/qdrant";
 import { buildSystemPrompt } from "@/lib/chatbot/prompt";
 import { sendUnansweredEmail } from "@/lib/chatbot/sendEmail";
+import { rateLimit, getClientIp } from "@/lib/chatbot/rateLimit";
 
 // ✅ CORS setup
 // Ye origins hamesha allowed rahengi, env set ho ya na ho
@@ -52,14 +53,36 @@ export async function POST(req) {
   const origin = req.headers.get("origin") || "";
 
   try {
-    const { messages } = await req.json();
+    const limit = rateLimit(`chat:${getClientIp(req)}`, { limit: 20, windowMs: 60_000 });
+    if (!limit.allowed) {
+      return NextResponse.json(
+        { error: "Too many requests. Please try again shortly." },
+        { status: 429, headers: { ...getCorsHeaders(origin), "Retry-After": String(limit.retryAfter) } }
+      );
+    }
 
-    if (!messages || !Array.isArray(messages)) {
+    const body = await req.json().catch(() => null);
+    const rawMessages = body?.messages;
+
+    if (!Array.isArray(rawMessages) || rawMessages.length === 0 || rawMessages.length > 50) {
       return NextResponse.json(
         { error: "Invalid request body" },
         { status: 400, headers: getCorsHeaders(origin) }
       );
     }
+
+    // Only plain user/assistant text is accepted; clients cannot inject system turns.
+    const messages = rawMessages
+      .filter((m) => m && typeof m.content === "string" && (m.role === "user" || m.role === "assistant"))
+      .map((m) => ({ role: m.role, content: m.content.slice(0, 2000) }));
+
+    if (messages.length === 0) {
+      return NextResponse.json(
+        { error: "Invalid request body" },
+        { status: 400, headers: getCorsHeaders(origin) }
+      );
+    }
+
 
     const apiKey = process.env.GROQ_API_KEY;
     if (!apiKey) {
@@ -106,10 +129,11 @@ Respond only with a JSON object: {"answer": "your reply", "unanswered": true or 
     });
 
     if (!response.ok) {
-      const error = await response.json();
+      const upstream = await response.json().catch(() => ({}));
+      console.error("Groq API error:", response.status, upstream?.error?.message);
       return NextResponse.json(
-        { error: error.error?.message || "API error" },
-        { status: response.status, headers: getCorsHeaders(origin) }
+        { error: "The assistant is temporarily unavailable." },
+        { status: response.status === 429 ? 429 : 502, headers: getCorsHeaders(origin) }
       );
     }
 
@@ -136,7 +160,7 @@ Respond only with a JSON object: {"answer": "your reply", "unanswered": true or 
 
     // ✅ Only send email when the model explicitly flagged it as unanswered
     if (isUnanswered && lastUserMsg?.content?.length > 10) {
-      console.log("📧 Sending unanswered email for:", lastUserMsg.content);
+
       // ✅ Fire immediately without awaiting
       await sendUnansweredEmail(lastUserMsg.content).catch((err) =>
         console.error("Email failed:", err.message)

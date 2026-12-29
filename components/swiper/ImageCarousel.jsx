@@ -5,7 +5,7 @@ import Image from 'next/image';
 import 'swiper/css';
 import 'swiper/css/pagination';
 import 'swiper/css/navigation';
-import { Autoplay, Pagination, Navigation } from 'swiper';
+import { Autoplay, Pagination, Navigation } from 'swiper/modules';
 import 'bootstrap/dist/css/bootstrap.min.css';
 
 const ImageCarousel = ({ imageUrls }) => {

@@ -10,7 +10,7 @@ import "swiper/css/navigation";
 import "swiper/css/autoplay";
 import "swiper/css/effect-fade";
 
-import { Navigation, Autoplay, EffectFade } from "swiper";
+import { Navigation, Autoplay, EffectFade } from "swiper/modules";
 
 const IntroSlider = ({ classOption = "" }) => {
   const swiperOption = {
