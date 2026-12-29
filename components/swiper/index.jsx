@@ -4,7 +4,7 @@ import { forwardRef } from "react";
 import PropTypes from "prop-types";
 import cn from "clsx";
 import { Swiper as SwiperReact, SwiperSlide } from "swiper/react";
-import { Navigation, Pagination, Autoplay, A11y } from "swiper";
+import { Navigation, Pagination, Autoplay, A11y } from "swiper/modules";
 
 
 const SwiperSlider = forwardRef(

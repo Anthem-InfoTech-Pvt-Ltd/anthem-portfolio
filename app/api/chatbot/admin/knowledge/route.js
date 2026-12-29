@@ -5,6 +5,8 @@ export const dynamic = "force-dynamic";
 
 import { NextResponse } from "next/server";
 import { getConnection } from "@/lib/chatbot/db";
+import { isAuthorizedRequest } from "@/lib/chatbot/adminToken";
+
 
 const allowedOrigins = process.env.CANONICAL_URL?.split(",") || [];
 
@@ -17,10 +19,7 @@ function getCorsHeaders(origin) {
   };
 }
 
-function isAuthorized(req) {
-  const token = req.headers.get("x-admin-token");
-  return token === process.env.ADMIN_SECRET_TOKEN;
-}
+const isAuthorized = isAuthorizedRequest;
 
 export async function OPTIONS(req) {
   const origin = req.headers.get("origin") || "";

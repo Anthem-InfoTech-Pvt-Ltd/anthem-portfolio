@@ -73,8 +73,8 @@ export const featuredOffers = [
     kicker: "AI & automation",
     tags: ["RAG", "LLM Integration", "Intelligent Document Processing", "AI Agents"],
     aiTags: true,
-    image: "/images/home/offer-ai-rag-light.webp",
-    imageAlt: "An AI assistant answering a question from business documents with highlighted source citations",
+    image: "/images/home/offer-ai-rag.webp",
+    imageAlt: "A laptop showing an AI chat assistant while business documents stream into it as streams of light",
   },
   {
     title: "B2B SaaS MVPs in 6\u20138 Weeks",
@@ -85,8 +85,8 @@ export const featuredOffers = [
     kicker: "Product engineering",
     tags: ["Next.js", "React", "Node.js", "PostgreSQL"],
     aiTags: false,
-    image: "/images/home/offer-saas-mvp-light.webp",
-    imageAlt: "A SaaS dashboard on laptop and phone beside a six-week launch roadmap",
+    image: "/images/home/offer-saas-mvp.webp",
+    imageAlt: "A B2B SaaS analytics dashboard on a widescreen monitor and phone, with a glowing milestone timeline above",
   },
   {
     title: ".NET & Azure Modernization",
@@ -97,8 +97,8 @@ export const featuredOffers = [
     kicker: "Enterprise modernization",
     tags: [".NET", "Azure", "SQL Server", "DevOps"],
     aiTags: false,
-    image: "/images/home/offer-azure-modernization-light.webp",
-    imageAlt: "Data moving from an on-premise server into a secure, connected cloud platform with no downtime",
+    image: "/images/home/offer-azure-modernization.webp",
+    imageAlt: "Data streaming from an on-premise server rack into a glowing cloud platform",
   },
 ];
 

@@ -5,6 +5,8 @@ export const dynamic = "force-dynamic";
 
 import { NextResponse } from "next/server";
 import { getConnection } from "@/lib/chatbot/db";
+import { isAuthorizedRequest, toPositiveInt } from "@/lib/chatbot/adminToken";
+
 import sql from "mssql";
 import { upsertQdrant, deleteFromQdrant } from "@/lib/chatbot/qdrant";
 
@@ -19,10 +21,7 @@ function getCorsHeaders(origin) {
   };
 }
 
-function isAuthorized(req) {
-  const token = req.headers.get("x-admin-token");
-  return token === process.env.ADMIN_SECRET_TOKEN;
-}
+const isAuthorized = isAuthorizedRequest;
 
 export async function OPTIONS(req) {
   const origin = req.headers.get("origin") || "";
@@ -50,7 +49,11 @@ export async function POST(req) {
   if (!isAuthorized(req))
     return NextResponse.json({ error: "Unauthorized" }, { status: 401, headers: getCorsHeaders(origin) });
 
-  const { unansweredId, question, answer, category, tags, sourceUrl } = await req.json();
+  const body = await req.json().catch(() => null);
+  const { question, answer, category, tags, sourceUrl } = body ?? {};
+  const unansweredId = body?.unansweredId ? toPositiveInt(body.unansweredId) : null;
+  if (typeof question !== "string" || typeof answer !== "string" || !question.trim() || !answer.trim())
+    return NextResponse.json({ error: "question and answer are required" }, { status: 400, headers: getCorsHeaders(origin) });
   const pool = await getConnection();
 
   const ins = await pool
@@ -89,7 +92,11 @@ export async function PUT(req) {
   if (!isAuthorized(req))
     return NextResponse.json({ error: "Unauthorized" }, { status: 401, headers: getCorsHeaders(origin) });
 
-  const { id, question, answer, category, tags, sourceUrl } = await req.json();
+  const body = await req.json().catch(() => null);
+  const { question, answer, category, tags, sourceUrl } = body ?? {};
+  const id = toPositiveInt(body?.id);
+  if (!id || typeof question !== "string" || typeof answer !== "string" || !question.trim() || !answer.trim())
+    return NextResponse.json({ error: "valid id, question and answer are required" }, { status: 400, headers: getCorsHeaders(origin) });
   const pool = await getConnection();
 
   await pool
@@ -117,7 +124,10 @@ export async function DELETE(req) {
   if (!isAuthorized(req))
     return NextResponse.json({ error: "Unauthorized" }, { status: 401, headers: getCorsHeaders(origin) });
 
-  const { id } = await req.json();
+  const body = await req.json().catch(() => null);
+  const id = toPositiveInt(body?.id);
+  if (!id)
+    return NextResponse.json({ error: "valid id is required" }, { status: 400, headers: getCorsHeaders(origin) });
   const pool = await getConnection();
 
   await pool

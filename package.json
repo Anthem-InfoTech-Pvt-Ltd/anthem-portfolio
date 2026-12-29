@@ -32,7 +32,7 @@
     "mssql": "^12.3.1",
     "next": "15.5",
     "next-auth": "^4.24.15",
-    "nodemailer": "^8.0.5",
+    "nodemailer": "^11.4.1",
     "parallax-js": "^3.1.0",
     "prop-types": "^15.8.1",
     "react": "^18.2.0",
@@ -56,7 +56,7 @@
     "sanitize-html": "^2.18.2",
     "sass": "^1.80.0",
     "sweetalert2": "^11.23.0",
-    "swiper": "^8.4.7",
+    "swiper": "^14.5.0",
     "tippy.js": "^6.3.7",
     "typewriter-effect": "^2.22.0",
     "vivus": "^0.4.6"
